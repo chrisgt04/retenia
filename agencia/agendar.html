@@ -126,19 +126,19 @@ input:focus,select:focus{border-color:var(--verde);box-shadow:0 0 0 4px rgba(30,
     <div class="side">
       <span class="tag"><i></i>Marca blanca · llamada de 30 minutos</span>
       <h1>Lanza tu plataforma de lealtad</h1>
-      <p class="lead">Déjanos tus datos y cuéntanos de tu agencia. En la llamada revisamos tu cartera, te recomendamos el plan y te mostramos la plataforma con tu nombre, tu logo y tu dominio.</p>
+      <p class="lead">Déjanos tus datos y cuéntanos de tu empresa. En la llamada revisamos a qué negocios llegas, te recomendamos el plan y te mostramos la plataforma con tu nombre, tu logo y tu dominio.</p>
       <div class="live" id="live" aria-hidden="true">
-        <div class="t"><span class="lg" id="lvI">TA</span><span class="nm"><b id="lvN">Tu agencia</b><small id="lvG">Lealtad con tu marca</small></span><span class="ch">Tu marca</span></div>
+        <div class="t"><span class="lg" id="lvI">TA</span><span class="nm"><b id="lvN">Tu marca</b><small id="lvG">Lealtad con tu marca</small></span><span class="ch">Tu marca</span></div>
         <div class="st"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
         <div class="cap">Tus clientes solo ven tu marca</div>
       </div>
-      <p class="livecap">Así se vería con el nombre de tu agencia.</p>
+      <p class="livecap">Así se vería con tu nombre.</p>
     </div>
 
     <div class="card" id="card">
       <form id="f" novalidate>
         <div class="prog" aria-hidden="true"><div class="bar"><i id="pbar"></i></div><span class="cnt" id="cnt">0 de 6</span></div>
-        <h2>Cuéntanos de ti y de tu agencia</h2>
+        <h2>Cuéntanos de ti y de tu empresa</h2>
 
         <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none">
 
@@ -149,15 +149,15 @@ input:focus,select:focus{border-color:var(--verde);box-shadow:0 0 0 4px rgba(30,
           <div class="f" data-k="correo"><label for="correo">Correo</label><div class="ctl"><input type="email" id="correo" name="correo" autocomplete="email" placeholder="tu@negocio.com"><span class="ok-mark">✓</span></div><p class="msg">Revisa tu correo, parece tener un error.</p></div>
         </div>
 
-        <p class="nudge" id="nudge">Completa tus datos para seguir con los de tu agencia.</p>
+        <p class="nudge" id="nudge">Completa tus datos para seguir con los de tu empresa.</p>
 
         <div class="group" id="negocioGrp">
-          <h3>Tu agencia</h3>
-          <div class="f" data-k="negocio"><label for="negocio">Nombre de tu agencia</label><div class="ctl"><input type="text" id="negocio" name="negocio" autocomplete="organization" placeholder="Ej. Norte Digital" maxlength="80"><span class="ok-mark">✓</span></div><p class="msg">Escribe el nombre de tu agencia.</p></div>
+          <h3>Tu empresa</h3>
+          <div class="f" data-k="negocio"><label for="negocio">Nombre de tu empresa o marca</label><div class="ctl"><input type="text" id="negocio" name="negocio" autocomplete="organization" placeholder="Ej. Norte Digital" maxlength="80"><span class="ok-mark">✓</span></div><p class="msg">Escribe el nombre de tu empresa o marca.</p></div>
           <div class="f" data-k="web"><label for="web">Sitio web o Instagram <span style="font-weight:400;color:var(--tinta3)">(opcional)</span></label><div class="ctl"><input type="text" id="web" name="web" placeholder="Ej. nortedigital.mx o @nortedigital" maxlength="120"><span class="ok-mark">✓</span></div><p class="msg"></p></div>
           <div class="two">
-            <div class="f" data-k="tipo"><label for="tipo">¿Qué tipo de agencia eres?</label><div class="ctl"><select id="tipo" name="tipo"></select><span class="ok-mark">✓</span></div><p class="msg">Elige el tipo de agencia.</p></div>
-            <div class="f" data-k="negocios"><label for="negocios">¿Cuántos negocios atiendes hoy?</label><div class="ctl"><select id="negocios" name="negocios"></select><span class="ok-mark">✓</span></div><p class="msg">Elige cuántos negocios atiendes.</p></div>
+            <div class="f" data-k="tipo"><label for="tipo">¿Qué describe mejor a tu empresa?</label><div class="ctl"><select id="tipo" name="tipo"></select><span class="ok-mark">✓</span></div><p class="msg">Elige la opción que más se parezca.</p></div>
+            <div class="f" data-k="negocios"><label for="negocios">¿A cuántos negocios llegas hoy?</label><div class="ctl"><select id="negocios" name="negocios"></select><span class="ok-mark">✓</span></div><p class="msg">Elige a cuántos negocios llegas.</p></div>
             <div class="f" data-k="modalidad"><label for="modalidad">¿Cómo lo quieres ofrecer?</label><div class="ctl"><select id="modalidad" name="modalidad"></select><span class="ok-mark">✓</span></div><p class="msg">Elige cómo lo quieres ofrecer.</p></div>
             <div class="f" data-k="cuando"><label for="cuando">¿Cuándo quieres arrancar?</label><div class="ctl"><select id="cuando" name="cuando"></select><span class="ok-mark">✓</span></div><p class="msg">Elige cuándo quieres arrancar.</p></div>
           </div>
@@ -178,7 +178,7 @@ input:focus,select:focus{border-color:var(--verde);box-shadow:0 0 0 4px rgba(30,
   var HOOK="https://n8n.unifai.com.mx/webhook/2ba1dffd-2b7e-4dd4-83ef-4dbb76dc6a0a";
   var LADAS=[["🇲🇽","+52"],["🇺🇸","+1"],["🇨🇴","+57"],["🇦🇷","+54"],["🇨🇱","+56"],["🇵🇪","+51"],["🇪🇨","+593"],["🇬🇹","+502"],["🇪🇸","+34"]];
   var OPTS={
-    tipo:["Marketing digital","Software / punto de venta","Consultoría","Freelancer","Otro"],
+    tipo:["Agencia de marketing o publicidad","Software o punto de venta","Consultor o freelancer","Distribuidor o proveedor de negocios","Franquicia o marca con sucursales","Asociación, cámara o plaza comercial","Otro"],
     negocios:["Todavía ninguno","1 a 5","6 a 20","21 a 50","Más de 50"],
     modalidad:["Con mi marca (marca blanca)","Solo recomendar (partner)","Aún no sé"],
     cuando:["Este mes","En 1 a 3 meses","Solo estoy explorando"]
@@ -230,7 +230,7 @@ input:focus,select:focus{border-color:var(--verde);box-shadow:0 0 0 4px rgba(30,
   }
 
   // tarjeta en vivo
-  function live(){var nm=g('negocio')||'Tu agencia';var w=nm.split(/\s+/).filter(Boolean);
+  function live(){var nm=g('negocio')||'Tu marca';var w=nm.split(/\s+/).filter(Boolean);
     $('lvN').textContent=nm;$('lvI').textContent=((w[0]||'T')[0]+((w[1]||'')[0]||'')).toUpperCase();
     var sl=nm.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'');
     $('lvG').textContent=sl?'app.'+sl+'.com':'Lealtad con tu marca';}
