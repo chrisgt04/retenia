@@ -13,6 +13,7 @@ from blog_posts import POSTS
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://retenia.mx'
+SAME_AS = ['https://www.instagram.com/retenia.mx/', 'https://www.facebook.com/retenia.mx']
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 PIXEL = re.search(r'  <!-- Meta Pixel -->.*?<!-- End Meta Pixel -->', (ROOT / 'index.html').read_text(), re.S).group(0)
 
@@ -108,7 +109,7 @@ def head(title, desc, path, og='/assets/og/home.png', ld=None, kind='article'):
 '''
 
 
-FOOT = '''<footer><div class="in"><span>© 2026 Retenia · Hecho en México</span><span><a href="/">Inicio</a> · <a href="/blog">Blog</a> · <a href="/agencia">Para agencias</a> · <a href="/privacidad">Aviso de privacidad</a></span></div></footer>
+FOOT = '''<footer><div class="in"><span>© 2026 Retenia · Hecho en México</span><span><a href="/">Inicio</a> · <a href="/blog">Blog</a> · <a href="/agencia">Para agencias</a> · <a href="/privacidad">Aviso de privacidad</a> · <a href="https://www.instagram.com/retenia.mx/" rel="me noopener" target="_blank">Instagram</a> · <a href="https://www.facebook.com/retenia.mx" rel="me noopener" target="_blank">Facebook</a></span></div></footer>
 </body>
 </html>
 '''
@@ -124,7 +125,7 @@ def cta(audience):
 
 def build_post(p):
     path = f'/blog/{p["slug"]}'
-    org = {'@type': 'Organization', 'name': 'Retenia', 'url': f'{BASE}/', 'logo': {'@type': 'ImageObject', 'url': f'{BASE}/assets/logo.png'}}
+    org = {'@type': 'Organization', 'name': 'Retenia', 'url': f'{BASE}/', 'logo': {'@type': 'ImageObject', 'url': f'{BASE}/assets/logo.png'}, 'sameAs': SAME_AS}
     ld = [
         {'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': p['title'], 'description': p['description'],
          'datePublished': p['date'], 'dateModified': p.get('updated', p['date']), 'inLanguage': 'es-MX',
