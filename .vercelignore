@@ -2,3 +2,10 @@
 node_modules
 *.zip
 *.mov
+# Respaldos y bundles viejos: no se publican (SEO: duplicados de la home/landings)
+index.bundle.html
+index.bundle-nov.html
+lp/*.bundle.html
+Retenia — Propuestas de hero.html
+imagenesreteniafondo
+assets/referencia-*.png

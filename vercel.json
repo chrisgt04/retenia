@@ -10,6 +10,37 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/(loyalty|tarjeta|lp|lp/.*|lp4|lp4/.*|agendar|agencia/agendar|dliz|propuestas|privacidad-dliz|privacidad-solano|privacidad-botanitas|index\\.bundle|index\\.bundle-nov)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/assets/og/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.retenia.mx"
+        }
+      ],
+      "destination": "https://retenia.mx/:path*",
+      "permanent": true
     }
   ]
 }

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+# Variantes de campaña e internas (también llevan X-Robots-Tag: noindex)
+Disallow: /lp
+Disallow: /lp4
+Disallow: /propuestas
+Disallow: /index.bundle
+Disallow: /index.bundle-nov
+
+Sitemap: https://retenia.mx/sitemap.xml
