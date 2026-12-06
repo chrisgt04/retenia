@@ -2,7 +2,7 @@
 # respuesta corta (lo primero que se lee y lo que suelen citar Google y las IAs), cuerpo en HTML y preguntas frecuentes.
 # Para agregar uno: copia un bloque, cambia los textos y corre `python3 scripts/build_blog.py`.
 
-PRICE_NOTE = 'Planes desde $999 MXN + IVA al mes; revisa la promoción vigente en <a href="/#precios">retenia.mx</a>.'
+PRICE_NOTE = 'Desde $5 pesos al día con el plan Inicio (pago anual, más IVA); revisa todos los planes en <a href="/#precios">retenia.mx</a>.'
 
 POSTS = [
 {
@@ -198,7 +198,7 @@ POSTS = [
   'description': 'Rangos de precio reales de los programas de lealtad digitales en México en 2026, qué incluye cada nivel y cómo calcular si te conviene.',
   'date': '2026-12-06',
   'audience': 'negocios',
-  'answer': 'En México, una tarjeta de lealtad digital cuesta desde planes gratuitos muy limitados hasta alrededor de $250–$400 MXN al mes por la tarjeta básica en Apple y Google Wallet. Las plataformas que además incluyen WhatsApp automático, segmentos de clientes, reseñas y varias sucursales cuestan más (en Retenia, desde $999 MXN + IVA al mes). Conviene si unas pocas visitas extra al mes pagan la suscripción.',
+  'answer': 'En México, una tarjeta de lealtad digital cuesta desde planes gratuitos muy limitados hasta alrededor de $250–$400 MXN al mes por la tarjeta básica en Apple y Google Wallet. Las plataformas que además incluyen WhatsApp automático, segmentos de clientes, reseñas y varias sucursales cuestan más (en Retenia hay desde $5 pesos al día con el plan Inicio, y planes completos con mensajes automáticos y más sucursales). Conviene si unas pocas visitas extra al mes pagan la suscripción.',
   'body': '''
 <h2>Los niveles de precio</h2>
 <table>
@@ -236,7 +236,7 @@ POSTS = [
 </ul>
 
 <h2>¿Cuánto cuesta Retenia?</h2>
-<p>Retenia tiene tres planes —Basic, Growth y Pro— con prueba gratis, sin contratos y con descuento al pagar trimestral o anual. ''' + PRICE_NOTE + '''</p>
+<p>Retenia tiene cuatro planes —Inicio, Basic, Growth y Pro— con prueba gratis, sin contratos y con descuento al pagar trimestral o anual. ''' + PRICE_NOTE + '''</p>
 ''',
   'faq': [
     ('¿Hay programas de lealtad gratis?', 'Sí, con límites de clientes o sellos al mes. Sirven para probar, pero casi nunca incluyen mensajes automáticos.'),
@@ -306,7 +306,7 @@ POSTS = [
 <table>
 <thead><tr><th>Plataforma</th><th>Precio publicado</th><th>WhatsApp automático</th><th>Marca blanca</th></tr></thead>
 <tbody>
-<tr><td><strong>Retenia</strong></td><td>Desde $999 + IVA/mes (ver promoción)</td><td>Sí, con tu número</td><td>Sí</td></tr>
+<tr><td><strong>Retenia</strong></td><td>Desde $5 pesos al día (plan Inicio)</td><td>Sí, con tu número</td><td>Sí</td></tr>
 <tr><td>Loyalty.Card</td><td>Desde $299 + IVA/mes</td><td>Consultar</td><td>Consultar</td></tr>
 <tr><td>Tago</td><td>Desde $350/mes</td><td>Consultar</td><td>Consultar</td></tr>
 <tr><td>DCards</td><td>Desde $300/mes</td><td>Consultar</td><td>Consultar</td></tr>
@@ -384,3 +384,6 @@ POSTS = [
   ],
 },
 ]
+
+from blog_posts_2 import POSTS_2  # segunda tanda (6-dic-2026)
+POSTS += POSTS_2
