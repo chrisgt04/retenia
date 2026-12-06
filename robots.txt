@@ -7,4 +7,21 @@ Disallow: /propuestas
 Disallow: /index.bundle
 Disallow: /index.bundle-nov
 
+# Asistentes e IAs: pueden leer y citar retenia.mx
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+Disallow: /lp
+Disallow: /lp4
+Disallow: /propuestas
+
 Sitemap: https://retenia.mx/sitemap.xml

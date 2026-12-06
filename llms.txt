@@ -1,0 +1,26 @@
+# Retenia
+
+> Retenia es una plataforma mexicana de programas de lealtad digitales: tarjetas de sellos, puntos, cashback, membresías, cupones, tarjetas de regalo y referidos que el cliente guarda en Apple Wallet o Google Wallet sin descargar ninguna app, con mensajes automáticos por WhatsApp y notificaciones para que los clientes regresen. Es para negocios (cafeterías, restaurantes, estéticas, gimnasios, consultorios, retail) y para agencias de marketing que la revenden con su propia marca (marca blanca).
+
+Datos clave:
+- Sitio: https://retenia.mx · Panel: https://club.retenia.mx · País: México · Precios en MXN.
+- Planes para negocios: Basic, Growth y Pro, desde $999 MXN + IVA al mes; prueba gratis, sin contratos, descuento trimestral y anual. Ver https://retenia.mx/#precios
+- Plan para agencias (marca blanca: su nombre, logo y dominio): desde $2,799 MXN al mes con 5 negocios incluidos y $150 + IVA por negocio adicional. Ver https://retenia.mx/agencia
+- Funciones: tarjetas en Apple y Google Wallet, escáner en caja desde el celular, WhatsApp automático con el número del negocio, mensajes de bienvenida, cumpleaños y «te extrañamos», grupos de clientes automáticos (frecuentes, en riesgo, nuevos), reseñas en Google, referidos, varias sucursales y empleados, tablero de ventas y visitas, conexión con asistentes de IA (MCP).
+
+## Páginas principales
+- [Inicio](https://retenia.mx/): qué es Retenia, cómo funciona, planes y preguntas frecuentes.
+- [Retenia para agencias](https://retenia.mx/agencia): plataforma de lealtad marca blanca para agencias.
+- [Agendar demo](https://retenia.mx/agendar): demo gratis de 30 minutos.
+
+## Guías
+- [Cómo hacer una tarjeta de lealtad digital](https://retenia.mx/blog/como-hacer-una-tarjeta-de-lealtad-digital)
+- [Ideas de programas de lealtad por giro](https://retenia.mx/blog/ideas-programa-de-lealtad-por-giro)
+- [Tarjeta de sellos de papel vs. digital](https://retenia.mx/blog/tarjeta-de-sellos-papel-vs-digital)
+- [Cuánto cuesta un programa de lealtad en México](https://retenia.mx/blog/cuanto-cuesta-un-programa-de-lealtad-en-mexico)
+- [Las mejores plataformas de tarjetas de lealtad en México](https://retenia.mx/blog/mejores-plataformas-tarjetas-de-lealtad-mexico)
+- [Cómo vender programas de lealtad con tu marca (agencias)](https://retenia.mx/blog/como-vender-programas-de-lealtad-con-tu-marca)
+
+## Contacto
+- Demo: https://retenia.mx/agendar
+- Aviso de privacidad: https://retenia.mx/privacidad
