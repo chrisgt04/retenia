@@ -1,4 +1,4 @@
-/* Retenia — medición compartida: Microsoft Clarity + eventos (Meta Pixel trackCustom + Clarity + dataLayer).
+/* Retenia — medición compartida: Microsoft Clarity + eventos (Meta Pixel trackCustom + Clarity + dataLayer + GA4 para conversiones).
    Inclúyelo en el <head> de cualquier página: <script src="/assets/track.js"></script>
    Llama window.rtTrack('Evento', {..}) para eventos propios (ej. el formulario de /agendar). */
 (function(){
@@ -23,6 +23,11 @@
     try{if(window.fbq)fbq('trackCustom',name,params);}catch(e){}
     try{if(window.clarity)clarity('event',name);}catch(e){}
     try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:name},params));}catch(e){}
+    // Conversiones directo a GA4 (el Google tag del contenedor lee los comandos gtag del dataLayer), sin etiquetas en GTM.
+    try{
+      var ga=name==='FormEnviado'&&params.califica==='si'?'generate_lead':name==='ClickWhatsApp'?'whatsapp_click':null;
+      if(ga){var g=function(){window.dataLayer.push(arguments);};g('event',ga,{form:params.form||'negocio',giro:params.giro||'',boton:params.boton||'',pagina:params.pagina});}
+    }catch(e){}
   }
   window.rtTrack=track;
 
