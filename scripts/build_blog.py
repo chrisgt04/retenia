@@ -17,8 +17,8 @@ SAME_AS = ['https://www.instagram.com/retenia.mx/', 'https://www.facebook.com/re
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 PIXEL = re.search(r'  <!-- Meta Pixel -->.*?<!-- End Meta Pixel -->', (ROOT / 'index.html').read_text(), re.S).group(0)
 
-GTM = '''  <!-- Google tag (GTM-T7GTLXX2) -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T7GTLXX2"></script>
+GTM = '''  <!-- Google tag (GTM-N2DQ926B) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N2DQ926B"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
