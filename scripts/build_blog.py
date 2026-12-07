@@ -13,7 +13,7 @@ from blog_posts import POSTS
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://retenia.mx'
-SAME_AS = ['https://www.instagram.com/retenia.mx/', 'https://www.facebook.com/retenia.mx']
+SAME_AS = ['https://www.instagram.com/retenia.mx/', 'https://www.facebook.com/retenia.mx', 'https://www.linkedin.com/company/retenia/']
 MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre']
 PIXEL = re.search(r'  <!-- Meta Pixel -->.*?<!-- End Meta Pixel -->', (ROOT / 'index.html').read_text(), re.S).group(0)
 
@@ -109,7 +109,7 @@ def head(title, desc, path, og='/assets/og/home.png', ld=None, kind='article'):
 '''
 
 
-FOOT = '''<footer><div class="in"><span>© 2026 Retenia · Hecho en México</span><span><a href="/">Inicio</a> · <a href="/cafeterias">Cafeterías</a> · <a href="/restaurantes">Restaurantes</a> · <a href="/esteticas">Estéticas</a> · <a href="/gimnasios">Gimnasios</a> · <a href="/consultorios">Consultorios</a> · <a href="/blog">Blog</a> · <a href="/agencia">Para agencias</a> · <a href="/privacidad">Aviso de privacidad</a> · <a href="https://www.instagram.com/retenia.mx/" rel="me noopener" target="_blank">Instagram</a> · <a href="https://www.facebook.com/retenia.mx" rel="me noopener" target="_blank">Facebook</a></span></div></footer>
+FOOT = '''<footer><div class="in"><span>© 2026 Retenia · Hecho en México</span><span><a href="/">Inicio</a> · <a href="/cafeterias">Cafeterías</a> · <a href="/restaurantes">Restaurantes</a> · <a href="/esteticas">Estéticas</a> · <a href="/gimnasios">Gimnasios</a> · <a href="/consultorios">Consultorios</a> · <a href="/blog">Blog</a> · <a href="/agencia">Para agencias</a> · <a href="/privacidad">Aviso de privacidad</a> · <a href="https://www.instagram.com/retenia.mx/" rel="me noopener" target="_blank">Instagram</a> · <a href="https://www.facebook.com/retenia.mx" rel="me noopener" target="_blank">Facebook</a> · <a href="https://www.linkedin.com/company/retenia/" rel="me noopener" target="_blank">LinkedIn</a></span></div></footer>
 </body>
 </html>
 '''
