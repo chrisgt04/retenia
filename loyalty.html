@@ -367,6 +367,31 @@ transform:translateY(140%);opacity:0;transition:transform .6s cubic-bezier(.2,.8
 .pr-go{display:none}
 }
 @media (prefers-reduced-motion:reduce){.pr-pct,.promo::before,.promo::after,.promo.urge .pr-clock div{animation:none}}
+
+/* ===== Lo que Retenia hace por ti (misma sección que /tarjeta) ===== */
+.sl-feats{display:grid;gap:16px;margin-top:40px}
+@media(min-width:760px){.sl-feats{grid-template-columns:repeat(2,1fr)}}
+.sl-feat{background:#fff;border-radius:28px;padding:26px;box-shadow:0 8px 24px rgba(14,26,21,.08)}
+.sl-feat .eb{font-size:13px}
+.sl-feat h3{font-size:22px;letter-spacing:-.025em;margin:6px 0 8px;line-height:1.2}
+.sl-feat p{margin:0;color:#46524D;font-size:15px;line-height:1.5}
+.sl-ui{margin-top:18px;border-radius:18px;background:#F6F8F7;padding:16px;min-height:120px}
+.sl-chips{display:flex;flex-direction:column;gap:8px}
+.sl-chips div{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:10px 12px;font-weight:600;font-size:14px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.sl-chips em{font-style:normal;color:#fff;border-radius:999px;padding:2px 10px;font-size:13px}
+.sl-notifs{display:flex;flex-direction:column;gap:8px}
+.sl-notifs div{background:#fff;border-radius:14px;padding:10px 12px;font-size:13px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.sl-notifs .ic{flex:none;width:28px;height:28px;border-radius:8px;background:#25D366;display:grid;place-items:center;color:#fff;font-size:13px}
+.sl-notifs b{display:block;font-size:13px}
+.sl-map{position:relative;height:170px;padding:0;overflow:hidden;background:linear-gradient(90deg,transparent 46%,#E1E7E3 46% 54%,transparent 54%) 0 0/70px 70px,linear-gradient(0deg,transparent 46%,#E1E7E3 46% 54%,transparent 54%) 0 0/70px 70px,#F2F5F3}
+.sl-map .pin{position:absolute;left:62%;top:38%;font-size:26px}
+.sl-map .ring{position:absolute;left:62%;top:38%;width:120px;height:120px;margin:-46px 0 0 -46px;border-radius:50%;background:rgba(52,211,153,.22);animation:slRing 2.4s ease-out infinite}
+.sl-map .me{position:absolute;width:16px;height:16px;border-radius:50%;background:#3b82f6;border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);animation:slWalk 4s ease-in-out infinite}
+@keyframes slRing{from{transform:scale(.4);opacity:1}to{transform:scale(1.3);opacity:0}}
+@keyframes slWalk{0%{left:8%;top:80%}70%,100%{left:58%;top:46%}}
+.sl-review .stars{color:#fbbc04;font-size:24px;letter-spacing:3px}
+.sl-review .sl-ui p{font-size:14px;color:#0E1A15;margin-top:6px}
+@media (prefers-reduced-motion:reduce){.sl-map .ring,.sl-map .me{animation:none}}
 </style>
   <!-- SEO -->
   <link rel="canonical" href="https://retenia.mx/">
@@ -617,6 +642,19 @@ transform:translateY(140%);opacity:0;transition:transform .6s cubic-bezier(.2,.8
   <div class="rv" style="margin-top:44px"><a class="btn" href="/agendar">Agendar demo gratis <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
 </div></section>
 
+<section id="solo" style="background:#F3EEE3"><div class="w">
+  <div class="head rv"><span class="eb">Lo que Retenia hace por ti</span><h2 class="h2">Conoce a cada cliente. <span class="o">Y le habla en el momento justo.</span></h2><p class="lead">Lo mismo que ves en el video, funcionando en tu negocio desde el primer día.</p></div>
+  <div class="sl-feats">
+    <div class="sl-feat rv"><span class="eb">Grupos automáticos</span><h3>Sabe quién es tu campeón y quién se está yendo</h3><p>Acomoda solo a tus clientes según cada cuánto vienen.</p>
+      <div class="sl-ui sl-chips"><div>🏆 Campeones <em style="background:#1E7A52">38</em></div><div>🌱 Nuevos <em style="background:#3b82f6">24</em></div><div>⚠️ En riesgo <em style="background:#e5484d">17</em></div></div></div>
+    <div class="sl-feat rv d1"><span class="eb">WhatsApp automático</span><h3>Mensajes que se mandan solos</h3><p>Bienvenida al nuevo, felicidades en su cumpleaños y una promo al que dejó de venir.</p>
+      <div class="sl-ui sl-notifs"><div><span class="ic">💬</span><span><b>Café Aurora</b>¡Bienvenida, Ana! Tu primer sello ya está ☕</span></div><div><span class="ic">💬</span><span><b>Café Aurora</b>Te extrañamos 💚 Esta semana tu café va 2x1</span></div></div></div>
+    <div class="sl-feat rv"><span class="eb">Cerca de tu local</span><h3>Le avisa cuando pasa enfrente</h3><p>Si tu cliente pasa cerca, le llega un aviso a su celular para que entre.</p>
+      <div class="sl-ui sl-map" aria-hidden="true"><span class="ring"></span><span class="pin">📍</span><span class="me"></span></div></div>
+    <div class="sl-feat sl-review rv d1"><span class="eb">Reseñas en Google</span><h3>Más estrellas, sin pedirlas tú</h3><p>A tus clientes contentos les pide su reseña en el momento indicado.</p>
+      <div class="sl-ui"><div class="stars">★★★★★</div><p><b>Ana López</b> · “¡Excelente café y atención! Siempre regreso.”</p></div></div>
+  </div>
+</div></section>
 <section id="clientes" class="res-sec glass-bg"><span class="blob b-mor" aria-hidden="true" style="width:420px;height:420px;left:-120px;top:120px"></span><span class="blob b-amb" aria-hidden="true" style="width:380px;height:380px;right:-80px;top:40px"></span><span class="blob b-azu" aria-hidden="true" style="width:460px;height:460px;left:35%;bottom:-160px"></span><span class="blob b-men" aria-hidden="true" style="width:300px;height:300px;right:15%;bottom:60px"></span><div class="w">
   <div class="head rv"><span class="eb">Resultados</span><h2 class="h2">Tus clientes actuales son tu mejor fuente de <span class="o">ingresos.</span></h2></div>
   <div class="stats"><div class="s gl rv d0"><b>5×</b><span>más barato retener a un cliente que conseguir uno nuevo</span></div><div class="s gl rv d1"><b>+95%</b><span>más utilidad cuando aumentas tu retención</span></div><div class="s gl rv d2"><b>65%</b><span>de tus ventas vienen de clientes que ya te conocen</span></div></div>
