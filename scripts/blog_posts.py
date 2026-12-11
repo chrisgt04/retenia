@@ -387,3 +387,5 @@ POSTS = [
 
 from blog_posts_2 import POSTS_2  # segunda tanda (6-dic-2026)
 POSTS += POSTS_2
+from blog_posts_3 import POSTS_3  # tercera tanda: lo nuevo (11-dic-2026)
+POSTS += POSTS_3

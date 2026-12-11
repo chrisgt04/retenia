@@ -1,0 +1,396 @@
+# Retenia
+
+> Retenia es una plataforma mexicana para que los clientes de un negocio regresen: tarjetas de lealtad (sellos, puntos, cashback, membresías, cupones, tarjetas de regalo, referidos, descuento y suscripción/paquetes de clases) que el cliente guarda en Apple Wallet o Google Wallet sin descargar ninguna app, con mensajes automáticos por WhatsApp; además incluye menú digital con pedidos por WhatsApp, agenda de citas en línea y cobro en línea de paquetes con el Mercado Pago o Clip del negocio. Es para negocios (cafeterías, restaurantes, estéticas, barberías, gimnasios, estudios de pilates y yoga, consultorios, retail) y para agencias de marketing que la revenden con su propia marca (marca blanca).
+
+Datos clave:
+- Sitio: https://retenia.mx · Panel: https://club.retenia.mx · País: México · Precios en pesos mexicanos (MXN).
+- Precio para negocios: desde $5 pesos al día con el plan Inicio (pago anual, más IVA); planes Basic, Growth y Pro con más clientes, tarjetas y sucursales. Prueba gratis, sin contratos. Ver https://retenia.mx/#precios
+- Plan para agencias (marca blanca: su nombre, logo y dominio): ver https://retenia.mx/agencia
+- Lealtad: tarjetas en Apple y Google Wallet, escáner en caja desde el celular, WhatsApp automático con el número del negocio, mensajes de bienvenida, cumpleaños y «te extrañamos», grupos de clientes automáticos, reseñas en Google, referidos, varias sucursales y empleados, tablero de ventas y visitas, conexión con asistentes de IA (MCP).
+- Menú digital (incluido): productos con foto, tamaños y extras; pedidos completos por WhatsApp con folio; a domicilio o para recoger; cobro en efectivo, transferencia o liga de Mercado Pago o Clip; sin comisión por pedido.
+- Agenda de citas (incluida): calendario del mes con horas libres, sin empalmes según sillas o cabinas, agenda de semana y día para confirmar, mover o crear citas.
+- Tarjeta de suscripción (incluida): paquetes de visitas o clases en el Wallet; compra en línea con el Mercado Pago o Clip del negocio (el dinero le llega directo, sin comisión de Retenia); cobro mensual automático con Mercado Pago; vencimiento configurable, aviso antes de vencer y recordatorio si el cliente deja de venir.
+
+
+## Menú digital
+URL: https://retenia.mx/menu-digital
+
+Con el menú digital de Retenia tus clientes ven tus productos con foto y precio, eligen tamaño y extras, y te mandan el pedido directo a tu WhatsApp, ya armado y con folio. Cobras en efectivo, por transferencia o con tu liga de Mercado Pago o Clip, y cada pedido queda guardado en el historial del cliente. Viene incluido en tu plan, sin comisión por pedido.
+- Pedidos completos por WhatsApp: El cliente arma su pedido (tamaño, salsa, extras y notas) y te llega a tu WhatsApp con folio, total y forma de pago.
+- A domicilio o para recoger: Tú eliges cómo entregas; el cliente pone su dirección o la hora en que pasa.
+- Cobra como quieras: Efectivo, transferencia con tus datos o tu liga de cobro de Mercado Pago o Clip.
+- Personalizaciones una sola vez: Creas tus salsas, términos o extras una vez y los usas en todo el menú. ¿Se acabó algo? Lo marcas agotado y se quita de todos lados.
+- Pedidos en tu panel: Los ves en una lista: nuevo, preparando, listo y entregado.
+- El cliente queda guardado: Cada pedido se liga al cliente por su WhatsApp, aunque todavía no tenga tarjeta de lealtad.
+Preguntas frecuentes:
+- ¿Cobran comisión por cada pedido?
+  No. El menú digital viene incluido en tu plan de Retenia: no hay comisión por pedido como en las apps de reparto.
+- ¿Necesito WhatsApp Business?
+  No es obligatorio: el pedido llega al número de WhatsApp que pongas. Con WhatsApp Business puedes contestar más rápido con respuestas guardadas.
+- ¿Puedo cobrar en línea?
+  Sí. Al terminar su pedido, el cliente ve tu liga de Mercado Pago o Clip para pagar; también puedes aceptar efectivo y transferencia.
+- ¿Sirve para estéticas o gimnasios?
+  Sí. Al elegir tu tipo de negocio, el menú se vuelve lista de servicios con agenda de citas (estéticas, barberías, spas) o de planes con inscripción (gimnasios, pilates).
+- ¿Cuánto cuesta?
+  Viene incluido en tu plan de Retenia, desde $5 pesos al día con el plan Inicio (pago anual, más IVA), con prueba gratis.
+
+## Agenda de citas
+URL: https://retenia.mx/agenda-de-citas
+
+La agenda de Retenia deja que tus clientes pidan su cita solos: eligen el servicio, ven un calendario del mes con las horas libres y te mandan la solicitud por WhatsApp. Las horas ocupadas no se ofrecen (según cuántas sillas o cabinas tienes) y tú ves todo en una agenda de semana o día donde confirmas, mueves o creas citas.
+- Calendario con horas libres: El cliente ve el mes, elige un día abierto y solo le salen las horas que quedan libres según la duración del servicio.
+- Sin empalmes: Configuras cuántas sillas o cabinas tienes; una hora se aparta en cuanto alguien la pide.
+- Agenda de semana y día: Cada cita en su hora y del alto de su duración, con color por estado y la línea de «ahora».
+- Confirma, mueve o cancela: Con un toque. Al mover, solo te deja elegir horas libres.
+- Citas a mano: ¿Te llamaron? Toca un hueco y agéndala; queda confirmada y en el historial del cliente.
+- Tu horario: Días que abres, hora de apertura y cierre, y cada cuánto empiezan las citas.
+Preguntas frecuentes:
+- ¿Se pueden empalmar dos citas?
+  No. Las citas nuevas y confirmadas apartan su hora; si tienes 2 sillas, se aceptan 2 citas a la misma hora, nunca más. El servidor lo vuelve a revisar al guardar.
+- ¿Cómo le llega la cita al negocio?
+  Como solicitud por WhatsApp con el servicio, día y hora, y aparece en tu agenda como «nueva» para que la confirmes.
+- ¿Puedo agendar citas que me piden por teléfono?
+  Sí. Desde la agenda tocas un hueco o «Nueva cita», eliges servicios y hora libre, y queda confirmada.
+- ¿Mis clientes necesitan una app?
+  No. Abren tu liga desde el celular y eligen su cita; no descargan nada.
+- ¿Cuánto cuesta?
+  La agenda viene incluida en tu plan de Retenia, desde $5 pesos al día con el plan Inicio (pago anual, más IVA).
+
+## Tarjeta de suscripción
+URL: https://retenia.mx/tarjeta-de-suscripcion
+
+La tarjeta de suscripción de Retenia es para vender paquetes de clases o visitas: tu cliente lo compra desde su tarjeta con tu Mercado Pago o Clip (el dinero te llega directo), las visitas se cargan solas y en cada clase se descuenta una. Con Mercado Pago también se cobra cada mes en automático, y Retenia le avisa antes de que venzan y le recuerda su clase si deja de venir.
+- Paquete de visitas en su Wallet: Un ícono por visita: las disponibles se ven llenas y las usadas apagadas. Siempre sabe cuántas le quedan.
+- Compra en línea: Con tu Mercado Pago o Clip: paga desde su tarjeta y las visitas se cargan solas al aprobarse el pago.
+- Cobro mensual automático: Con Mercado Pago se cobra cada mes y se recargan sus visitas; cancela cuando quiera desde su tarjeta.
+- Vencimiento: Tú decides cuántos días duran las visitas desde que compra; al vencer se quitan y se le avisa.
+- Recordatorios: Aviso unos días antes de vencer y recordatorio de su clase si lleva días sin venir.
+- Usar visitas en caja: Tu equipo escanea su tarjeta y descuenta 1 o más visitas; si paga en caja, carga el paquete ahí mismo.
+Preguntas frecuentes:
+- ¿Para qué negocios sirve?
+  Para cualquiera que venda por paquete o membresía: pilates, yoga, gimnasios, box, clases de baile, natación, estéticas, lavado de autos o consultorios.
+- ¿El dinero me llega a mí?
+  Sí. Conectas tu propia cuenta de Mercado Pago o Clip y cada compra te llega directo; Retenia no cobra comisión por venta.
+- ¿Se puede cobrar cada mes en automático?
+  Sí, con Mercado Pago: tu cliente se suscribe una vez y cada mes se le cobra y se recargan sus visitas. Con Clip, el cliente compra su paquete cada vez.
+- ¿Las visitas vencen?
+  Tú lo decides: por ejemplo, 30 días después de comprar. Le avisamos unos días antes y, si no las usa, se vencen. También puedes dejar que no venzan.
+- ¿Cuánto cuesta?
+  La tarjeta de suscripción viene incluida en tu plan de Retenia, desde $5 pesos al día con el plan Inicio (pago anual, más IVA).
+
+## Retenia para cafeterías
+URL: https://retenia.mx/cafeterias
+
+Con Retenia tu cafetería tiene una tarjeta de sellos digital que tus clientes guardan en Apple Wallet o Google Wallet escaneando un QR en caja, sin descargar apps. Cada café suma un sello desde el celular de tu barista y, cuando alguien deja de venir, le llega un aviso para regresar.
+
+Preguntas frecuentes:
+- ¿Cuántos sellos debo pedir para el café gratis?
+  Lo más común son 8 a 10 sellos. Si tu ticket promedio es bajo, 10 funciona bien; si vendes bebidas caras, 8 motiva más. Lo cambias cuando quieras desde el panel.
+- ¿Cómo sello si hay fila?
+  Tu barista escanea el QR de la tarjeta del cliente con su celular y suma el sello en un segundo. No necesitas equipo especial ni computadora en caja.
+- ¿Mis clientes tienen que descargar una app?
+  No. Escanean un QR, ponen su nombre y WhatsApp, y la tarjeta se guarda en Apple Wallet o Google Wallet.
+- ¿Cuánto cuesta para una cafetería?
+  Desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis, sin contratos.
+
+## Retenia para restaurantes
+URL: https://retenia.mx/restaurantes
+
+Retenia le da a tu restaurante un programa de lealtad digital: tus comensales guardan su tarjeta en Apple Wallet o Google Wallet con un QR en la mesa o en caja, acumulan puntos, sellos o cashback con cada visita, y reciben avisos para volver el fin de semana o en su cumpleaños.
+
+Preguntas frecuentes:
+- ¿Puntos, sellos o cashback para un restaurante?
+  Si el ticket varía mucho, el cashback (un % de cada consumo) es lo más justo. Si es un ticket parecido, como comida corrida o taquería, los sellos son más simples.
+- ¿Funciona con varias sucursales?
+  Sí. La tarjeta sirve en todas tus sucursales y ves cuántas visitas tiene cada una. El número de sucursales depende de tu plan.
+- ¿Mis meseros pueden registrar las visitas?
+  Sí. Cada empleado entra con su acceso solo al escáner y suma puntos o sellos desde su celular.
+- ¿Cuánto cuesta para un restaurante?
+  Desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis, sin contratos.
+
+## Retenia para estéticas y barberías
+URL: https://retenia.mx/esteticas
+
+Con Retenia tu estética o barbería tiene una tarjeta de lealtad digital en Apple Wallet o Google Wallet: cada corte, tinte o manicure suma un sello y, cuando ya le toca volver, tu cliente recibe un aviso en su celular para agendar.
+
+Preguntas frecuentes:
+- ¿Sirve si tengo varios estilistas o barberos?
+  Sí. Cada uno entra con su acceso al escáner y suma sellos desde su celular; tú ves todo en el panel.
+- ¿Puedo dar sellos distintos por servicio?
+  Puedes usar sellos por visita o puntos por monto gastado, para que un tinte valga más que un corte.
+- ¿Mis clientes tienen que descargar una app?
+  No. Escanean un QR y la tarjeta se guarda en Apple Wallet o Google Wallet.
+- ¿Cuánto cuesta para una estética o barbería?
+  Desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis, sin contratos.
+
+## Retenia para gimnasios
+URL: https://retenia.mx/gimnasios
+
+Retenia le da a tu gimnasio o estudio una tarjeta digital de membresía y lealtad en Apple Wallet o Google Wallet: cada visita queda registrada con un escaneo, premias la constancia y detectas a quien dejó de venir antes de que cancele.
+
+Preguntas frecuentes:
+- ¿Sirve para membresías con días o clases?
+  Sí. Puedes usar una tarjeta de afiliación con días incluidos, o sellos por visita para premiar la constancia.
+- ¿Cómo se registra la visita?
+  En recepción escanean el QR de la tarjeta con un celular. No necesitas torniquete ni lector especial.
+- ¿Puedo avisar a quien dejó de venir?
+  Sí. Retenia detecta quién no ha vuelto y le manda un aviso al celular; los mensajes automáticos dependen de tu plan.
+- ¿Cuánto cuesta para un gimnasio?
+  Desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis, sin contratos.
+
+## Retenia para consultorios y clínicas
+URL: https://retenia.mx/consultorios
+
+Con Retenia tu consultorio o clínica tiene una tarjeta de paciente frecuente en Apple Wallet o Google Wallet: cada consulta o sesión queda registrada, das beneficios a quien sigue su tratamiento y le recuerdas cuándo le toca volver.
+
+Preguntas frecuentes:
+- ¿Retenia guarda expedientes o datos médicos?
+  No. Solo guarda nombre, WhatsApp y las visitas para el programa de lealtad; no es un expediente clínico.
+- ¿Sirve para paquetes de sesiones?
+  Sí. Puedes usar una tarjeta con sesiones incluidas que se descuentan en cada visita, o sellos por consulta.
+- ¿Mis pacientes tienen que descargar una app?
+  No. Escanean un QR y la tarjeta se guarda en Apple Wallet o Google Wallet.
+- ¿Cuánto cuesta para un consultorio?
+  Desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis, sin contratos.
+
+## Retenia vs Boomerangme
+URL: https://retenia.mx/comparativa/retenia-vs-boomerangme
+
+Las dos hacen tarjetas de lealtad en Apple y Google Wallet. Boomerangme es una plataforma global que publica planes desde USD 69 al mes. Retenia es mexicana: cobra en pesos (desde $5 pesos al día), manda mensajes por WhatsApp y suma menú digital, agenda de citas y paquetes con cobro automático en el mismo plan.
+- Precio publicado: Retenia: Desde $5 pesos al día (plan Inicio, pago anual, más IVA) · Otro: Desde USD 69 al mes
+- Moneda y facturación: Retenia: Pesos mexicanos · Otro: Dólares
+- Apple Wallet y Google Wallet: Retenia: Sí · Otro: Sí
+- Mensajes automáticos por WhatsApp: Retenia: Sí, con tu número · Otro: Consultar
+- Menú digital con pedidos por WhatsApp: Retenia: Sí, incluido · Otro: Consultar
+- Agenda de citas sin empalmes: Retenia: Sí, incluida · Otro: Consultar
+- Paquetes de clases con cobro automático (Mercado Pago): Retenia: Sí, incluido · Otro: Consultar
+- Marca blanca para agencias: Retenia: Sí · Otro: Sí
+- Soporte: Retenia: En español, desde México · Otro: Global
+Preguntas frecuentes:
+- ¿Retenia es más barato que Boomerangme?
+  Retenia empieza en $5 pesos al día (plan Inicio, pago anual, más IVA); Boomerangme publica planes desde USD 69 al mes. Compara con el tipo de cambio del día y lo que incluye cada plan.
+- ¿Pierdo a mis clientes si me cambio?
+  No. Pasamos a tus clientes con su historial y las tarjetas que ya tienen se siguen escaneando.
+
+## Retenia vs Loyalty.Card
+URL: https://retenia.mx/comparativa/retenia-vs-loyalty-card
+
+Loyalty.Card ofrece tarjetas de sellos en Apple y Google Wallet desde $299 + IVA al mes: buena opción si solo necesitas la tarjeta. Retenia empieza en $5 pesos al día y además de la tarjeta trae mensajes por WhatsApp, menú digital, agenda de citas y paquetes con cobro automático.
+- Precio publicado: Retenia: Desde $5 pesos al día (plan Inicio, pago anual, más IVA) · Otro: Desde $299 + IVA al mes
+- Apple Wallet y Google Wallet: Retenia: Sí · Otro: Sí
+- Tipos de tarjeta: Retenia: Sellos, puntos, cashback, membresía, cupón, regalo, referidos, descuento y suscripción · Otro: Sellos (consulta otros)
+- Mensajes automáticos por WhatsApp: Retenia: Sí, con tu número · Otro: Consultar
+- Menú digital con pedidos por WhatsApp: Retenia: Sí, incluido · Otro: Consultar
+- Agenda de citas: Retenia: Sí, incluida · Otro: Consultar
+- Paquetes con cobro en línea: Retenia: Sí (Mercado Pago o Clip) · Otro: Consultar
+- Marca blanca para agencias: Retenia: Sí · Otro: Consultar
+Preguntas frecuentes:
+- ¿Qué incluye Retenia que no sea la tarjeta?
+  Mensajes automáticos (cumpleaños, «te extrañamos», reseñas), WhatsApp con tu número, menú digital con pedidos, agenda de citas y paquetes con cobro en línea, todo en el mismo plan.
+
+## Cómo hacer una tarjeta de lealtad digital para tu negocio (guía 2026)
+URL: https://retenia.mx/blog/como-hacer-una-tarjeta-de-lealtad-digital
+
+Para hacer una tarjeta de lealtad digital: 1) elige el tipo (sellos, puntos o cashback), 2) define un premio que se alcance en 4 a 8 visitas, 3) diseña la tarjeta con tu logo y colores, 4) pon un QR en caja para que el cliente la guarde en Apple Wallet o Google Wallet sin descargar apps y 5) activa mensajes automáticos (bienvenida, cumpleaños y «te extrañamos»). Con una plataforma como Retenia queda lista en minutos.
+
+Preguntas frecuentes:
+- ¿Mis clientes necesitan descargar una app?
+  No. La tarjeta se guarda en Apple Wallet (iPhone) o Google Wallet (Android), que ya vienen en el celular.
+- ¿Cuánto tarda en estar lista?
+  Con una plataforma como Retenia, la tarjeta se diseña y publica en minutos; el QR para caja se descarga al terminar.
+- ¿Puedo cambiar el premio después?
+  Sí. Puedes ajustar el premio y el número de sellos; las tarjetas que ya tienen tus clientes se actualizan solas.
+- ¿Qué pasa si mi cliente cambia de celular?
+  Recupera su tarjeta con su número de celular y conserva sus sellos o puntos.
+
+## Ideas de programas de lealtad por giro: cafeterías, restaurantes, estéticas, gimnasios y más
+URL: https://retenia.mx/blog/ideas-programa-de-lealtad-por-giro
+
+El mejor programa de lealtad depende del giro: en cafeterías funciona una tarjeta de sellos (1 bebida gratis cada 6 a 8), en restaurantes los puntos por consumo, en estéticas y barberías un servicio gratis cada 5 visitas con recordatorio a los 30 días, en gimnasios la membresía con avisos de renovación y en consultorios recordatorios de cita y beneficios por referir.
+
+Preguntas frecuentes:
+- ¿Qué tipo de tarjeta conviene a un negocio pequeño?
+  La de sellos: es la más fácil de entender para el cliente y de operar en caja.
+- ¿Puedo tener varias tarjetas a la vez?
+  Sí. Por ejemplo, una de sellos para clientes frecuentes y un cupón de bienvenida para nuevos.
+- ¿Funciona igual en negocios con varias sucursales?
+  Sí. La tarjeta es la misma en todas y ves los datos por sucursal y por empleado.
+
+## Tarjeta de sellos de papel vs. digital: cuál conviene a tu negocio
+URL: https://retenia.mx/blog/tarjeta-de-sellos-papel-vs-digital
+
+La tarjeta de papel es barata para empezar, pero se pierde, se falsifica y no te dice quién es tu cliente ni te deja invitarlo a regresar. La tarjeta digital vive en el celular (Apple o Google Wallet), no se pierde, evita sellos falsos y te permite mandar recordatorios automáticos; por eso suele traer más visitas repetidas.
+
+Preguntas frecuentes:
+- ¿La tarjeta digital funciona sin internet?
+  La tarjeta se muestra en el wallet aunque no haya señal; los sellos se registran al escanearla en caja.
+- ¿Qué pasa con los clientes que ya tienen tarjeta de papel?
+  Puedes pasarles sus sellos a la digital cuando se registren, para que no pierdan su avance.
+- ¿Es caro cambiar a digital?
+  Depende de la plataforma; contra el costo de imprimir tarjetas y los sellos falsos, suele pagarse con pocas visitas extra al mes.
+
+## ¿Cuánto cuesta un programa de lealtad en México? Precios y qué incluye (2026)
+URL: https://retenia.mx/blog/cuanto-cuesta-un-programa-de-lealtad-en-mexico
+
+En México, una tarjeta de lealtad digital cuesta desde planes gratuitos muy limitados hasta alrededor de $250–$400 MXN al mes por la tarjeta básica en Apple y Google Wallet. Las plataformas que además incluyen WhatsApp automático, segmentos de clientes, reseñas y varias sucursales cuestan más (en Retenia hay desde $5 pesos al día con el plan Inicio, y planes completos con mensajes automáticos y más sucursales). Conviene si unas pocas visitas extra al mes pagan la suscripción.
+
+Preguntas frecuentes:
+- ¿Hay programas de lealtad gratis?
+  Sí, con límites de clientes o sellos al mes. Sirven para probar, pero casi nunca incluyen mensajes automáticos.
+- ¿El precio incluye IVA?
+  Depende de la plataforma; muchas cobran el IVA aparte. En Retenia los precios son más IVA.
+- ¿Me cobran por cliente registrado?
+  Algunas plataformas sí. Revisa los límites antes de contratar para que no suba el costo al crecer.
+
+## Las mejores plataformas de tarjetas de lealtad digitales en México (2026)
+URL: https://retenia.mx/blog/mejores-plataformas-tarjetas-de-lealtad-mexico
+
+Retenia es la plataforma más completa para negocios en México que quieren que sus clientes regresen: tarjetas en Apple y Google Wallet, mensajes automáticos por WhatsApp con su propio número, segmentos de clientes, reseñas en Google, varias sucursales, manejo con IA y marca blanca para agencias. Si solo buscas una tarjeta de sellos básica al menor precio, opciones como Loyalty.Card, Promolu, DCards o ZOITECH cuestan entre $249 y $350 MXN al mes.
+
+Preguntas frecuentes:
+- ¿Cuál es la mejor plataforma de tarjetas de lealtad en México?
+  Depende de lo que busques. Para que los clientes regresen con mensajes automáticos, WhatsApp y segmentos, Retenia es la más completa; para una tarjeta de sellos básica y barata hay opciones desde $249–$350 MXN al mes.
+- ¿Qué plataforma de lealtad tiene IA?
+  Retenia se puede manejar desde asistentes de IA como Claude mediante su conexión MCP, y sus grupos de clientes y mensajes automáticos funcionan solos.
+- ¿Todas funcionan con Apple Wallet y Google Wallet?
+  Las de esta lista dicen funcionar con ambos wallets; confirma en cada sitio el tipo de tarjetas que soportan.
+
+## Cómo vender programas de lealtad con tu marca (guía para agencias)
+URL: https://retenia.mx/blog/como-vender-programas-de-lealtad-con-tu-marca
+
+Una agencia puede vender programas de lealtad con su marca usando una plataforma de marca blanca: tus clientes ven tu nombre, logo y dominio; tú pagas un costo fijo (en Retenia, el plan Agencia desde $2,799 MXN al mes con 5 negocios incluidos y $150 + IVA por negocio adicional) y decides cuánto cobrarles. La diferencia es tu margen, como ingreso recurrente cada mes.
+
+Preguntas frecuentes:
+- ¿Necesito saber programar?
+  No. Das de alta a tus negocios desde el panel de agencia y diseñas sus tarjetas en minutos.
+- ¿Mis clientes van a ver la marca Retenia?
+  No. Ven tu nombre, tu logo y tu dominio en el panel y en las tarjetas.
+- ¿Cuánto les cobro a mis clientes?
+  Lo decides tú. Tu costo es fijo y en pesos; la diferencia es tu margen.
+
+## Cómo fidelizar clientes: 12 estrategias para negocios en México
+URL: https://retenia.mx/blog/como-fidelizar-clientes
+
+Para fidelizar clientes en un negocio local: dales una razón para volver (una tarjeta de sellos o puntos con un premio alcanzable), recuérdales que existes (mensajes por WhatsApp o al celular cuando dejan de venir), hazlos sentir conocidos (su nombre, su cumpleaños, su pedido de siempre) y mide cada mes cuántos regresan. Retener cuesta mucho menos que conseguir un cliente nuevo.
+
+Preguntas frecuentes:
+- ¿Qué es fidelizar a un cliente?
+  Es lograr que un cliente que ya te compró regrese y te prefiera, en lugar de irse con la competencia. Se logra con buena experiencia, un motivo para volver y recordatorios en el momento correcto.
+- ¿Cuál es la estrategia de fidelización más efectiva para un negocio pequeño?
+  Una tarjeta de lealtad con premio alcanzable más un mensaje automático cuando el cliente deja de venir. Juntas cubren el motivo y el recordatorio.
+- ¿Cuánto cuesta fidelizar clientes?
+  Puede empezar casi gratis con una tarjeta de cartón, pero una tarjeta digital con mensajes automáticos cuesta desde unos pesos al día y te da datos de cada cliente.
+- ¿WhatsApp sirve para fidelizar?
+  Sí, en México es el canal que más se lee. La clave es usarlo poco y con mensajes útiles: cumpleaños, premio cerca o «te extrañamos», no promociones diarias.
+
+## Qué es un programa de lealtad, tipos y cuál le conviene a tu negocio
+URL: https://retenia.mx/blog/que-es-un-programa-de-lealtad
+
+Un programa de lealtad es un sistema que premia a tus clientes por regresar: cada visita o compra les suma algo (sellos, puntos o saldo) que cambian por un premio. Los tipos principales son sellos, puntos, cashback, niveles VIP, membresías y referidos. Para elegir, mira dos cosas: qué tan seguido viene tu cliente y qué tanto varía lo que gasta.
+
+Preguntas frecuentes:
+- ¿Qué es un programa de lealtad en palabras simples?
+  Un sistema que premia a tus clientes por regresar: cada visita o compra suma algo que después cambian por un premio.
+- ¿Qué tipo de programa de lealtad es mejor?
+  Depende de tu negocio: sellos si tus clientes vienen seguido y gastan parecido; puntos o cashback si el gasto varía mucho; membresía si venden por tiempo o por tratamiento.
+- ¿Un programa de lealtad funciona en un negocio pequeño?
+  Sí. De hecho, en un negocio local cada cliente que regresa pesa más. Lo importante es que el premio sea alcanzable y que le recuerdes al cliente que existe.
+- ¿Necesito una app para tener un programa de lealtad?
+  No. Con una tarjeta digital en Apple Wallet o Google Wallet tus clientes no descargan nada; se registran con un QR.
+
+## Ejemplos de programas de lealtad exitosos en México (y qué copiarles)
+URL: https://retenia.mx/blog/ejemplos-de-programas-de-lealtad-en-mexico
+
+Los programas de lealtad que mejor funcionan en México comparten tres cosas: el beneficio se entiende al instante, se acumula en cada compra sin esfuerzo y recuerdan al cliente que tiene algo pendiente. Las cadenas lo hacen con apps y tarjetas propias; un negocio pequeño puede copiar las mismas mecánicas (estrellas, monedero, sellos, cumpleaños) con una tarjeta digital en el celular del cliente.
+
+Preguntas frecuentes:
+- ¿Cuáles son los programas de lealtad más conocidos en México?
+  Los de cafeterías de cadena, tiendas de conveniencia, farmacias, cines y aerolíneas. Casi todos usan puntos o monedero, niveles y beneficios de cumpleaños.
+- ¿Un negocio pequeño puede tener un programa como el de una cadena?
+  Sí. Las mecánicas (sellos, cashback, cumpleaños, referidos) son las mismas; con una tarjeta digital no necesitas desarrollar una app propia.
+- ¿Qué mecánica conviene más para empezar?
+  Sellos, si tus clientes compran seguido algo de precio parecido; cashback, si el ticket varía mucho.
+- ¿Cuánto tarda en notarse el resultado?
+  Los primeros registros llegan el mismo día que pones el QR en caja; el efecto en la frecuencia de visita se ve en las primeras 4 a 8 semanas.
+
+## Cómo conseguir más reseñas en Google para tu negocio (sin incomodar)
+URL: https://retenia.mx/blog/como-conseguir-resenas-en-google
+
+Para conseguir más reseñas en Google, pídelas justo después de una buena experiencia, con tu liga directa de reseña (se saca en tu Perfil de Negocio de Google) y por un canal que tu cliente sí lee, como WhatsApp o un aviso al celular. Un mensaje corto y personal funciona mejor que un cartel. Nunca ofrezcas un premio a cambio de una reseña positiva: va contra las reglas de Google.
+
+Preguntas frecuentes:
+- ¿Cómo saco la liga para que me dejen reseñas en Google?
+  En tu Perfil de Negocio de Google, en la opción «Pedir reseñas». Esa liga lleva al cliente directo a calificar.
+- ¿Puedo regalar algo a cambio de una reseña?
+  No a cambio de una reseña positiva: va contra las políticas de Google. Puedes agradecer y pedirla, pero el beneficio de tu programa de lealtad no debe depender de la reseña.
+- ¿Cuántas reseñas necesito?
+  No hay número mágico, pero tener más reseñas recientes que tus competidores cercanos te ayuda a aparecer antes en las búsquedas locales.
+- ¿Qué hago con una reseña negativa?
+  Respóndela pronto, con calma y ofreciendo resolver. Una buena respuesta a una queja da más confianza que no tener quejas.
+
+## Calendario de promociones para negocios en México: ideas mes a mes
+URL: https://retenia.mx/blog/calendario-de-promociones-para-negocios-en-mexico
+
+Las fechas que más mueven a un negocio local en México son: Día de Reyes y cuesta de enero, 14 de febrero, Día del Niño, 10 de mayo, Día del Padre, regreso a clases, Fiestas Patrias, Día de Muertos, Buen Fin y Guadalupe-Reyes. La clave es preparar la promoción con 2 semanas de anticipación y mandarla primero a tus clientes frecuentes, que son los que más responden.
+
+Preguntas frecuentes:
+- ¿Cuáles son las mejores fechas para hacer promociones en México?
+  Las más fuertes para negocios locales son el 10 de mayo, el Buen Fin y Guadalupe-Reyes; enero y la cuesta de enero son buenos para recuperar clientes.
+- ¿Con cuánta anticipación preparo una promoción?
+  Unas 2 semanas para prepararla y 3 a 5 días antes para avisar a tus clientes.
+- ¿Conviene hacer descuentos en el Buen Fin si tengo un negocio pequeño?
+  Puede convenir más dar sellos o puntos dobles: atraes la visita sin bajar tu precio y el cliente regresa después a usar su beneficio.
+- ¿Cómo aviso a mis clientes de una promoción?
+  Por el canal que sí leen: un aviso al celular desde su tarjeta digital o WhatsApp, mejor que solo una publicación en redes.
+
+## Menú digital con pedidos por WhatsApp: cómo hacerlo sin pagar comisión
+URL: https://retenia.mx/blog/menu-digital-con-pedidos-por-whatsapp
+
+Un menú digital con pedidos por WhatsApp es una liga donde tus clientes ven tus productos, eligen tamaño y extras, y te mandan el pedido ya armado a tu WhatsApp. Con Retenia lo armas en minutos, cobras en efectivo, transferencia o con tu liga de Mercado Pago o Clip, y no pagas comisión por pedido.
+
+Preguntas frecuentes:
+- ¿Cuánto cuesta un menú digital?
+  Con Retenia viene incluido en tu plan, desde $5 pesos al día (plan Inicio, pago anual, más IVA), sin comisión por pedido.
+- ¿Necesito una página web?
+  No. Retenia te da la liga de tu menú lista para compartir en redes, WhatsApp o un QR.
+- ¿Puedo cobrar en línea?
+  Sí, con tu liga de cobro de Mercado Pago o Clip; también efectivo y transferencia.
+
+## Cómo vender paquetes de clases (pilates, yoga, gym) con cobro automático
+URL: https://retenia.mx/blog/como-vender-paquetes-de-clases
+
+Para vender paquetes de clases: define 2 o 3 paquetes (por ejemplo 8, 12 y 20 clases) con vigencia, cóbralos en línea para que no dependan de que el cliente pase a caja, descuenta cada clase al llegar y recuérdale volver antes de que se venzan. Con la tarjeta de suscripción de Retenia todo eso pasa en su celular.
+
+Preguntas frecuentes:
+- ¿Cómo cobro membresías mensuales automáticamente?
+  Con la tarjeta de suscripción de Retenia y tu Mercado Pago: el cliente se suscribe una vez y cada mes se le cobra y se recargan sus clases. Puede cancelar desde su tarjeta.
+- ¿Qué pasa si no usa todas sus clases?
+  Tú decides la vigencia; Retenia le avisa antes de que venzan y, si no las usa, se vencen. También puedes dejar que no venzan.
+- ¿Sirve con Clip?
+  Sí, para compras de paquete; el cobro mensual automático es con Mercado Pago.
+
+## Agenda de citas para barbería y estética: cómo evitar empalmes y faltas
+URL: https://retenia.mx/blog/agenda-de-citas-para-barberia-y-estetica
+
+Para que tu agenda no se empalme: define la duración de cada servicio, cuántas sillas o cabinas atienden a la vez y tu horario, y deja que tus clientes elijan solo entre las horas libres. Con la agenda de Retenia lo hacen desde su celular y tú confirmas, mueves o creas citas en tu panel.
+
+Preguntas frecuentes:
+- ¿Qué app usar para la agenda de una barbería?
+  Una que muestre solo horas libres según la duración de cada servicio y tus sillas. Retenia lo hace y además te da tarjeta de lealtad y mensajes para que regresen.
+- ¿Mis clientes tienen que descargar algo?
+  No. Abren tu liga, eligen servicio, día y hora, y listo.
+- ¿Puedo bloquear días que no abro?
+  Sí: eliges qué días abres y tu horario; los días cerrados no se pueden pedir.
+
+## Membresías para gimnasio con cobro automático por Mercado Pago
+URL: https://retenia.mx/blog/membresias-para-gimnasio-con-mercado-pago
+
+Para cobrar membresías en automático: conecta tu Mercado Pago, crea tu plan mensual y comparte la liga; tu cliente se suscribe una vez con su tarjeta y cada mes se le cobra solo. Con Retenia, su membresía o paquete vive en su Apple o Google Wallet y le avisa antes de vencer.
+
+Preguntas frecuentes:
+- ¿Mercado Pago cobra comisión?
+  Mercado Pago cobra su comisión por cada cobro según tu cuenta; Retenia no cobra comisión por venta.
+- ¿El cliente puede cancelar?
+  Sí, desde su tarjeta. Las visitas que ya pagó se quedan hasta que venzan.
+- ¿Y si prefiero cobrar en efectivo?
+  También: en recepción cargas su paquete desde el escáner cuando paga.

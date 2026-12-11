@@ -1,25 +1,56 @@
 # Retenia
 
-> Retenia es una plataforma mexicana de programas de lealtad digitales: tarjetas de sellos, puntos, cashback, membresías, cupones, tarjetas de regalo y referidos que el cliente guarda en Apple Wallet o Google Wallet sin descargar ninguna app, con mensajes automáticos por WhatsApp y notificaciones para que los clientes regresen. Es para negocios (cafeterías, restaurantes, estéticas, gimnasios, consultorios, retail) y para agencias de marketing que la revenden con su propia marca (marca blanca).
+> Retenia es una plataforma mexicana para que los clientes de un negocio regresen: tarjetas de lealtad (sellos, puntos, cashback, membresías, cupones, tarjetas de regalo, referidos, descuento y suscripción/paquetes de clases) que el cliente guarda en Apple Wallet o Google Wallet sin descargar ninguna app, con mensajes automáticos por WhatsApp; además incluye menú digital con pedidos por WhatsApp, agenda de citas en línea y cobro en línea de paquetes con el Mercado Pago o Clip del negocio. Es para negocios (cafeterías, restaurantes, estéticas, barberías, gimnasios, estudios de pilates y yoga, consultorios, retail) y para agencias de marketing que la revenden con su propia marca (marca blanca).
 
 Datos clave:
-- Sitio: https://retenia.mx · Panel: https://club.retenia.mx · País: México · Precios en MXN.
-- Planes para negocios: Basic, Growth y Pro, desde $999 MXN + IVA al mes; prueba gratis, sin contratos, descuento trimestral y anual. Ver https://retenia.mx/#precios
-- Plan para agencias (marca blanca: su nombre, logo y dominio): desde $2,799 MXN al mes con 5 negocios incluidos y $150 + IVA por negocio adicional. Ver https://retenia.mx/agencia
-- Funciones: tarjetas en Apple y Google Wallet, escáner en caja desde el celular, WhatsApp automático con el número del negocio, mensajes de bienvenida, cumpleaños y «te extrañamos», grupos de clientes automáticos (frecuentes, en riesgo, nuevos), reseñas en Google, referidos, varias sucursales y empleados, tablero de ventas y visitas, conexión con asistentes de IA (MCP).
+- Sitio: https://retenia.mx · Panel: https://club.retenia.mx · País: México · Precios en pesos mexicanos (MXN).
+- Precio para negocios: desde $5 pesos al día con el plan Inicio (pago anual, más IVA); planes Basic, Growth y Pro con más clientes, tarjetas y sucursales. Prueba gratis, sin contratos. Ver https://retenia.mx/#precios
+- Plan para agencias (marca blanca: su nombre, logo y dominio): ver https://retenia.mx/agencia
+- Lealtad: tarjetas en Apple y Google Wallet, escáner en caja desde el celular, WhatsApp automático con el número del negocio, mensajes de bienvenida, cumpleaños y «te extrañamos», grupos de clientes automáticos, reseñas en Google, referidos, varias sucursales y empleados, tablero de ventas y visitas, conexión con asistentes de IA (MCP).
+- Menú digital (incluido): productos con foto, tamaños y extras; pedidos completos por WhatsApp con folio; a domicilio o para recoger; cobro en efectivo, transferencia o liga de Mercado Pago o Clip; sin comisión por pedido.
+- Agenda de citas (incluida): calendario del mes con horas libres, sin empalmes según sillas o cabinas, agenda de semana y día para confirmar, mover o crear citas.
+- Tarjeta de suscripción (incluida): paquetes de visitas o clases en el Wallet; compra en línea con el Mercado Pago o Clip del negocio (el dinero le llega directo, sin comisión de Retenia); cobro mensual automático con Mercado Pago; vencimiento configurable, aviso antes de vencer y recordatorio si el cliente deja de venir.
 
 ## Páginas principales
-- [Inicio](https://retenia.mx/): qué es Retenia, cómo funciona, planes y preguntas frecuentes.
-- [Retenia para agencias](https://retenia.mx/agencia): plataforma de lealtad marca blanca para agencias.
-- [Agendar demo](https://retenia.mx/agendar): demo gratis de 30 minutos.
+- [Inicio](https://retenia.mx/): Qué es Retenia, cómo funciona, planes y preguntas frecuentes.
+- [Retenia para agencias](https://retenia.mx/agencia): Plataforma de lealtad marca blanca para agencias.
+- [Agendar demo](https://retenia.mx/agendar): Demo gratis de 30 minutos.
 
-## Guías
-- [Cómo hacer una tarjeta de lealtad digital](https://retenia.mx/blog/como-hacer-una-tarjeta-de-lealtad-digital)
-- [Ideas de programas de lealtad por giro](https://retenia.mx/blog/ideas-programa-de-lealtad-por-giro)
-- [Tarjeta de sellos de papel vs. digital](https://retenia.mx/blog/tarjeta-de-sellos-papel-vs-digital)
-- [Cuánto cuesta un programa de lealtad en México](https://retenia.mx/blog/cuanto-cuesta-un-programa-de-lealtad-en-mexico)
-- [Las mejores plataformas de tarjetas de lealtad en México](https://retenia.mx/blog/mejores-plataformas-tarjetas-de-lealtad-mexico)
-- [Cómo vender programas de lealtad con tu marca (agencias)](https://retenia.mx/blog/como-vender-programas-de-lealtad-con-tu-marca)
+## Funciones
+- [Menú digital](https://retenia.mx/menu-digital): Menú digital para restaurantes, cafeterías y fondas: tus clientes eligen, personalizan y te mandan el pedido por WhatsApp con folio. Cobra con Mercado Pago o Clip. Incluido desde $5 pesos al día.
+- [Agenda de citas](https://retenia.mx/agenda-de-citas): Tus clientes eligen su servicio, día y hora libre desde un calendario, sin empalmes según tus sillas o cabinas. Tú confirmas, mueves o agendas a mano desde tu panel. Incluido desde $5 pesos al día.
+- [Tarjeta de suscripción](https://retenia.mx/tarjeta-de-suscripcion): Tarjeta de suscripción en Apple y Google Wallet: tu cliente compra su paquete de visitas en línea con tu Mercado Pago o Clip y en cada clase se descuenta una. Cobro mensual automático, vencimientos y recordatorios.
+
+## Por giro
+- [Cafeterías](https://retenia.mx/cafeterias): Tarjeta de sellos para cafeterías en Apple y Google Wallet: el cliente se registra con un QR, junta sellos en cada café y recibe avisos para volver. Desde $5 pesos al día.
+- [Restaurantes](https://retenia.mx/restaurantes): Programa de lealtad para restaurantes con puntos, sellos o cashback en Apple y Google Wallet, mensajes para que regresen y tablero de clientes. Desde $5 pesos al día.
+- [Estéticas y barberías](https://retenia.mx/esteticas): Tarjeta de lealtad digital para estéticas, salones y barberías: sellos por corte o servicio, recordatorio para su próxima cita y regalo de cumpleaños. Desde $5 pesos al día.
+- [Gimnasios](https://retenia.mx/gimnasios): Programa de lealtad para gimnasios: membresía en Apple y Google Wallet, visitas registradas con QR, premios por constancia y avisos a quien deja de venir. Desde $5 pesos al día.
+- [Consultorios y clínicas](https://retenia.mx/consultorios): Programa de lealtad para consultorios y clínicas: tarjeta en Apple y Google Wallet, recordatorio de su próxima visita y beneficios para pacientes frecuentes. Desde $5 pesos al día.
+
+## Comparativas
+- [Retenia vs Boomerangme](https://retenia.mx/comparativa/retenia-vs-boomerangme): Retenia y Boomerangme frente a frente: precio en pesos o dólares, WhatsApp, menú digital, agenda, paquetes con cobro automático y soporte en México.
+- [Retenia vs Loyalty.Card](https://retenia.mx/comparativa/retenia-vs-loyalty-card): Comparativa entre Retenia y Loyalty.Card: precios publicados, tipos de tarjeta, WhatsApp automático, menú digital, agenda y paquetes con cobro en línea.
+
+## Guías del blog
+- [Cómo hacer una tarjeta de lealtad digital para tu negocio (guía 2026)](https://retenia.mx/blog/como-hacer-una-tarjeta-de-lealtad-digital)
+- [Ideas de programas de lealtad por giro: cafeterías, restaurantes, estéticas, gimnasios y más](https://retenia.mx/blog/ideas-programa-de-lealtad-por-giro)
+- [Tarjeta de sellos de papel vs. digital: cuál conviene a tu negocio](https://retenia.mx/blog/tarjeta-de-sellos-papel-vs-digital)
+- [¿Cuánto cuesta un programa de lealtad en México? Precios y qué incluye (2026)](https://retenia.mx/blog/cuanto-cuesta-un-programa-de-lealtad-en-mexico)
+- [Las mejores plataformas de tarjetas de lealtad digitales en México (2026)](https://retenia.mx/blog/mejores-plataformas-tarjetas-de-lealtad-mexico)
+- [Cómo vender programas de lealtad con tu marca (guía para agencias)](https://retenia.mx/blog/como-vender-programas-de-lealtad-con-tu-marca)
+- [Cómo fidelizar clientes: 12 estrategias para negocios en México](https://retenia.mx/blog/como-fidelizar-clientes)
+- [Qué es un programa de lealtad, tipos y cuál le conviene a tu negocio](https://retenia.mx/blog/que-es-un-programa-de-lealtad)
+- [Ejemplos de programas de lealtad exitosos en México (y qué copiarles)](https://retenia.mx/blog/ejemplos-de-programas-de-lealtad-en-mexico)
+- [Cómo conseguir más reseñas en Google para tu negocio (sin incomodar)](https://retenia.mx/blog/como-conseguir-resenas-en-google)
+- [Calendario de promociones para negocios en México: ideas mes a mes](https://retenia.mx/blog/calendario-de-promociones-para-negocios-en-mexico)
+- [Menú digital con pedidos por WhatsApp: cómo hacerlo sin pagar comisión](https://retenia.mx/blog/menu-digital-con-pedidos-por-whatsapp)
+- [Cómo vender paquetes de clases (pilates, yoga, gym) con cobro automático](https://retenia.mx/blog/como-vender-paquetes-de-clases)
+- [Agenda de citas para barbería y estética: cómo evitar empalmes y faltas](https://retenia.mx/blog/agenda-de-citas-para-barberia-y-estetica)
+- [Membresías para gimnasio con cobro automático por Mercado Pago](https://retenia.mx/blog/membresias-para-gimnasio-con-mercado-pago)
+
+## Texto completo
+- [llms-full.txt](https://retenia.mx/llms-full.txt): resumen y preguntas frecuentes de cada página.
 
 ## Contacto
 - Instagram: https://www.instagram.com/retenia.mx/

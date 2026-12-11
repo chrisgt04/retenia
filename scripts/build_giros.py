@@ -10,6 +10,9 @@ from build_blog import BASE, FOOT, ROOT, SAME_AS, esc, head
 from giros import GIROS
 
 SIGNUP = 'https://club.retenia.mx/registro?origen=web'
+# Funciones que más le sirven a cada giro (páginas de build_funciones.py).
+FUNCS = {'menu-digital': 'Menú digital con pedidos por WhatsApp', 'agenda-de-citas': 'Agenda de citas en línea', 'tarjeta-de-suscripcion': 'Paquetes de clases con cobro automático'}
+GIRO_FUNCS = {'cafeterias': ['menu-digital'], 'restaurantes': ['menu-digital'], 'esteticas': ['agenda-de-citas', 'tarjeta-de-suscripcion'], 'gimnasios': ['tarjeta-de-suscripcion'], 'consultorios': ['agenda-de-citas', 'tarjeta-de-suscripcion']}
 
 CSS = '''<style>
 .g-hero{display:grid;gap:18px;align-items:center}.g-hero figure{margin:0;display:flex;justify-content:center;background:radial-gradient(circle at 50% 72%,#cfeee0 0%,#eef6f1 58%,transparent 59%);border-radius:24px}
@@ -70,6 +73,7 @@ def build(g):
 <div class="cta-box"><h3>Haz que tus clientes regresen desde este mes</h3><p>Tarjeta en Apple y Google Wallet con tu logo. Desde $5 pesos al día, más IVA.</p>
 <div class="btns"><a class="btn g" href="{SIGNUP}">Prueba 14 días gratis</a><a class="btn w" href="/agendar">Agendar demo gratis</a></div></div>
 <section class="faq"><h2>Preguntas frecuentes</h2>{faq}</section>
+{''.join(f'<p><a href="/{s}"><b>{esc(FUNCS[s])}</b></a> — incluido en tu plan.</p>' for s in GIRO_FUNCS.get(g["slug"], [])) and '<h2>También para ' + esc(g["name"].lower()) + '</h2>' + ''.join(f'<p><a href="/{s}"><b>{esc(FUNCS[s])}</b></a> — incluido en tu plan.</p>' for s in GIRO_FUNCS.get(g["slug"], []))}
 <section><h2>Otros giros</h2><div class="giros">{others}</div><p style="margin-top:14px"><a href="/blog/ideas-programa-de-lealtad-por-giro">Más ideas de programas de lealtad por giro →</a></p></section>
 </main>
 ''' + FOOT
