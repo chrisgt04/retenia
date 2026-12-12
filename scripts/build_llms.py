@@ -12,6 +12,7 @@ from blog_posts import POSTS
 from giros import GIROS
 from funciones import FUNCIONES
 from comparativas import COMPARATIVAS
+from tarjetas import TARJETAS
 
 plain = lambda s: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', s))).strip()
 
@@ -36,6 +37,7 @@ def build():
              ('Agendar demo', f'{BASE}/agendar', 'Demo gratis de 30 minutos.')]
     out = [INTRO, '## Páginas principales'] + [f'- [{n}]({u}): {d}' for n, u, d in pages]
     out += ['', '## Funciones'] + [f'- [{f["name"]}]({BASE}/{f["slug"]}): {f["description"]}' for f in FUNCIONES]
+    out += ['', '## Tipos de tarjeta', f'- [Todos los tipos de tarjeta]({BASE}/tipos-de-tarjeta)'] + [f'- [{t["name"]}]({BASE}/{t["slug"]}): {t["description"]}' for t in TARJETAS]
     out += ['', '## Por giro'] + [f'- [{g["name"]}]({BASE}/{g["slug"]}): {g["description"]}' for g in GIROS]
     out += ['', '## Comparativas'] + [f'- [{c["name"]}]({BASE}/comparativa/{c["slug"]}): {c["description"]}' for c in COMPARATIVAS]
     out += ['', '## Guías del blog'] + [f'- [{p["title"]}]({BASE}/blog/{p["slug"]})' for p in POSTS]
@@ -52,6 +54,8 @@ def build():
             full.extend(f'- {q}\n  {a}' for q, a in faq)
     for f in FUNCIONES:
         section(f['name'], f'{BASE}/{f["slug"]}', f['answer'], f['faq'], '\n'.join(f'- {t}: {d}' for t, d in f['features']))
+    for t in TARJETAS:
+        section(t['name'], f'{BASE}/{t["slug"]}', t['answer'], t['faq'], '\n'.join(f'- {a}: {b}' for a, b in t['features']))
     for g in GIROS:
         section(f'Retenia para {g["name"].lower()}', f'{BASE}/{g["slug"]}', g['answer'], g['faq'])
     for c in COMPARATIVAS:

@@ -78,6 +78,119 @@ Preguntas frecuentes:
 - ¿Cuánto cuesta?
   La tarjeta de suscripción viene incluida en tu plan de Retenia, desde $5 pesos al día con el plan Inicio (pago anual, más IVA).
 
+## Tarjeta de sellos
+URL: https://retenia.mx/tarjeta-de-sellos
+
+Con la tarjeta de sellos, tu cliente junta un sello en cada compra y al completar la tarjeta (por ejemplo 10) gana su premio; después vuelve a empezar. Vive en su Apple o Google Wallet, tú sellas escaneándola con el celular y le avisamos cuando le falta poco.
+- Premio al completarla: Tú eliges cuántos sellos (por ejemplo 8 o 10) y el premio: café, corte o comida gratis.
+- Premios intermedios: Regala algo antes de la meta, por ejemplo unas papas a los 3 sellos, sin reiniciar la tarjeta.
+- Compra mínima por sello: Opcional: que el sello solo cuente si la compra llega a cierto monto.
+- Reglas contra trampas: Máximo de sellos al día, minutos entre compras y máximo de sellos por visita.
+- Te falta 1: Aviso automático cuando le falta un sello para su premio (según tu plan).
+- Vencimiento opcional: Si no viene en X días, sus sellos vuelven a cero (tú decides si aplica).
+Preguntas frecuentes:
+- ¿Cuántos sellos poner?
+  Entre 6 y 10. Que el premio se alcance en 1 o 2 meses de visitas normales.
+- ¿Se puede regalar el primer sello?
+  Sí, con el bono de bienvenida: la tarjeta empieza con sellos de regalo.
+- ¿Y si ya tenía sellos en papel?
+  Al registrarse, le sumas los sellos que ya traía y sigue desde ahí.
+
+## Tarjeta de puntos
+URL: https://retenia.mx/tarjeta-de-puntos
+
+Con la tarjeta de puntos, tu cliente gana puntos por cada peso que gasta (tú eliges cuántos) y los canjea por premios de tu lista: por ejemplo 100 puntos = postre, 300 = comida. Ideal cuando tus tickets varían mucho.
+- Puntos por cada peso: Defines cuántos puntos da cada peso; en caja capturas el monto y se calculan solos.
+- Lista de premios: Varios niveles (100, 300, 500 puntos…) con el premio que tú quieras.
+- Canje en caja: Eliges el premio y se descuentan sus puntos.
+- Su saldo siempre visible: Ve sus puntos y el siguiente premio en su Wallet.
+- Bonos: Puntos de bienvenida y de cumpleaños.
+- Te falta poco: Aviso cuando está cerca del siguiente premio.
+Preguntas frecuentes:
+- ¿Puntos o sellos?
+  Sellos si tus tickets son parecidos (café, corte). Puntos si varían mucho: premia más a quien gasta más.
+- ¿Los puntos vencen?
+  Solo si activas el vencimiento por inactividad.
+
+## Tarjeta de cashback
+URL: https://retenia.mx/tarjeta-de-cashback
+
+Con el cashback, un porcentaje de cada compra (por ejemplo 5%) regresa al cliente como saldo en su tarjeta, que usa para pagar en su siguiente visita. Se siente como dinero, por eso hace que regrese.
+- Porcentaje que tú eliges: De 1% a 10% es lo común.
+- Mínimo para usarlo: Opcional: que pueda usar su saldo a partir de cierto monto.
+- Pagar con saldo: En caja descuentas lo que use de su saldo.
+- Saldo visible: Ve cuánto tiene en su Wallet.
+- Bonos: Saldo de bienvenida y de cumpleaños.
+- Vencimiento opcional: Si deja de venir X días, su saldo vence.
+Preguntas frecuentes:
+- ¿Cashback o descuento?
+  El cashback obliga a regresar para usarlo; el descuento se aplica en la misma compra.
+- ¿Cuánto % dar?
+  Entre 3% y 8% según tu margen.
+
+## Tarjeta de membresía
+URL: https://retenia.mx/tarjeta-de-membresia
+
+Con la membresía, tu cliente es miembro mientras su membresía esté vigente y recibe tu beneficio (por ejemplo 10% en todo). La activas o renuevas en caja por los días que pagó, su tarjeta muestra hasta cuándo es miembro y le avisamos antes de que venza.
+- Vigencia por días: Cada renovación suma los días que pagó; si ya venció, cuenta desde hoy.
+- Beneficio de miembro: Lo que tú ofrezcas: descuento, prioridad, servicio incluido.
+- Visitas registradas: Solo cuentan con la membresía vigente.
+- Días de regalo al registrarse: Opcional: que empiece con unos días incluidos.
+- Aviso antes de vencer: Mensaje automático para que renueve a tiempo.
+- Hasta cuándo en su Wallet: «Miembro hasta el 30/12».
+Preguntas frecuentes:
+- ¿Membresía o suscripción?
+  La membresía da un beneficio mientras está vigente; la tarjeta de suscripción vende un número de visitas o clases y se puede cobrar en línea cada mes.
+- ¿Se renueva sola?
+  La membresía se renueva en caja; para cobro mensual automático usa la tarjeta de suscripción.
+
+## Cupones digitales
+URL: https://retenia.mx/cupones-digitales
+
+Un cupón digital es una oferta (por ejemplo 2×1 o postre gratis) que tu cliente guarda en su Wallet y canjea en caja. Tú decides cuántas veces se puede usar y hasta qué día vale.
+- La oferta que quieras: 2×1, postre gratis, 20% en su primera compra.
+- Número de usos: Una vez o varias.
+- Fecha de vencimiento: Último día válido, opcional.
+- Canje en caja: Escaneas y se marca usado.
+Preguntas frecuentes:
+- ¿Sirve para atraer clientes nuevos?
+  Sí: compártelo en redes y al registrarse queda su contacto para invitarlo de nuevo.
+
+## Tarjeta de regalo
+URL: https://retenia.mx/tarjeta-de-regalo-digital
+
+La tarjeta de regalo es saldo en pesos que vive en el Wallet del cliente: tú lo cargas cuando la compran (o se entrega con un saldo inicial) y se descuenta en cada compra hasta agotarlo. Es cobro anticipado para tu negocio.
+- Saldo en pesos: Cargas lo que pagaron.
+- Saldo inicial opcional: Se puede entregar ya cargada.
+- Cobro con saldo: En caja descuentas lo que gaste.
+- Saldo visible: Siempre sabe cuánto le queda.
+Preguntas frecuentes:
+- ¿Sirve para regalar?
+  Sí: quien la compra la comparte con la persona a quien se la regala.
+
+## Programa de referidos
+URL: https://retenia.mx/programa-de-referidos
+
+Con referidos, cada cliente tiene su propia liga para invitar amigos. Cuando un amigo se registra con ella y hace su primera visita, le suma a quien lo invitó; al llegar a la meta (por ejemplo 3 amigos) gana su premio.
+- Liga personal: Cada cliente comparte la suya por WhatsApp.
+- Cuenta al visitar: Solo suma cuando el amigo viene, no con registrarse.
+- Premio a la meta: Tú eliges cuántos amigos y el premio.
+- O como bono en otras tarjetas: También puedes premiar referidos con sellos, puntos o saldo en tu tarjeta principal.
+Preguntas frecuentes:
+- ¿Cuándo cuenta un referido?
+  Cuando el amigo se registra con la liga y hace su primera visita.
+
+## Tarjeta de descuento
+URL: https://retenia.mx/tarjeta-de-descuento
+
+Con la tarjeta de descuento, tu cliente tiene un porcentaje en cada compra que sube con sus visitas: por ejemplo 5% desde el inicio, 10% a las 5 visitas y 15% a las 10. En caja registras la visita y aplicas el % que marca el escáner.
+- Niveles por visitas: Hasta 5 niveles con su %.
+- % siempre visible: En su Wallet ve su descuento y el siguiente nivel.
+- Registro en caja: Escaneas, registras la visita y aplicas el %.
+Preguntas frecuentes:
+- ¿Descuento o cashback?
+  El descuento se aplica en la misma compra; el cashback se guarda para la siguiente y obliga a regresar.
+
 ## Retenia para cafeterías
 URL: https://retenia.mx/cafeterias
 
