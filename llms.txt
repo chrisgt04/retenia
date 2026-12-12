@@ -21,6 +21,17 @@ Datos clave:
 - [Agenda de citas](https://retenia.mx/agenda-de-citas): Tus clientes eligen su servicio, día y hora libre desde un calendario, sin empalmes según tus sillas o cabinas. Tú confirmas, mueves o agendas a mano desde tu panel. Incluido desde $5 pesos al día.
 - [Tarjeta de suscripción](https://retenia.mx/tarjeta-de-suscripcion): Tarjeta de suscripción en Apple y Google Wallet: tu cliente compra su paquete de visitas en línea con tu Mercado Pago o Clip y en cada clase se descuenta una. Cobro mensual automático, vencimientos y recordatorios.
 
+## Tipos de tarjeta
+- [Todos los tipos de tarjeta](https://retenia.mx/tipos-de-tarjeta)
+- [Tarjeta de sellos](https://retenia.mx/tarjeta-de-sellos): Cómo funciona la tarjeta de sellos digital de Retenia en Apple y Google Wallet: un sello por visita, premio al completarla, premios intermedios y reglas contra trampas.
+- [Tarjeta de puntos](https://retenia.mx/tarjeta-de-puntos): Cómo funciona la tarjeta de puntos de Retenia: puntos por cada peso gastado, niveles de premios para canjear y avisos para que el cliente regrese.
+- [Tarjeta de cashback](https://retenia.mx/tarjeta-de-cashback): Cómo funciona el cashback de Retenia: un porcentaje de cada compra se vuelve saldo en la tarjeta del cliente para usar en su siguiente visita.
+- [Tarjeta de membresía](https://retenia.mx/tarjeta-de-membresia): Cómo funciona la tarjeta de membresía (afiliación) de Retenia: vigencia por días, beneficio para miembros, renovación en caja y aviso antes de vencer.
+- [Cupones digitales](https://retenia.mx/cupones-digitales): Cómo funcionan los cupones digitales de Retenia: una oferta (2×1, postre gratis) con número de usos y fecha de vencimiento, guardada en el Wallet del cliente.
+- [Tarjeta de regalo](https://retenia.mx/tarjeta-de-regalo-digital): Cómo funciona la tarjeta de regalo de Retenia: el negocio carga saldo en pesos (o se entrega con saldo) y se descuenta en cada compra hasta agotarlo.
+- [Programa de referidos](https://retenia.mx/programa-de-referidos): Cómo funciona el programa de referidos de Retenia: cada cliente comparte su liga y gana cuando sus amigos hacen su primera visita.
+- [Tarjeta de descuento](https://retenia.mx/tarjeta-de-descuento): Cómo funciona la tarjeta de descuento de Retenia: el cliente tiene un % de descuento en cada compra que sube por niveles según sus visitas.
+
 ## Por giro
 - [Cafeterías](https://retenia.mx/cafeterias): Tarjeta de sellos para cafeterías en Apple y Google Wallet: el cliente se registra con un QR, junta sellos en cada café y recibe avisos para volver. Desde $5 pesos al día.
 - [Restaurantes](https://retenia.mx/restaurantes): Programa de lealtad para restaurantes con puntos, sellos o cashback en Apple y Google Wallet, mensajes para que regresen y tablero de clientes. Desde $5 pesos al día.
