@@ -657,3 +657,55 @@ Preguntas frecuentes:
   Sí, desde su tarjeta. Las visitas que ya pagó se quedan hasta que venzan.
 - ¿Y si prefiero cobrar en efectivo?
   También: en recepción cargas su paquete desde el escáner cuando paga.
+
+## Estadísticas de lealtad de clientes en México: datos 2026
+URL: https://retenia.mx/blog/estadisticas-de-lealtad-en-mexico
+
+En México hay alrededor de 7 millones de establecimientos y el 95.4% son micronegocios (INEGI). El 83% de los mexicanos prefiere comprar en marcas con programa de lealtad y el 91% cambia de marca si encuentra mejores beneficios (EY 2025). Además, 98.6 millones de personas usan smartphone (INEGI) y cerca del 93% de quienes usan internet tienen WhatsApp (DataReportal 2025).
+
+Preguntas frecuentes:
+- ¿Cuántos negocios hay en México?
+  Alrededor de 7 millones de establecimientos según los Censos Económicos 2024 del INEGI; el 95.4% de las unidades económicas son micro.
+- ¿Qué porcentaje de mexicanos prefiere marcas con programa de lealtad?
+  El 83%, según el estudio de EY sobre programas de fidelización en Latinoamérica 2025.
+- ¿Cuántos mexicanos usan smartphone?
+  98.6 millones de personas, el 81.7% de la población de 6 años o más, según la ENDUTIH 2024 del INEGI.
+
+## Cuánto cuesta un cliente nuevo vs. retener uno (con ejemplo)
+URL: https://retenia.mx/blog/costo-de-conseguir-un-cliente-nuevo-vs-retener
+
+Conseguir un cliente nuevo cuesta de 5 a 25 veces más que conservar a uno que ya tienes, según Harvard Business Review, y subir la retención solo 5% puede aumentar las utilidades entre 25% y 95% (Bain & Company). Para tu negocio, divide lo que gastas en atraer clientes entre los clientes nuevos que llegan y compáralo con lo que te cuesta que uno regrese.
+
+Preguntas frecuentes:
+- ¿Es cierto que un cliente nuevo cuesta 5 veces más?
+  Harvard Business Review reporta que cuesta de 5 a 25 veces más que conservar uno, según la industria.
+- ¿Cómo calculo el costo de un cliente nuevo?
+  Divide lo que gastas al mes en atraer clientes entre los clientes nuevos que llegan ese mes.
+- ¿Cuánto sube la utilidad si retengo más clientes?
+  La investigación de Bain & Company encontró que subir la retención 5% puede aumentar las utilidades entre 25% y 95%.
+
+## Por qué fallan los programas de lealtad (y cómo evitarlo)
+URL: https://retenia.mx/blog/por-que-fallan-los-programas-de-lealtad
+
+Los programas de lealtad fallan cuando son difíciles de usar, los premios están muy lejos o nadie le recuerda al cliente que existen. En México, el 89% de las empresas dice tener uno pero solo el 54% de los consumidores lo considera útil (EY 2025). Se evita con una tarjeta en el celular, sin app, premios alcanzables y avisos en el momento justo.
+
+Preguntas frecuentes:
+- ¿Por qué los clientes no usan los programas de lealtad?
+  Porque son difíciles de usar (apps, tarjetas de cartón), el premio está muy lejos o nadie les recuerda que existen.
+- ¿Cuántos sellos debe tener una tarjeta?
+  En negocios de visita frecuente, lo común es entre 6 y 10 sellos para que el premio se sienta alcanzable.
+- ¿Hace falta una app para tener programa de lealtad?
+  No. Con Retenia la tarjeta se guarda en Apple Wallet o Google Wallet escaneando un QR.
+
+## WhatsApp y celular para fidelizar clientes en México
+URL: https://retenia.mx/blog/whatsapp-y-celular-para-fidelizar-clientes-en-mexico
+
+En México, 98.6 millones de personas usan smartphone (INEGI, ENDUTIH 2024) y cerca del 93% de quienes usan internet tienen WhatsApp (DataReportal 2025). Por eso la mejor forma de fidelizar es una tarjeta que vive en el celular: se registra con un QR y su WhatsApp, se guarda en Apple o Google Wallet y le avisa cuando le falta poco para su premio.
+
+Preguntas frecuentes:
+- ¿Cuántos mexicanos usan WhatsApp?
+  Cerca del 93% de los usuarios de internet en México, según DataReportal (Digital 2025: Mexico).
+- ¿Mis clientes necesitan descargar una app?
+  No. La tarjeta se guarda en Apple Wallet o Google Wallet, que ya vienen en el celular.
+- ¿Para qué piden el WhatsApp al registrarse?
+  Para identificar al cliente aunque cambie de celular y ligar su historial de visitas a su número.

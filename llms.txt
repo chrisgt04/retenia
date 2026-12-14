@@ -69,6 +69,10 @@ Datos clave:
 - [Cómo vender paquetes de clases (pilates, yoga, gym) con cobro automático](https://retenia.mx/blog/como-vender-paquetes-de-clases)
 - [Agenda de citas para barbería y estética: cómo evitar empalmes y faltas](https://retenia.mx/blog/agenda-de-citas-para-barberia-y-estetica)
 - [Membresías para gimnasio con cobro automático por Mercado Pago](https://retenia.mx/blog/membresias-para-gimnasio-con-mercado-pago)
+- [Estadísticas de lealtad de clientes en México: datos 2026](https://retenia.mx/blog/estadisticas-de-lealtad-en-mexico)
+- [Cuánto cuesta un cliente nuevo vs. retener uno (con ejemplo)](https://retenia.mx/blog/costo-de-conseguir-un-cliente-nuevo-vs-retener)
+- [Por qué fallan los programas de lealtad (y cómo evitarlo)](https://retenia.mx/blog/por-que-fallan-los-programas-de-lealtad)
+- [WhatsApp y celular para fidelizar clientes en México](https://retenia.mx/blog/whatsapp-y-celular-para-fidelizar-clientes-en-mexico)
 
 ## Texto completo
 - [llms-full.txt](https://retenia.mx/llms-full.txt): resumen y preguntas frecuentes de cada página.
