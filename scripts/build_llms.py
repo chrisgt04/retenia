@@ -9,7 +9,10 @@ import re
 
 from build_blog import BASE, ROOT
 from blog_posts import POSTS
-from giros import GIROS
+from giros import GIROS as GIROS_1
+from giros_2 import GIROS_2
+
+GIROS = GIROS_1 + GIROS_2
 from funciones import FUNCIONES
 from comparativas import COMPARATIVAS
 from tarjetas import TARJETAS

@@ -7,12 +7,17 @@ import re
 from datetime import date
 
 from build_blog import BASE, FOOT, ROOT, SAME_AS, esc, head
-from giros import GIROS
+from giros import GIROS as GIROS_1
+from giros_2 import GIROS_2
+
+GIROS = GIROS_1 + GIROS_2
 
 SIGNUP = 'https://club.retenia.mx/registro?origen=web'
 # Funciones que más le sirven a cada giro (páginas de build_funciones.py).
 FUNCS = {'menu-digital': 'Menú digital con pedidos por WhatsApp', 'agenda-de-citas': 'Agenda de citas en línea', 'tarjeta-de-suscripcion': 'Paquetes de clases con cobro automático'}
-GIRO_FUNCS = {'cafeterias': ['menu-digital'], 'restaurantes': ['menu-digital'], 'esteticas': ['agenda-de-citas', 'tarjeta-de-suscripcion'], 'gimnasios': ['tarjeta-de-suscripcion'], 'consultorios': ['agenda-de-citas', 'tarjeta-de-suscripcion']}
+GIRO_FUNCS = {'cafeterias': ['menu-digital'], 'restaurantes': ['menu-digital'], 'esteticas': ['agenda-de-citas', 'tarjeta-de-suscripcion'], 'gimnasios': ['tarjeta-de-suscripcion'], 'consultorios': ['agenda-de-citas', 'tarjeta-de-suscripcion'],
+             'taquerias': ['menu-digital'], 'marisquerias': ['menu-digital'], 'panaderias': ['menu-digital'], 'heladerias': ['menu-digital'], 'opticas': ['agenda-de-citas'],
+             'lavanderias': ['tarjeta-de-suscripcion'], 'veterinarias': ['agenda-de-citas', 'tarjeta-de-suscripcion'], 'autolavados': ['tarjeta-de-suscripcion']}
 
 CSS = '''<style>
 .g-hero{display:grid;gap:18px;align-items:center}.g-hero figure{margin:0;display:flex;justify-content:center;background:radial-gradient(circle at 50% 72%,#cfeee0 0%,#eef6f1 58%,transparent 59%);border-radius:24px}
@@ -24,7 +29,7 @@ CSS = '''<style>
 .msgs{display:grid;gap:10px}.msg{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 16px;font-size:16px}.msg span{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
 .giros{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.giros a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink);font-size:15px}
 @media(max-width:859px){.g-hero figure{order:-1;max-width:260px;margin:0 auto}.g-hero figure img{height:190px}}
-@media(min-width:860px){.g-hero{grid-template-columns:1.2fr 1fr}.why{grid-template-columns:repeat(3,1fr)}.msgs{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:860px){.g-hero{grid-template-columns:1.2fr 1fr}.g-hero.solo{grid-template-columns:1fr;max-width:820px}.why{grid-template-columns:repeat(3,1fr)}.msgs{grid-template-columns:repeat(3,1fr)}}
 </style>'''
 
 STEPS = [
@@ -57,9 +62,9 @@ def build(g):
     faq = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in g['faq'])
     out = head(g['title'], g['description'], path, ld=ld, kind='website').replace('</head>', CSS + '\n</head>', 1) + f'''<main class="wrap wide">
 <nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a> › {esc(g["name"])}</nav>
-<section class="g-hero">
+<section class="g-hero{"" if g.get("img") else " solo"}">
 <div><h1>{esc(g["h1"])}</h1><div class="answer"><b>En corto</b>{g["answer"]}</div></div>
-<figure><img src="/heroimages/{g["img"]}.png" alt="" width="300" height="300" fetchpriority="high"></figure>
+{f'<figure><img src="/heroimages/{g["img"]}.png" alt="" width="300" height="300" fetchpriority="high"></figure>' if g.get("img") else ''}
 </section>
 {price}
 <h2>Por qué funciona en {esc(g["name"].lower())}</h2>
@@ -74,24 +79,48 @@ def build(g):
 <div class="btns"><a class="btn g" href="{SIGNUP}">Prueba 14 días gratis</a><a class="btn w" href="/agendar">Agendar demo gratis</a></div></div>
 <section class="faq"><h2>Preguntas frecuentes</h2>{faq}</section>
 {''.join(f'<p><a href="/{s}"><b>{esc(FUNCS[s])}</b></a> — incluido en tu plan.</p>' for s in GIRO_FUNCS.get(g["slug"], [])) and '<h2>También para ' + esc(g["name"].lower()) + '</h2>' + ''.join(f'<p><a href="/{s}"><b>{esc(FUNCS[s])}</b></a> — incluido en tu plan.</p>' for s in GIRO_FUNCS.get(g["slug"], []))}
-<section><h2>Otros giros</h2><div class="giros">{others}</div><p style="margin-top:14px"><a href="/blog/ideas-programa-de-lealtad-por-giro">Más ideas de programas de lealtad por giro →</a></p></section>
+<section><h2>Otros giros</h2><div class="giros">{others}<a href="/giros">Ver todos →</a></div><p style="margin-top:14px"><a href="/blog/ideas-programa-de-lealtad-por-giro">Más ideas de programas de lealtad por giro →</a></p></section>
 </main>
 ''' + FOOT
     (ROOT / f'{g["slug"]}.html').write_text(out)
+
+
+def build_index():
+    """/giros: índice de todas las landings por giro (el pie del sitio liga aquí en vez de listar las 15)."""
+    title = 'Programa de lealtad por giro: ejemplos para tu negocio | Retenia'
+    desc = 'Tarjeta de lealtad digital para cafeterías, restaurantes, taquerías, estéticas, gimnasios, ópticas, lavanderías y más: ideas de premios y mensajes para cada giro.'
+    ld = [{'@context': 'https://schema.org', '@type': 'CollectionPage', 'name': title, 'description': desc, 'url': f'{BASE}/giros', 'inLanguage': 'es-MX',
+           'hasPart': [{'@type': 'WebPage', 'name': g['h1'], 'url': f'{BASE}/{g["slug"]}'} for g in GIROS]},
+          {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+              {'@type': 'ListItem', 'position': 1, 'name': 'Inicio', 'item': f'{BASE}/'},
+              {'@type': 'ListItem', 'position': 2, 'name': 'Por giro', 'item': f'{BASE}/giros'}]}]
+    cards = ''.join(f'<a href="/{g["slug"]}"><h3>{esc(g["name"])}</h3><p>{esc(g["description"].split(":")[0])}.</p></a>' for g in GIROS)
+    css = '<style>.gl{display:grid;gap:12px}.gl a{display:block;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;text-decoration:none;color:var(--ink)}.gl h3{margin:0 0 4px;font-size:18px}.gl p{margin:0;color:var(--muted);font-size:15px}@media(min-width:700px){.gl{grid-template-columns:repeat(2,1fr)}}@media(min-width:1000px){.gl{grid-template-columns:repeat(3,1fr)}}</style>'
+    out = head(title, desc, '/giros', ld=ld, kind='website').replace('</head>', css + '\n</head>', 1) + f'''<main class="wrap wide">
+<nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a> › Por giro</nav>
+<h1>Programa de lealtad para tu giro</h1>
+<div class="answer"><b>En corto</b>Retenia funciona igual para cualquier negocio con clientes que regresan: tarjeta en Apple y Google Wallet, sellos, puntos o cashback, y avisos para volver. Aquí tienes ideas de premios y mensajes para cada giro.</div>
+<div class="gl">{cards}</div>
+<div class="cta-box"><h3>¿Tu giro no está aquí?</h3><p>Funciona para cualquier negocio con clientes frecuentes. Desde $5 pesos al día, más IVA.</p>
+<div class="btns"><a class="btn g" href="{SIGNUP}">Prueba 14 días gratis</a><a class="btn w" href="/agendar">Agendar demo gratis</a></div></div>
+</main>
+''' + FOOT
+    (ROOT / 'giros.html').write_text(out)
 
 
 def update_sitemap():
     today = date.today().isoformat()
     sm = ROOT / 'sitemap.xml'
     s = sm.read_text()
-    for g in GIROS:
+    for g in [*GIROS, {'slug': 'giros'}]:
         s = re.sub(rf'\s*<url><loc>{re.escape(BASE)}/{g["slug"]}</loc>.*?</url>', '', s, flags=re.S)
-    urls = [f'  <url><loc>{BASE}/{g["slug"]}</loc><lastmod>{today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>' for g in GIROS]
+    urls = [f'  <url><loc>{BASE}/giros</loc><lastmod>{today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>'] + [f'  <url><loc>{BASE}/{g["slug"]}</loc><lastmod>{today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>' for g in GIROS]
     sm.write_text(s.replace('</urlset>', '\n'.join(urls) + '\n</urlset>'))
 
 
 if __name__ == '__main__':
     for g in GIROS:
         build(g)
+    build_index()
     update_sitemap()
     print(f'{len(GIROS)} landings por giro; sitemap actualizado:', ', '.join('/' + g['slug'] for g in GIROS))
