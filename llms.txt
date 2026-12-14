@@ -38,6 +38,16 @@ Datos clave:
 - [Estéticas y barberías](https://retenia.mx/esteticas): Tarjeta de lealtad digital para estéticas, salones y barberías: sellos por corte o servicio, recordatorio para su próxima cita y regalo de cumpleaños. Desde $5 pesos al día.
 - [Gimnasios](https://retenia.mx/gimnasios): Programa de lealtad para gimnasios: membresía en Apple y Google Wallet, visitas registradas con QR, premios por constancia y avisos a quien deja de venir. Desde $5 pesos al día.
 - [Consultorios y clínicas](https://retenia.mx/consultorios): Programa de lealtad para consultorios y clínicas: tarjeta en Apple y Google Wallet, recordatorio de su próxima visita y beneficios para pacientes frecuentes. Desde $5 pesos al día.
+- [Taquerías](https://retenia.mx/taquerias): Tarjeta de sellos o puntos para taquerías en Apple y Google Wallet: tus clientes se registran con un QR, suman en cada orden y reciben avisos para volver. Desde $5 pesos al día.
+- [Marisquerías](https://retenia.mx/marisquerias): Tarjeta de lealtad digital para marisquerías: visitas, puntos o cashback en Apple y Google Wallet, avisos para que regresen y tablero de clientes. Desde $5 pesos al día.
+- [Panaderías](https://retenia.mx/panaderias): Tarjeta de sellos o puntos para panaderías y pastelerías en Apple y Google Wallet: tus clientes juntan en cada compra y reciben avisos. Desde $5 pesos al día.
+- [Heladerías y neverías](https://retenia.mx/heladerias): Tarjeta de sellos para heladerías, neverías y paleterías en Apple y Google Wallet: el cliente junta sellos en cada compra y recibe avisos para volver. Desde $5 pesos al día.
+- [Ópticas](https://retenia.mx/opticas): Tarjeta de lealtad digital para ópticas: puntos o cashback en Apple y Google Wallet, recordatorio de revisión y agenda de citas. Desde $5 pesos al día.
+- [Refaccionarias](https://retenia.mx/refaccionarias): Tarjeta de puntos o cashback para refaccionarias y talleres en Apple y Google Wallet: premia a mecánicos y clientes frecuentes y recuérdales su servicio. Desde $5 pesos al día.
+- [Lavanderías](https://retenia.mx/lavanderias): Tarjeta de sellos o paquetes de servicios para lavanderías y tintorerías en Apple y Google Wallet: premia cada carga y vende paquetes prepagados. Desde $5 pesos al día.
+- [Veterinarias](https://retenia.mx/veterinarias): Tarjeta de lealtad digital para veterinarias y grooming: sellos por baño, puntos en alimento, agenda de citas y recordatorios. Desde $5 pesos al día.
+- [Autolavados](https://retenia.mx/autolavados): Tarjeta de sellos y paquetes de lavadas para autolavados en Apple y Google Wallet: premia cada lavada y vende membresías mensuales. Desde $5 pesos al día.
+- [Boutiques y tiendas de ropa](https://retenia.mx/boutiques): Tarjeta de puntos o cashback para boutiques y tiendas de ropa en Apple y Google Wallet: premia cada compra y avisa de nuevas colecciones a tus clientas. Desde $5 pesos al día.
 
 ## Comparativas
 - [Retenia vs Boomerangme](https://retenia.mx/comparativa/retenia-vs-boomerangme): Retenia y Boomerangme frente a frente: precio en pesos o dólares, WhatsApp, menú digital, agenda, paquetes con cobro automático y soporte en México.
