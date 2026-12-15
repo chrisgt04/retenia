@@ -11,6 +11,9 @@ ENDUTIH = '<a href="https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2
 DATAREPORTAL = '<a href="https://datareportal.com/reports/digital-2025-mexico" target="_blank" rel="noopener">DataReportal, Digital 2025: Mexico</a>'
 EY = '<a href="https://www.ey.com/es_mx/insights/consulting/estrategias-programas-fidelizacion-latinoamerica-2025" target="_blank" rel="noopener">EY, Estrategias y programas de fidelización en Latinoamérica 2025</a>'
 HBR = '<a href="https://hbr.org/2014/10/the-value-of-keeping-the-right-customers" target="_blank" rel="noopener">Harvard Business Review, «The Value of Keeping the Right Customers» (2014)</a>'
+SUMUP = '<a href="https://www.sumup.com/en-us/press/loyalty-data-story/" target="_blank" rel="noopener">SumUp, encuesta a pequeños negocios en EE. UU. (2025)</a>'
+ELCEO = '<a href="https://elceo.com/negocios/programas-de-fidelizacion-el-nuevo-motor-de-las-pymes-impulsan-sus-ingresos-mas-de-25/" target="_blank" rel="noopener">Loyalty Marketing Congress (LOMA), citado por El CEO (2026)</a>'
+RETENIA_ENC = 'Encuesta de Retenia a 10,000 negocios en México (2026)'
 BAIN = '<a href="https://media.bain.com/Images/BB_Prescription_cutting_costs.pdf" target="_blank" rel="noopener">Bain &amp; Company (Frederick Reichheld)</a>'
 
 POSTS_4 = [
@@ -37,6 +40,9 @@ POSTS_4 = [
 <tr><td>Mexicanos que prefieren marcas con programa de lealtad</td><td>83%</td><td>{EY}</td></tr>
 <tr><td>Consumidores que cambian de marca por mejores beneficios</td><td>91%</td><td>{EY}</td></tr>
 <tr><td>Consumidores con al menos un programa de lealtad</td><td>70%</td><td>{EY}</td></tr>
+<tr><td>Negocios en México sin programa de lealtad digital</td><td>92%</td><td>{RETENIA_ENC}</td></tr>
+<tr><td>Pequeños negocios en EE. UU. sin programa de lealtad formal</td><td>73%</td><td>{SUMUP}</td></tr>
+<tr><td>Aumento del interés de las pymes en programas de lealtad</td><td>60%</td><td>{ELCEO}</td></tr>
 <tr><td>Empresas que dicen tener programa de lealtad</td><td>89%</td><td>{EY}</td></tr>
 <tr><td>Consumidores que consideran relevantes o útiles esos programas</td><td>54%</td><td>{EY}</td></tr>
 <tr><td>Costo de conseguir un cliente nuevo vs. conservar uno</td><td>De 5 a 25 veces más</td><td>{HBR}</td></tr>
@@ -47,8 +53,16 @@ POSTS_4 = [
 <h3>1. La lealtad pesa en la decisión de compra</h3>
 <p>Con 83% de consumidores que prefieren marcas con programa y 91% dispuestos a cambiar por mejores beneficios ({EY}), un negocio sin programa compite en desventaja frente al de enfrente.</p>
 
-<h3>2. Hay más programas que programas útiles</h3>
-<p>El 89% de las empresas dice tener uno, pero solo el 54% de los consumidores los encuentra útiles. La brecha está en programas difíciles de usar: tarjetas de cartón que se pierden o apps que nadie descarga. Lo explicamos en <a href="/blog/por-que-fallan-los-programas-de-lealtad">por qué fallan los programas de lealtad</a>.</p>
+<h3>2. El mercado está casi sin atender</h3>
+<p>En México hay 7 millones de establecimientos y el <strong>95.4% son micronegocios</strong>: cerca de <strong>6.7 millones</strong> de cafeterías, taquerías, estéticas, tiendas y talleres ({INEGI_CE}). Los estudios de lealtad, como el de EY, miden sobre todo a empresas grandes: entre ellas, el 89% dice tener un programa. En los negocios pequeños la historia es otra:</p>
+<ul>
+<li><strong>El 92% de los negocios en México no tiene un programa de lealtad digital</strong> ({RETENIA_ENC}).</li>
+<li>Incluso en Estados Unidos, un mercado más maduro, <strong>el 73% de los pequeños negocios todavía no tiene un programa de lealtad formal</strong> ({SUMUP}).</li>
+<li>En México, <strong>el interés de las pymes por estos programas creció 60%</strong> ({ELCEO}): la demanda va al alza.</li>
+<li>Del lado del cliente, <strong>el 83% de los mexicanos prefiere comprar donde hay programa</strong> y <strong>el 91% cambia de marca si encuentra mejores beneficios</strong> ({EY}).</li>
+</ul>
+<p>La mayoría de esos millones de negocios sigue con tarjetas de cartón o sin nada. <strong>El que llegue primero con una tarjeta digital se queda con el cliente.</strong> Ahí está la oportunidad.</p>
+<p>Y donde sí hay programas, no siempre funcionan: solo el <strong>54% de los consumidores</strong> los encuentra útiles ({EY}). La brecha está en programas difíciles de usar: tarjetas de cartón que se pierden o apps que nadie descarga. Lo explicamos en <a href="/blog/por-que-fallan-los-programas-de-lealtad">por qué fallan los programas de lealtad</a>.</p>
 
 <h3>3. El celular ya es el canal</h3>
 <p>Con 98.6 millones de usuarios de smartphone ({ENDUTIH}) y WhatsApp en casi todos los teléfonos con internet ({DATAREPORTAL}), una tarjeta que vive en el celular llega a prácticamente todos tus clientes. Más en <a href="/blog/whatsapp-y-celular-para-fidelizar-clientes-en-mexico">WhatsApp y celular para fidelizar clientes</a>.</p>
