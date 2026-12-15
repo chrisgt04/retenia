@@ -2,11 +2,14 @@
    Inclúyelo en el <head> de cualquier página: <script src="/assets/track.js"></script>
    Llama window.rtTrack('Evento', {..}) para eventos propios (ej. el formulario de /agendar). */
 (function(){
-  // Microsoft Clarity
-  (function(c,l,a,r,i,t,y){
+  // Microsoft Clarity: la cola se crea al momento (los eventos no se pierden) y el script se baja cuando la página ya
+  // se pintó (inactivo o primer scroll/toque), para no competir con la carga en celular.
+  (function(c,l,a,r,i){
     c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-    t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-    y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    function load(){if(c.__rtClarity)return;c.__rtClarity=1;var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;l.head.appendChild(t);}
+    function later(){'requestIdleCallback' in c?c.requestIdleCallback(load,{timeout:3000}):setTimeout(load,2000);}
+    if(l.readyState==='complete')later();else c.addEventListener('load',later);
+    ['scroll','pointerdown','keydown','touchstart'].forEach(function(e){c.addEventListener(e,load,{once:true,passive:true});});
   })(window, document, "clarity", "script", "yul43sqvd4");
 
   var page=location.pathname.replace(/\.html$/,'')||'/';
