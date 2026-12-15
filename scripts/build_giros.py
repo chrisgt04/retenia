@@ -26,7 +26,7 @@ CSS = '''<style>
 .price b{font-family:'Bricolage Grotesque',sans-serif;font-size:28px;display:block;line-height:1.1}.price small{color:var(--muted);font-size:14px}
 .btn.d{background:var(--ink);color:#fff}
 .why{display:grid;gap:12px}.why div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}.why h3{margin:0 0 4px;font-size:18px}.why p{margin:0;color:var(--muted);font-size:16px}
-.msgs{display:grid;gap:10px}.msg{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 16px;font-size:16px}.msg span{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--g)}
+.msgs{display:grid;gap:10px}.msg{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 16px;font-size:16px}.msg span{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gd)}
 .giros{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.giros a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;color:var(--ink);font-size:15px}
 @media(max-width:859px){.g-hero figure{order:-1;max-width:260px;margin:0 auto}.g-hero figure img{height:190px}}
 @media(min-width:860px){.g-hero{grid-template-columns:1.2fr 1fr}.g-hero.solo{grid-template-columns:1fr;max-width:820px}.why{grid-template-columns:repeat(3,1fr)}.msgs{grid-template-columns:repeat(3,1fr)}}
@@ -64,7 +64,7 @@ def build(g):
 <nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a> › {esc(g["name"])}</nav>
 <section class="g-hero{"" if g.get("img") else " solo"}">
 <div><h1>{esc(g["h1"])}</h1><div class="answer"><b>En corto</b>{g["answer"]}</div></div>
-{f'<figure><img src="/heroimages/{g["img"]}.png" alt="" width="300" height="300" fetchpriority="high"></figure>' if g.get("img") else ''}
+{f'<figure><img src="/heroimages/{g["img"]}.webp" alt="" width="169" height="300" fetchpriority="high"></figure>' if g.get("img") else ''}
 </section>
 {price}
 <h2>Por qué funciona en {esc(g["name"].lower())}</h2>

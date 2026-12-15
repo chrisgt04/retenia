@@ -49,7 +49,7 @@ def build(f):
 <nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a> › {esc(f["name"])}</nav>
 <section class="g-hero">
 <div><h1>{esc(f["h1"])}</h1><div class="answer"><b>En corto</b>{f["answer"]}</div></div>
-<figure><img src="/heroimages/{f["img"]}.png" alt="" width="300" height="300" fetchpriority="high"></figure>
+<figure><img src="/heroimages/{f["img"]}.webp" alt="" width="169" height="300" fetchpriority="high"></figure>
 </section>
 {price}
 <h2>Qué incluye</h2>

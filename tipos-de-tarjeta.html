@@ -26,7 +26,8 @@
   <link rel="icon" href="/assets/favicon.png?v=2">
   <link rel="apple-touch-icon" href="/assets/favicon.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Instrument+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Instrument+Sans:wght@400;500;600&display=swap"></noscript>
   <style>
 :root{--g:#1f9371;--gd:#0e4a3b;--mint:#a8ebd3;--ink:#0e1a15;--muted:#46524d;--cream:#faf9f5;--line:#e6e4dc}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -43,7 +44,7 @@ h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(32px,5vw,46px);l
 .meta{font-size:14px;color:var(--muted);margin-bottom:22px}
 h2{font-family:'Bricolage Grotesque',sans-serif;font-size:27px;line-height:1.2;margin:40px 0 10px;letter-spacing:-.01em}
 .answer{background:#fff;border:1px solid var(--line);border-left:5px solid var(--g);border-radius:18px;padding:18px 20px;margin:0 0 26px}
-.answer b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--g);margin-bottom:4px}
+.answer b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gd);margin-bottom:4px}
 .disclosure{background:#fff7e6;border-radius:14px;padding:12px 16px;font-size:15px}
 table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px;background:#fff;border-radius:14px;overflow:hidden;display:block;overflow-x:auto}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef6f1;font-weight:600}
