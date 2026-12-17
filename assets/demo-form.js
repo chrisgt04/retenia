@@ -4,7 +4,7 @@
    Envía a n8n (webhook) con gating (>1 sucursal y ticket>=300) y redirige a Calendly. */
 (function(){
   var CAL="https://calendly.com/hola-retenia/30min";
-  var HOOK="https://n8n.unifai.com.mx/webhook/87e15310-bc00-4a0d-a3cf-a5e1b724b389";
+  var HOOK="https://club.retenia.mx/api/leads/negocio";
   var LADAS=[["🇲🇽","+52"],["🇺🇸","+1"],["🇨🇴","+57"],["🇦🇷","+54"],["🇨🇱","+56"],["🇵🇪","+51"],["🇪🇨","+593"],["🇬🇹","+502"],["🇪🇸","+34"]];
   var GIROS=["Cafetería","Restaurante","Estética / Salón de belleza","Gimnasio / Fitness","Tienda / Retail","Panadería","Consultorio","Veterinaria","Servicios profesionales","Área de juegos infantil","Otro"];
   var SUC=["1","2 – 5","6 – 10","11 – 20","Más de 20"];
