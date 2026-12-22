@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script>/* GTM (y con él Meta Pixel) se carga cuando la página ya se pintó. */(function(){function g(){if(window.__rtGtm)return;window.__rtGtm=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtm.js?id=GTM-N2DQ926B';document.head.appendChild(s);}function later(){'requestIdleCallback' in window?requestIdleCallback(g,{timeout:2500}):setTimeout(g,1500);}if(document.readyState==='complete')later();else addEventListener('load',later);['scroll','pointerdown','keydown','touchstart'].forEach(function(e){addEventListener(e,g,{once:true,passive:true});});})();</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<title>Retenia Plazas · Mapa 3D, lealtad y datos para tu plaza comercial</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Convierte tu plaza en un mapa 3D que tus visitantes usan desde su celular: búsqueda de tiendas, rutas, ofertas, tarjeta de lealtad en Wallet, WhatsApp y datos de cada visita.">
+<link rel="canonical" href="https://retenia.mx/plazas">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Retenia Plazas · Mapa 3D, lealtad y datos para tu plaza">
+<meta property="og:description" content="Un mapa 3D de tu plaza con rutas, ofertas, tarjeta en Wallet y WhatsApp. Cada búsqueda y cada ruta se vuelve un dato.">
+<meta property="og:url" content="https://retenia.mx/plazas">
+<meta property="og:image" content="https://retenia.mx/assets/og/home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Retenia">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.png?v=2">
+<link rel="apple-touch-icon" href="/assets/favicon.png?v=2">
+<link rel="stylesheet" href="/plazas/vendor/google-fonts/fonts.css">
+<style>body{margin:0;background:#f5f1e8;font-family:Geist,system-ui,sans-serif}</style>
+<script>
+/* La página vive en /plazas (sin diagonal final): sus componentes se cargan de /plazas/. */
+window.__resources = { './HeroSlider.dc.html': '/plazas/HeroSlider.dc.html', './FlujoVisitantes.dc.html': '/plazas/FlujoVisitantes.dc.html' };
+</script>
+<script src="/plazas/vendor/react.js"></script>
+<script src="/plazas/vendor/react-dom.js"></script>
+<script src="/plazas/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:Geist,system-ui,sans-serif;color:#161616;background:#f5f1e8}
+a{color:#1f6b33}a:hover{color:#0f2a17}
+@keyframes sway{from{transform:rotateZ(-9deg)}to{transform:rotateZ(9deg)}}
+@keyframes unsway{from{transform:rotateZ(9deg)}to{transform:rotateZ(-9deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(26px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.8);opacity:0}}
+@keyframes pass{0%,15%{transform:translateY(120%) rotate(8deg);opacity:0}30%,80%{transform:none;opacity:1}100%{transform:translateY(-12px);opacity:0}}
+@keyframes spark{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.4)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.sway{transform-style:preserve-3d;animation:sway 16s ease-in-out infinite alternate}
+.unsway{transform-style:preserve-3d;animation:unsway 16s ease-in-out infinite alternate}
+.p3{transform-style:preserve-3d}
+.face{position:absolute;transition:transform 1s cubic-bezier(.2,.9,.2,1),height 1s cubic-bezier(.2,.9,.2,1),width 1s cubic-bezier(.2,.9,.2,1),background .5s,opacity .5s}
+.blk{position:absolute;transform-style:preserve-3d;cursor:pointer;transition:opacity .5s}
+.blk:hover .top{filter:brightness(1.12)}
+.floor{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1,.4,1),opacity .6s}
+.rise{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.badge{animation:pulse 1.8s ease-in-out infinite}
+.ping{animation:ping 1.6s ease-out infinite}
+.lay{transition:background .25s,border-color .25s,transform .2s}.lay:hover{transform:translateY(-1px)}
+.row{transition:background .2s,transform .2s}.row:hover{background:#eef5ee;transform:translateX(3px)}
+.btn{transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 26px -14px rgba(15,42,23,.7)}
+.lift{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}.lift:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(0,0,0,.35)}
+.offer .tag{transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.offer:hover .tag{transform:rotate(-8deg) scale(1.15)}
+.passanim{animation:pass 5s cubic-bezier(.3,1.2,.5,1) infinite}
+.sp{position:absolute;width:7px;height:7px;border-radius:9px;animation:spark .8s ease-out both}
+.gbar{transform-origin:bottom;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+.planline{stroke-dasharray:100;animation:draw 2.2s ease-in-out both}
+.sky{background:linear-gradient(180deg,#c3d8e2 0%,#d9e6ea 40%,#eaefe9 78%,#f5f1e8 100%)}
+.cloud{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-50px)}to{transform:translateX(50px)}}
+h2{color:#1b4d2e;font-weight:700!important;letter-spacing:-0.045em!important}
+.dk h2{color:#fff}
+.hd{color:#1b4d2e;font-weight:700!important;letter-spacing:-0.05em!important}
+.stage{perspective:2200px}
+.tiltwin{transform:rotateX(10deg) scale(.97);transform-origin:50% 0;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.stage:hover .tiltwin{transform:rotateX(1deg) scale(1)}
+.cta{transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s}.cta:hover{transform:translateY(-2px);box-shadow:0 16px 30px -16px rgba(0,0,0,.6)}
+.cta .arr{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.cta:hover .arr{transform:rotate(45deg)}
+.tc{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.tc:hover{transform:var(--t) translateY(-8px)!important}
+@keyframes hsw{0%,100%{clip-path:inset(0 72% 0 0)}50%{clip-path:inset(0 28% 0 0)}}
+@keyframes hswl{0%,100%{left:28%}50%{left:72%}}
+.hsweep{animation:hsw 8s ease-in-out infinite}.hsweepl{animation:hswl 8s ease-in-out infinite}
+.hsroute{animation:draw 2.4s cubic-bezier(.4,0,.2,1) infinite alternate}
+@keyframes fvmv{from{offset-distance:0%;opacity:0}8%{opacity:1}85%{opacity:1}to{offset-distance:100%;opacity:0}}
+@keyframes fvms{from{offset-distance:0%;opacity:0;transform:scale(1)}8%{opacity:1}90%{opacity:1;transform:scale(1)}to{offset-distance:100%;opacity:0;transform:scale(.3)}}
+.fvdot{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:99px;box-shadow:0 0 0 3px rgba(255,255,255,.7);offset-rotate:0deg;animation:fvmv var(--t) linear infinite;animation-delay:var(--d)}
+.fvdot.sv{animation-name:fvms}
+@keyframes fvb{0%,100%{transform:rotate(-6deg)}40%{transform:rotate(-6deg) scale(1.04)}}
+.fvcard{animation:fvb 1.1s ease-in-out infinite}
+@keyframes fl2{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.fl2{animation:fl2 5s ease-in-out infinite}
+@media (max-width: 700px){
+.navpill{display:none!important}
+.hd{font-size:44px!important;line-height:1!important}
+h2{font-size:32px!important;line-height:1.08!important}
+#inicio{padding:110px 16px 60px!important}
+.tiltwin{transform:none!important}
+.appdir{display:none!important}
+.appmap{min-height:330px!important;flex-basis:100%!important}
+.scene{transform:scale(.52)}
+.apppanel{max-width:none!important;border-left:0!important;border-top:1px solid #eef1ec}
+.fc1{left:-4px!important;top:-46px!important;transform:scale(.78);transform-origin:left top}
+.fc2,.fc3{display:none!important}
+.fc4{left:auto!important;right:6px!important;bottom:-24px!important}
+.g2{grid-template-columns:1fr!important}
+.fvvis{zoom:.54;flex-basis:auto!important}
+.pad48{padding:24px!important}
+.heat{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+section,footer{padding-left:16px!important;padding-right:16px!important}
+.tc[style*="perspective"]{transform:none!important}
+b[style*="font-size: 72px"]{font-size:54px!important}
+}
+@media (prefers-reduced-motion: reduce){.hsweep,.hsweepl,.hsroute,.fvdot,.fvcard{animation:none!important}.cloud,.tiltwin{animation:none!important;transition:none!important}.fl2,.sway,.unsway,.rise,.badge,.ping,.passanim,.sp,.gbar,.planline{animation:none!important}.face,.floor{transition:none!important}}
+</style>
+</helmet>
+<div style="overflow: hidden">
+
+<header style="position: sticky; top: 0; z-index: 30; padding: 14px 24px; background: linear-gradient(180deg, rgba(195,216,226,.85), rgba(195,216,226,0)); backdrop-filter: blur(6px)">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="/" style="display: flex; align-items: center; gap: 8px; text-decoration: none; color: #161616"><span style="font-weight: 800; font-size: 22px; letter-spacing: -0.04em">Retenia</span><span style="font-size: 12px; font-weight: 600; color: #fff; background: #1b4d2e; padding: 3px 8px; border-radius: 999px">Plazas</span></a>
+<nav class="navpill" aria-label="Secciones" style="display: flex; flex-wrap: wrap; gap: 4px; background: #fff; border-radius: 999px; padding: 5px; box-shadow: 0 10px 30px -18px rgba(15,42,23,.5); font-size: 14px"><a href="#mapa" style="color: #fff; background: #1f6b33; text-decoration: none; padding: 8px 14px; border-radius: 999px">Mapa 3D</a><a href="#como" style="color: #161616; text-decoration: none; padding: 8px 14px; border-radius: 999px">Cómo funciona</a><a href="#lealtad" style="color: #161616; text-decoration: none; padding: 8px 14px; border-radius: 999px">Lealtad</a><a href="#porque" style="color: #161616; text-decoration: none; padding: 8px 14px; border-radius: 999px">Por qué Retenia</a><a href="#faq" style="color: #161616; text-decoration: none; padding: 8px 14px; border-radius: 999px">Preguntas</a></nav>
+<a href="#contacto" class="cta" style="height: 48px; padding: 0 5px 0 18px; border-radius: 999px; background: #fff; color: #161616; text-decoration: none; display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; box-shadow: 0 10px 30px -18px rgba(15,42,23,.5)">Agendar demo<span class="arr" style="width: 36px; height: 36px; border-radius: 999px; background: #2f9e4f; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a>
+</div>
+</header>
+
+<section id="inicio" class="sky" style="position: relative; overflow: hidden; margin-top: -78px; padding: 128px 24px 80px">
+<span class="cloud" style="left: -8%; top: 90px; width: 620px; height: 260px"></span><span class="cloud" style="right: -6%; top: 40px; width: 560px; height: 240px; animation-delay: -9s"></span><span class="cloud" style="left: 30%; top: 520px; width: 760px; height: 300px; animation-delay: -16s; opacity: .8"></span>
+<div style="max-width: 1240px; margin: 0 auto; position: relative">
+<div class="rise" style="text-align: center; max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 18px">
+<span style="font-size: 13px; color: #1f6b33; background: rgba(255,255,255,.75); padding: 7px 14px; border-radius: 999px; font-weight: 500"><span style="color: #2f9e4f">●</span> Mapa 3D · Wallet · WhatsApp</span>
+<h1 class="hd" style="margin: 0; font-size: 78px; line-height: .96; max-width: 900px">Por fin sabrás qué pasa dentro de tu plaza.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #33413a; max-width: 640px">Retenia convierte tu plaza en un mapa 3D que tus visitantes usan desde su celular. Cada búsqueda, cada ruta y cada tarjeta guardada se vuelve un dato que hoy no tienes.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center"><a href="#contacto" class="cta" style="height: 54px; padding: 0 8px 0 24px; border-radius: 999px; background: #161616; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 14px; font-weight: 500">Agendar demo<span class="arr" style="width: 38px; height: 38px; border-radius: 999px; background: #2f9e4f; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a><a href="#como" class="cta" style="height: 54px; padding: 0 24px; border-radius: 999px; background: #fff; color: #161616; text-decoration: none; display: flex; align-items: center; font-weight: 500">Ver cómo funciona</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; font-size: 14px; color: #4a4a4a"><span><span style="color: #2f9e4f">●</span> Experiencia del visitante</span><span><span style="color: #2f9e4f">●</span> Mercadotecnia y lealtad</span><span><span style="color: #2f9e4f">●</span> Datos de tu plaza</span></div>
+</div>
+
+<div style="margin-top: 52px">
+<dc-import name="HeroSlider" hint-size="100%,540px"></dc-import>
+</div>
+</div>
+</section>
+
+<section id="flujo" style="padding: 110px 24px 90px">
+<dc-import name="FlujoVisitantes" hint-size="100%,560px"></dc-import>
+</section>
+
+<section id="mapa" style="background: linear-gradient(180deg, #f5f1e8, #dfe9ec 60%, #f5f1e8); padding: 100px 24px 110px; overflow: hidden">
+<div style="max-width: 1240px; margin: 0 auto; position: relative">
+<div style="text-align: center; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 14px"><span style="font-size: 13px; color: #1f6b33; font-weight: 600">Pruébalo</span><h2 style="margin: 0; font-size: 52px; line-height: 1.02">Así lo usan tus visitantes</h2><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4a4a4a">Busca una tienda, cambia de piso, gira el mapa, prende las capas y guarda la tarjeta. Es la misma experiencia que abre tu visitante desde un QR.</p></div>
+<div class="stage" style="position: relative; margin-top: 60px">
+<div class="fl2 fc1" style="position: absolute; z-index: 6; left: -92px; top: -64px"><div class="tc" style="--t: rotate(-8deg); transform: rotate(-8deg); width: 230px; border-radius: 22px; background: linear-gradient(140deg, #4f8f5d, #2f6b3f); color: #fff; padding: 16px 18px; box-shadow: 0 30px 50px -24px rgba(15,42,23,.7), inset 0 1px 0 rgba(255,255,255,.25)"><div style="display: flex; justify-content: space-between; align-items: flex-start"><span><span style="font-size: 11px; opacity: .85">Ruta activa</span><br><b style="font-size: 20px; letter-spacing: -0.02em">Cine Plaza</b></span><b style="font-size: 34px; line-height: 1">2<span style="font-size: 14px">min</span></b></div><div style="margin-top: 12px; background: #fff; color: #161616; border-radius: 999px; padding: 6px 10px 6px 6px; display: flex; align-items: center; gap: 8px; font-size: 12px"><span style="width: 20px; height: 20px; border-radius: 99px; background: #2f9e4f; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700">↑</span>Planta alta<span style="margin-left: auto; color: #4a4a4a">desde un QR</span></div></div></div>
+<div class="fl2 fc2" style="animation-delay: -2.5s; position: absolute; z-index: 6; right: -92px; top: -40px"><div class="tc" style="--t: rotate(6deg); transform: rotate(6deg); width: 220px; border-radius: 22px; background: #fff; padding: 16px; box-shadow: 0 30px 50px -24px rgba(15,42,23,.55)"><div style="display: flex; justify-content: space-between"><b style="font-size: 15px; letter-spacing: -0.02em">Tiendas más<br>tocadas</b><span style="font-size: 11px; color: #1f6b33; background: #e3f4e7; height: 20px; padding: 0 8px; border-radius: 99px; display: flex; align-items: center">30 días</span></div><div style="display: flex; align-items: flex-end; gap: 5px; height: 54px; margin-top: 12px"><span style="flex: 1; height: 40%; background: #cfe3d3; border-radius: 4px"></span><span style="flex: 1; height: 62%; background: #cfe3d3; border-radius: 4px"></span><span style="flex: 1; height: 100%; background: #2f6b3f; border-radius: 4px"></span><span style="flex: 1; height: 74%; background: #4f8f5d; border-radius: 4px"></span><span style="flex: 1; height: 50%; background: #cfe3d3; border-radius: 4px"></span><span style="flex: 1; height: 30%; background: #cfe3d3; border-radius: 4px"></span></div><span style="font-size: 11px; color: #4a4a4a">Cada toque se registra al momento</span></div></div>
+<div class="fl2 fc3" style="animation-delay: -4s; position: absolute; z-index: 6; right: 40px; bottom: -26px"><div class="tc" style="--t: rotate(-3deg); transform: rotate(-3deg); background: #fff; border-radius: 999px; padding: 8px 18px 8px 8px; display: flex; align-items: center; gap: 10px; box-shadow: 0 24px 40px -22px rgba(15,42,23,.55)"><span style="width: 34px; height: 34px; border-radius: 99px; background: #161616; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span><span style="font-size: 11px; color: #4a4a4a">WhatsApp automático<br><b style="font-size: 14px; color: #161616">"Te esperamos el sábado" enviado</b></span></div></div>
+<div class="fl2 fc4" style="animation-delay: -1s; position: absolute; z-index: 6; left: 30px; bottom: -30px"><div class="tc" style="--t: rotate(4deg); transform: rotate(4deg); background: #fff; border-radius: 20px; padding: 12px 14px; display: flex; align-items: center; gap: 10px; box-shadow: 0 24px 40px -22px rgba(15,42,23,.55)"><span style="width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #0f2a17, #2f9e4f); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 6h20v12H2zM2 10h20"></path></svg></span><span style="font-size: 11px; color: #4a4a4a">Tarjeta de la plaza<br><b style="font-size: 14px; color: #161616">Guardada en Apple Wallet</b></span></div></div>
+<div class="tiltwin" style="background: #fff; border-radius: 30px; box-shadow: 0 70px 120px -50px rgba(15,42,23,.55), 0 0 0 1px rgba(255,255,255,.8); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #eef1ec"><span style="width: 11px; height: 11px; border-radius: 99px; background: #e6e9e4"></span><span style="width: 11px; height: 11px; border-radius: 99px; background: #e6e9e4"></span><span style="width: 11px; height: 11px; border-radius: 99px; background: #e6e9e4"></span><span style="margin-left: 12px; font-size: 13px; color: #4a4a4a; background: #f4f6f1; padding: 6px 14px; border-radius: 999px">club.retenia.mx/c/tu-plaza/mapa</span><span style="margin-left: auto; font-size: 12px; color: #4a4a4a">{{demoHint}}</span></div>
+<div style="display: flex; flex-wrap: wrap; min-height: 600px">
+
+<aside class="appdir" style="flex: 1 1 250px; max-width: 290px; border-right: 1px solid #eef1ec; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box">
+<div style="display: flex; gap: 10px; align-items: center"><span style="width: 36px; height: 36px; border-radius: 10px; background: #2f9e4f; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700">P</span><span><b style="font-size: 15px">Tu Plaza</b><br><span style="font-size: 12px; color: #4a4a4a">2 pisos · 18 tiendas · 6 con ofertas</span></span></div>
+<label style="display: flex; align-items: center; gap: 8px; background: #f4f6f1; border-radius: 12px; padding: 0 12px; height: 42px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4a4a4a" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Buscar tienda</span><input onInput="{{onQ}}" placeholder="Zapatos, café, óptica…" style="border: 0; background: transparent; outline: none; font: inherit; font-size: 14px; flex: 1; min-width: 0"></label>
+<sc-for list="{{layers}}" as="l" hint-placeholder-count="3"><button class="lay" onClick="{{l.pick}}" style="text-align: left; border: 1px solid {{l.bd}}; background: {{l.bg}}; border-radius: 12px; padding: 9px 12px; font: inherit; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px"><span><b style="font-size: 13px">{{l.t}}</b><br><span style="font-size: 11px; color: #4a4a4a">{{l.d}}</span></span><span style="width: 18px; height: 18px; border-radius: 5px; border: 2px solid {{l.ck}}; background: {{l.fill}}; flex: 0 0 18px"></span></button></sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 11px; color: #4a4a4a"><span style="color: #2c5fc4">■ Moda</span><span style="color: #c4421f">■ Comida</span><span style="color: #1f7a48">■ Servicios</span><span style="color: #a8700a">■ Entretenimiento</span></div>
+<div style="flex: 1; min-height: 0; overflow: auto; max-height: 300px; display: flex; flex-direction: column; gap: 2px">
+<sc-for list="{{dir}}" as="s" hint-placeholder-count="8"><button class="row" onClick="{{s.pick}}" style="border: 0; background: {{s.bg}}; border-radius: 12px; padding: 7px 8px; display: flex; align-items: center; gap: 10px; font: inherit; text-align: left; cursor: pointer"><span style="flex: 0 0 32px; height: 32px; border-radius: 9px; background: {{s.c}}; color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{s.ini}}</span><span style="flex: 1; min-width: 0"><b style="font-size: 13px">{{s.n}}</b><br><span style="font-size: 11px; color: #4a4a4a">{{s.where}}</span></span><sc-if value="{{s.hasOff}}" hint-placeholder-val="{{false}}"><span style="font-size: 11px; font-weight: 700; color: #fff; background: #2f9e4f; padding: 3px 7px; border-radius: 999px">{{s.off}}</span></sc-if></button></sc-for>
+</div>
+</aside>
+
+<div class="appmap" style="flex: 999 1 420px; min-width: 0; position: relative; background: radial-gradient(circle at 50% 55%, #f7faf5, #eaefe7); overflow: hidden; min-height: 560px">
+<div style="position: absolute; left: 16px; top: 14px; z-index: 5; display: flex; gap: 8px">
+<sc-for list="{{floorTabs}}" as="f" hint-placeholder-count="2"><button onClick="{{f.pick}}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: {{f.bg}}; color: {{f.fg}}; font: inherit; font-size: 13px; cursor: pointer; transition: background .3s">{{f.t}}</button></sc-for>
+</div>
+<div style="position: absolute; right: 16px; top: 14px; z-index: 5; display: flex; gap: 8px"><button onClick="{{rotL}}" aria-label="Girar a la izquierda" style="width: 36px; height: 36px; border-radius: 999px; border: 0; background: #fff; cursor: pointer; box-shadow: 0 4px 12px -6px rgba(0,0,0,.3)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"></path></svg></button><button onClick="{{rotR}}" aria-label="Girar a la derecha" style="width: 36px; height: 36px; border-radius: 999px; border: 0; background: #fff; cursor: pointer; box-shadow: 0 4px 12px -6px rgba(0,0,0,.3)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"></path></svg></button></div>
+<div class="scene" aria-label="Mapa 3D de la plaza" role="img" style="position: absolute; left: 50%; top: 50%; width: 600px; height: 380px; margin: -170px 0 0 -300px; perspective: 1800px">
+<div class="p3" style="width: 100%; height: 100%; transform: scale(.86) rotateX(56deg) rotateZ({{ang}}deg); transition: transform .9s cubic-bezier(.3,1,.4,1)">
+<div class="sway" style="width: 100%; height: 100%">
+<sc-for list="{{floors}}" as="fl" hint-placeholder-count="2">
+<div class="floor" style="transform: translateZ({{fl.z}}px); opacity: {{fl.op}}; pointer-events: {{fl.pe}}">
+<div style="position: absolute; inset: -14px; border-radius: 22px; background: #fbfcfa; box-shadow: 0 0 0 1px #dfe5dc, 0 30px 60px -20px rgba(15,42,23,.35)"></div>
+<div style="position: absolute; left: 258px; top: 0; width: 44px; height: 380px; background: #f0f3ee"></div><div style="position: absolute; left: 0; top: 150px; width: 600px; height: 64px; background: #f0f3ee"></div>
+<svg width="600" height="380" viewBox="0 0 600 380" aria-hidden="true" style="position: absolute; inset: 0; transform: translateZ(1px); overflow: visible"><path d="{{fl.route}}" pathLength="100" fill="none" stroke="#ff5a1f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="100" stroke-dashoffset="{{fl.dash}}" style="transition: stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1); filter: drop-shadow(0 0 6px rgba(255,90,31,.6))"></path><sc-if value="{{fl.showStart}}" hint-placeholder-val="{{false}}"><circle cx="280" cy="372" r="9" fill="#161616" stroke="#fff" stroke-width="3"></circle></sc-if></svg>
+<div class="blk" style="left: 262px; top: 160px; width: 36px; height: 44px"><div class="face" style="inset: 0; background: #2a2a2a; transform: translateZ(14px)"></div><div class="face" style="left: 0; top: 100%; width: 100%; height: 14px; background: #161616; transform-origin: top; transform: rotateX(90deg)"></div></div>
+<sc-for list="{{fl.blocks}}" as="b" hint-placeholder-count="0">
+<div class="blk" onClick="{{b.pick}}" style="left: {{b.x}}px; top: {{b.y}}px; width: {{b.w}}px; height: {{b.d}}px; opacity: {{b.op}}">
+<div class="face top" style="inset: 0; background: {{b.top}}; transform: translateZ({{b.h}}px); transition-delay: {{b.dl}}ms; box-shadow: inset 0 0 0 {{b.ring}}px #161616; border-radius: 3px"></div>
+<div class="face" style="left: 0; top: 100%; width: 100%; height: {{b.h}}px; background: {{b.s1}}; transform-origin: top; transform: rotateX(90deg); transition-delay: {{b.dl}}ms"></div>
+<div class="face" style="left: 0; top: 0; width: 100%; height: {{b.h}}px; background: {{b.s3}}; transform-origin: top; transform: rotateX(90deg); transition-delay: {{b.dl}}ms"></div>
+<div class="face" style="left: 100%; top: 0; width: {{b.h}}px; height: 100%; background: {{b.s2}}; transform-origin: left; transform: rotateY(-90deg); transition-delay: {{b.dl}}ms"></div>
+<div class="face" style="left: 0; top: 0; width: {{b.h}}px; height: 100%; background: {{b.s4}}; transform-origin: left; transform: rotateY(-90deg); transition-delay: {{b.dl}}ms"></div>
+<div class="p3" style="position: absolute; left: 50%; top: 50%; transform: translateZ({{b.lz}}px); transition: transform 1s"><div class="unsway"><div class="p3" style="transform: rotateZ({{nang}}deg) rotateX(-56deg); transition: transform .9s cubic-bezier(.3,1,.4,1)">
+<span style="position: absolute; left: 0; bottom: 0; transform: translateX(-50%); white-space: nowrap; background: #fff; border: 2px solid {{b.lb}}; border-radius: 999px; padding: 3px 8px 3px 4px; font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 5px; box-shadow: 0 6px 14px -8px rgba(0,0,0,.5)"><span style="width: 16px; height: 16px; border-radius: 99px; background: {{b.c}}; color: #fff; font-size: 7px; display: flex; align-items: center; justify-content: center">{{b.ini}}</span>{{b.n}}<sc-if value="{{b.showBadge}}" hint-placeholder-val="{{false}}"><span class="badge" style="background: {{b.bc}}; color: #fff; border-radius: 99px; padding: 1px 6px; font-size: 10px">{{b.badge}}</span></sc-if></span>
+</div></div></div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="position: absolute; left: 16px; bottom: 14px; font-size: 11px; color: #4a4a4a">Mapa de ejemplo · tiendas y ofertas de muestra</div>
+</div>
+
+<div class="apppanel" style="flex: 1 1 280px; max-width: 320px; border-left: 1px solid #eef1ec; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+<div style="border-radius: 18px; overflow: hidden; border: 1px solid #eef1ec">
+<div style="height: 64px; background: {{selC}}; position: relative; transition: background .5s"><span style="position: absolute; left: 14px; bottom: -18px; width: 44px; height: 44px; border-radius: 999px; background: {{selC}}; border: 3px solid #fff; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; transition: background .5s">{{selIni}}</span></div>
+<div style="padding: 24px 14px 12px"><b style="font-size: 18px">{{selN}}</b><div style="font-size: 12px; color: #4a4a4a; margin-top: 2px"><span style="color: #1f7a48">●</span> Abierto · {{selCat}} · {{selWhere}}</div></div>
+</div>
+<div style="display: flex; gap: 6px"><span style="flex: 1; height: 36px; border-radius: 10px; background: #f4f6f1; font-size: 12px; display: flex; align-items: center; padding: 0 10px">Desde: Entrada principal</span><button onClick="{{replay}}" style="height: 36px; padding: 0 12px; border-radius: 10px; border: 0; background: #161616; color: #fff; font: inherit; font-size: 12px; cursor: pointer">Ver ruta</button></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{vias}}" as="v" hint-placeholder-count="2"><button onClick="{{v.pick}}" style="height: 34px; border-radius: 10px; border: 1px solid {{v.bd}}; background: {{v.bg}}; color: {{v.fg}}; font: inherit; font-size: 12px; cursor: pointer; transition: background .25s">{{v.t}}</button></sc-for>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{steps}}" as="st" hint-placeholder-count="4"><li style="display: flex; gap: 10px; padding: 6px 0; opacity: {{st.op}}; transition: opacity .4s"><span style="flex: 0 0 12px; height: 12px; margin-top: 3px; border-radius: 99px; border: 2px solid #ff5a1f; background: {{st.dot}}; box-sizing: border-box; transition: background .3s"></span><span><b style="font-size: 13px">{{st.t}}</b><br><span style="font-size: 11px; color: #4a4a4a">{{st.d}}</span></span></li></sc-for>
+</ol>
+<sc-if value="{{selHasOff}}" hint-placeholder-val="{{true}}"><div style="border-radius: 14px; background: linear-gradient(120deg, #ff6a2b, #e0a020); color: #fff; padding: 12px; display: flex; gap: 10px; align-items: center"><b style="font-size: 22px">{{selOff}}</b><span style="font-size: 12px; line-height: 1.35">{{selOffTxt}}<br><span style="opacity: .9">Con tu tarjeta de la plaza</span></span></div></sc-if>
+<button onClick="{{getCard}}" style="position: relative; margin-top: auto; height: 46px; border-radius: 999px; border: 0; background: {{cardBg}}; color: #fff; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: background .3s">{{cardLabel}}<sc-if value="{{sparks}}" hint-placeholder-val="{{false}}"><span aria-hidden="true" style="position: absolute; left: 50%; top: 50%"><sc-for list="{{sparkList}}" as="k" hint-placeholder-count="0"><span class="sp" style="background: {{k.c}}; --dx: {{k.dx}}px; --dy: {{k.dy}}px"></span></sc-for></span></sc-if></button>
+<span style="font-size: 11px; color: #4a4a4a; text-align: center">Se guarda en Apple o Google Wallet</span>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 30px 24px 70px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<div style="padding: 18px; border-radius: 20px; background: #fff"><b style="font-size: 15px">Busca cualquier tienda</b><p style="margin: 6px 0 0; font-size: 14px; color: #4a4a4a; line-height: 1.5">Por nombre o por lo que necesita: zapatos, café, óptica.</p></div>
+<div style="padding: 18px; border-radius: 20px; background: #fff"><b style="font-size: 15px">Ruta por escalera o elevador</b><p style="margin: 6px 0 0; font-size: 14px; color: #4a4a4a; line-height: 1.5">Elige desde qué entrada sale y cómo sube de piso.</p></div>
+<div style="padding: 18px; border-radius: 20px; background: #fff"><b style="font-size: 15px">Capas que ayudan a decidir</b><p style="margin: 6px 0 0; font-size: 14px; color: #4a4a4a; line-height: 1.5">Ofertas, dónde ya compra y el calor de visitas por tienda.</p></div>
+<div style="padding: 18px; border-radius: 20px; background: #fff"><b style="font-size: 15px">Una liga, cero apps</b><p style="margin: 6px 0 0; font-size: 14px; color: #4a4a4a; line-height: 1.5">Compártela en QR, redes o WhatsApp. Se abre en el navegador.</p></div>
+</div>
+</section>
+<section class="dk" style="background: #0f1a13; color: #fff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 90px 24px">
+<h2 style="margin: 0 0 44px; font-size: 48px; line-height: 1.04; max-width: 640px">Tus visitantes de hoy son tu mejor fuente de ventas.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div style="border-top: 1px solid rgba(255,255,255,.15); padding-top: 20px"><b style="font-size: 72px; letter-spacing: -0.05em; color: #8fdca3; line-height: 1">5×</b><p style="margin: 10px 0 0; font-size: 16px; color: #c9d6cc">más barato retener a un cliente que conseguir uno nuevo</p></div>
+<div style="border-top: 1px solid rgba(255,255,255,.15); padding-top: 20px"><b style="font-size: 72px; letter-spacing: -0.05em; color: #8fdca3; line-height: 1">+95%</b><p style="margin: 10px 0 0; font-size: 16px; color: #c9d6cc">más utilidad cuando aumentas tu retención</p></div>
+<div style="border-top: 1px solid rgba(255,255,255,.15); padding-top: 20px"><b style="font-size: 72px; letter-spacing: -0.05em; color: #8fdca3; line-height: 1">65%</b><p style="margin: 10px 0 0; font-size: 16px; color: #c9d6cc">de las ventas vienen de clientes que ya te conocen</p></div>
+</div>
+</div>
+</section>
+
+<section id="reto" style="max-width: 1240px; margin: 0 auto; padding: 90px 24px 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px"><span style="font-size: 13px; color: #1f6b33; font-weight: 600">El reto</span><h2 style="margin: 0; font-size: 44px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600">Lo que viven hoy la mayoría de las plazas</h2><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4a4a4a">Todo empieza con la misma persona entrando por tus puertas. Retenia Plazas resuelve las cuatro cosas en una sola plataforma.</p></div>
+<div class="g2" style="flex: 1.4 1 520px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<div class="lift" style="background: #fff; border-radius: 22px; padding: 24px"><span style="font-size: 13px; color: #c4421f; font-weight: 600">01</span><h3 style="margin: 10px 0 6px; font-size: 19px; font-weight: 600">No encuentran la tienda que buscaban</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a4a4a">Un directorio impreso no traza rutas. La gente se rinde y pasa de largo.</p></div>
+<div class="lift" style="background: #fff; border-radius: 22px; padding: 24px"><span style="font-size: 13px; color: #c4421f; font-weight: 600">02</span><h3 style="margin: 10px 0 6px; font-size: 19px; font-weight: 600">Se van y no hay forma de volver a invitarlos</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a4a4a">Entran miles de personas y la plaza no guarda ningún contacto.</p></div>
+<div class="lift" style="background: #fff; border-radius: 22px; padding: 24px"><span style="font-size: 13px; color: #c4421f; font-weight: 600">03</span><h3 style="margin: 10px 0 6px; font-size: 19px; font-weight: 600">Tus locatarios no saben si su promo funcionó</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a4a4a">Las ofertas se pegan en vitrinas y nadie mide cuántos las vieron.</p></div>
+<div class="lift" style="background: #fff; border-radius: 22px; padding: 24px"><span style="font-size: 13px; color: #c4421f; font-weight: 600">04</span><h3 style="margin: 10px 0 6px; font-size: 19px; font-weight: 600">Cada pieza con un proveedor distinto</h3><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #4a4a4a">Directorio, lealtad, mensajes y datos viven en sistemas y contratos separados.</p></div>
+</div>
+</div>
+</section>
+
+<section id="plataforma" style="max-width: 1240px; margin: 0 auto; padding: 70px 24px 90px">
+<div style="text-align: center; max-width: 760px; margin: 0 auto 44px"><span style="font-size: 13px; color: #1f6b33; font-weight: 600">Una plataforma</span><h2 style="margin: 10px 0 0; font-size: 46px; line-height: 1.06; letter-spacing: -0.025em; font-weight: 600">Una plataforma para tus visitantes, tu mercadotecnia y tus locatarios</h2><p style="margin: 16px 0 0; font-size: 17px; line-height: 1.55; color: #4a4a4a">Cada búsqueda y cada ruta en tu mapa también suma a tu base de clientes y a tus datos.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px">
+<a href="#mapa" class="lift" style="text-decoration: none; color: #161616; background: #fff; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column">
+<div style="height: 210px; background: linear-gradient(160deg, #e3f4e7, #f4f6f1); position: relative; display: flex; align-items: center; justify-content: center"><svg width="230" height="150" viewBox="0 0 230 150" aria-hidden="true"><g fill="#fff" stroke="#d6dfd3"><rect x="10" y="10" width="90" height="52" rx="8"></rect><rect x="130" y="10" width="90" height="52" rx="8"></rect><rect x="10" y="88" width="90" height="52" rx="8"></rect></g><rect x="130" y="88" width="90" height="52" rx="8" fill="#e0a020"></rect><path class="planline" pathLength="100" d="M 115 150 V 75 H 175 V 88" fill="none" stroke="#ff5a1f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="115" cy="146" r="6" fill="#161616" stroke="#fff" stroke-width="2"></circle></svg><span style="position: absolute; left: 16px; bottom: 16px; background: #fff; border-radius: 12px; padding: 8px 12px; font-size: 12px; box-shadow: 0 10px 24px -14px rgba(0,0,0,.5)"><b>Cine Plaza · Planta alta</b><br><span style="color: #4a4a4a">2 min · abierto desde un QR</span></span></div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #1f6b33; font-weight: 600">Experiencia del visitante</span><h3 style="margin: 0; font-size: 22px; font-weight: 600">Cada visitante encuentra lo que vino a buscar</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4a4a4a">Mapa 3D por pisos, búsqueda de tiendas y rutas paso a paso por escalera o elevador, desde su celular.</p><span style="font-size: 14px; font-weight: 600; color: #1f6b33">Ver el mapa →</span></div></a>
+<a href="#lealtad" class="lift" style="text-decoration: none; color: #161616; background: #fff; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column">
+<div style="height: 210px; background: #161616; position: relative; display: flex; align-items: center; justify-content: center"><div style="width: 210px; border-radius: 18px; background: linear-gradient(135deg, #0f2a17, #2f9e4f); color: #fff; padding: 16px; transform: rotate(-5deg); box-shadow: 0 24px 40px -20px #000"><div style="display: flex; justify-content: space-between; font-size: 12px"><b>Tu Plaza</b><span>Wallet</span></div><div style="font-size: 30px; font-weight: 600; margin-top: 16px">+1 punto</div><div style="font-size: 11px; opacity: .85">por tu visita a Cine Plaza</div></div></div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #1f6b33; font-weight: 600">Mercadotecnia y lealtad</span><h3 style="margin: 0; font-size: 22px; font-weight: 600">Visitantes que puedes traer de vuelta</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4a4a4a">Guardan la tarjeta de tu plaza en Apple o Google Wallet para usar las ofertas. Les vuelves a escribir por Wallet y WhatsApp.</p><span style="font-size: 14px; font-weight: 600; color: #1f6b33">Ver la tarjeta →</span></div></a>
+<a href="#datos" class="lift" style="text-decoration: none; color: #161616; background: #fff; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column">
+<div style="height: 210px; background: #fff6e3; display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding-bottom: 34px; box-sizing: border-box; position: relative"><span class="gbar" style="width: 26px; height: 54px; background: #fde9a8; border-radius: 8px"></span><span class="gbar" style="width: 26px; height: 90px; background: #f6c665; border-radius: 8px; animation-delay: .1s"></span><span class="gbar" style="width: 26px; height: 120px; background: #e0573a; border-radius: 8px; animation-delay: .2s"></span><span class="gbar" style="width: 26px; height: 76px; background: #f0964a; border-radius: 8px; animation-delay: .3s"></span><span class="gbar" style="width: 26px; height: 40px; background: #fde9a8; border-radius: 8px; animation-delay: .4s"></span><span style="position: absolute; right: 16px; top: 16px; background: #fff; border-radius: 12px; padding: 8px 12px; font-size: 12px; box-shadow: 0 10px 24px -14px rgba(0,0,0,.4)"><b>2×1 En boletos</b><br><span style="color: #4a4a4a">1,240 vistas · 312 toques</span></span></div>
+<div style="padding: 24px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; color: #a8700a; font-weight: 600">Datos de tu plaza</span><h3 style="margin: 0; font-size: 22px; font-weight: 600">Sabes qué tiendas y qué ofertas atraen</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4a4a4a">Visitas al mapa, tiendas más tocadas, rutas iniciadas, resultados de cada oferta y calor de visitas por local.</p><span style="font-size: 14px; font-weight: 600; color: #1f6b33">Ver los datos →</span></div></a>
+</div>
+</section>
+
+<section id="como" class="dk" style="background: #0f1a13; color: #fff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 100px 24px">
+<div style="max-width: 760px; margin-bottom: 44px"><span style="font-size: 13px; color: #8fdca3; font-weight: 600">Cómo funciona</span><h2 style="margin: 10px 0 0; font-size: 48px; line-height: 1.06; letter-spacing: -0.025em; font-weight: 600">Cómo encaja Retenia en tu plaza</h2><p style="margin: 16px 0 0; font-size: 17px; line-height: 1.55; color: #c9d6cc">Tú nos mandas tus planos, tu directorio y tu marca. Nosotros armamos el mapa, lo mantenemos al día y conectamos la tarjeta y los mensajes.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: stretch">
+<div style="flex: 1 1 420px; min-height: 470px; border-radius: 28px; background: #17241b; padding: 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; min-height: 300px">
+<sc-if value="{{j0}}" hint-placeholder-val="{{true}}"><div class="rise" style="width: 300px; background: #fff; color: #161616; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 12px; color: #4a4a4a">Directorio · Tu Plaza</span><div style="height: 40px; border-radius: 12px; border: 2px solid #2f9e4f; display: flex; align-items: center; padding: 0 12px; font-size: 14px">cine</div><div style="background: #f4f6f1; border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; font-size: 13px"><span><b>Cine Plaza</b><br><span style="color: #4a4a4a">Entretenimiento · Planta alta</span></span><span style="align-self: center; background: #2f9e4f; color: #fff; border-radius: 99px; padding: 2px 8px; font-size: 11px; font-weight: 700">2×1</span></div><div style="height: 42px; border-radius: 999px; background: #161616; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px">Ver ruta</div></div></sc-if>
+<sc-if value="{{j1}}" hint-placeholder-val="{{false}}"><div class="rise" style="display: flex; flex-direction: column; align-items: center; gap: 14px"><div style="width: 170px; height: 170px; background: #fff; border-radius: 22px; padding: 16px; box-sizing: border-box; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px"><sc-for list="{{qr}}" as="q" hint-placeholder-count="0"><span style="background: {{q}}; border-radius: 2px"></span></sc-for></div><span style="background: #fff; color: #161616; border-radius: 999px; padding: 8px 14px; font-size: 13px">club.retenia.mx/c/tu-plaza/mapa</span></div></sc-if>
+<sc-if value="{{j2}}" hint-placeholder-val="{{false}}"><div class="rise" style="width: 300px; background: #fff; color: #161616; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px"><span style="height: 32px; border-radius: 10px; background: #ffe9df; border: 1px solid #ff5a1f; font-size: 12px; display: flex; align-items: center; justify-content: center">Escaleras</span><span style="height: 32px; border-radius: 10px; border: 1px solid #e3e8e1; font-size: 12px; display: flex; align-items: center; justify-content: center">Elevador</span></div><span style="font-size: 13px"><b>Continúa pasando Farmacia Plaza</b><br><span style="color: #4a4a4a">17 m por el pasillo</span></span><span style="font-size: 13px"><b>Sube por la escalera eléctrica</b><br><span style="color: #4a4a4a">Junto a Juguetería Kika</span></span><span style="font-size: 13px; opacity: .5"><b>Llegaste a Cine Plaza</b><br>Queda a tu izquierda</span></div></sc-if>
+<sc-if value="{{j3}}" hint-placeholder-val="{{false}}"><div class="rise" style="width: 300px; display: flex; flex-direction: column; gap: 10px"><div style="border-radius: 18px; background: linear-gradient(120deg, #ff6a2b, #e0a020); padding: 16px; display: flex; gap: 12px; align-items: center"><b style="font-size: 30px">2×1</b><span style="font-size: 13px">En boletos<br>Con tu tarjeta de la plaza · 1 punto por boleto</span></div><span style="font-size: 13px; color: #c9d6cc; text-align: center">Publicada por Cine Plaza desde su panel</span></div></sc-if>
+<sc-if value="{{j4}}" hint-placeholder-val="{{false}}"><div class="rise" style="width: 300px; display: flex; flex-direction: column; gap: 10px"><div style="border-radius: 20px; background: linear-gradient(135deg, #0f2a17, #2f9e4f); padding: 18px; box-shadow: 0 30px 50px -24px #000"><div style="display: flex; justify-content: space-between; font-size: 12px"><b>Tu Plaza</b><span>Wallet</span></div><div style="font-size: 36px; font-weight: 600; margin-top: 14px">120</div><div style="font-size: 12px; opacity: .85">puntos · +1 hoy</div></div><div style="height: 42px; border-radius: 12px; background: #fff; color: #161616; display: flex; align-items: center; justify-content: center; font-size: 13px">Agregada a Apple Wallet</div></div></sc-if>
+<sc-if value="{{j5}}" hint-placeholder-val="{{false}}"><div class="rise" style="width: 300px; display: flex; flex-direction: column; gap: 10px"><div style="text-align: center; font-size: 46px; font-weight: 300">11:20</div><div style="background: rgba(255,255,255,.92); color: #161616; border-radius: 16px; padding: 12px; font-size: 13px"><b>Wallet · Tu Plaza</b><br>Este sábado: doble punto en el área de comida</div><div style="background: rgba(255,255,255,.8); color: #161616; border-radius: 16px; padding: 12px; font-size: 13px"><b>WhatsApp</b><br>¡Feliz cumpleaños! Tu galleta gratis te espera en Café Plaza</div></div></sc-if>
+<sc-if value="{{j6}}" hint-placeholder-val="{{false}}"><div class="rise" style="width: 320px; background: #fff; color: #161616; border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 12px; color: #4a4a4a">Uso del mapa · últimos 30 días</span><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><span style="background: #f4f6f1; border-radius: 12px; padding: 10px; font-size: 11px; color: #4a4a4a">Rutas iniciadas<br><b style="font-size: 20px; color: #161616">842</b></span><span style="background: #f4f6f1; border-radius: 12px; padding: 10px; font-size: 11px; color: #4a4a4a">Clics en tarjeta<br><b style="font-size: 20px; color: #161616">219</b></span></div><div style="display: flex; align-items: flex-end; gap: 6px; height: 70px"><span class="gbar" style="flex: 1; height: 40%; background: #d7eadb; border-radius: 6px"></span><span class="gbar" style="flex: 1; height: 55%; background: #d7eadb; border-radius: 6px"></span><span class="gbar" style="flex: 1; height: 48%; background: #d7eadb; border-radius: 6px"></span><span class="gbar" style="flex: 1; height: 70%; background: #d7eadb; border-radius: 6px"></span><span class="gbar" style="flex: 1; height: 62%; background: #d7eadb; border-radius: 6px"></span><span class="gbar" style="flex: 1; height: 100%; background: #2f9e4f; border-radius: 6px"></span><span class="gbar" style="flex: 1; height: 86%; background: #d7eadb; border-radius: 6px"></span></div></div></sc-if>
+</div>
+<div><b style="font-size: 19px">{{jTitle}}</b><p style="margin: 6px 0 12px; font-size: 15px; color: #c9d6cc; line-height: 1.5">{{jText}}</p><div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px"><sc-for list="{{jBars}}" as="b" hint-placeholder-count="7"><button onClick="{{b.pick}}" aria-label="{{b.label}}" style="height: 14px; border: 0; padding: 5px 0; background: transparent; cursor: pointer"><span style="display: block; height: 4px; border-radius: 9px; background: rgba(255,255,255,.15); overflow: hidden"><span style="display: block; height: 100%; width: {{b.w}}%; background: #5cc274"></span></span></button></sc-for></div></div>
+</div>
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 12px; color: #c9d6cc; letter-spacing: .08em">TÚ NOS DAS</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<div style="border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 14px"><b style="font-size: 15px">Planos</b><div style="font-size: 12px; color: #c9d6cc">PDF o imagen, 25 MB</div></div>
+<div style="border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 14px"><b style="font-size: 15px">Directorio</b><div style="font-size: 12px; color: #c9d6cc">Tus tiendas y locales</div></div>
+<div style="border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 14px"><b style="font-size: 15px">Tu marca</b><div style="font-size: 12px; color: #c9d6cc">Logo y colores</div></div>
+</div>
+<div style="height: 28px; display: flex; justify-content: center"><span style="width: 2px; background: repeating-linear-gradient(#5cc274 0 6px, transparent 6px 12px)"></span></div>
+<div style="border-radius: 18px; background: #fff; color: #161616; padding: 18px; text-align: center"><b style="font-size: 17px">Retenia Plazas</b><div style="font-size: 13px; color: #4a4a4a">Mapa, ofertas, tarjeta, mensajes y datos, operado por nuestro equipo</div></div>
+<div style="height: 28px; display: flex; justify-content: center"><span style="width: 2px; background: repeating-linear-gradient(#5cc274 0 6px, transparent 6px 12px)"></span></div>
+<span style="font-size: 12px; color: #c9d6cc; letter-spacing: .08em">TUS VISITANTES Y TU EQUIPO RECIBEN</span>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{jChips}}" as="c" hint-placeholder-count="8"><button onClick="{{c.pick}}" style="height: 50px; border-radius: 14px; border: 1px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; font: inherit; font-size: 14px; font-weight: 500; text-align: left; padding: 0 14px; cursor: pointer; transition: background .35s, color .35s, border-color .35s, transform .35s; transform: scale({{c.sc}})">{{c.t}}</button></sc-for>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="lealtad" style="max-width: 1240px; margin: 0 auto; padding: 100px 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 340px; display: flex; justify-content: center">
+<div class="tc" style="--t: perspective(1200px) rotateY(-14deg) rotateX(5deg); transform: perspective(1200px) rotateY(-14deg) rotateX(5deg); width: 300px; height: 600px; border-radius: 48px; background: #161616; padding: 11px; box-sizing: border-box; box-shadow: 40px 60px 90px -40px rgba(15,42,23,.65)">
+<div style="height: 100%; border-radius: 38px; background: linear-gradient(180deg, #234d31, #0f1a13); color: #fff; padding: 56px 14px 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px">
+<div style="text-align: center; margin-bottom: 14px"><div style="font-size: 58px; font-weight: 300; line-height: 1">10:42</div><div style="font-size: 14px; opacity: .8">sábado</div></div>
+<div class="rise" style="animation-delay: .2s; background: rgba(255,255,255,.92); color: #161616; border-radius: 18px; padding: 12px; font-size: 13px"><span style="font-size: 11px; color: #4a4a4a">WALLET</span><br><b>Tu Plaza</b><br>Llevas 9 de 10 visitas. En la próxima, tu premio.</div>
+<div class="rise" style="animation-delay: .5s; background: rgba(255,255,255,.88); color: #161616; border-radius: 18px; padding: 12px; font-size: 13px"><span style="font-size: 11px; color: #4a4a4a">AVISO · CERCA DE TI</span><br><b>Café Plaza · Planta alta</b><br>50% en tu segundo café hasta las 2 p.m.</div>
+<div class="rise" style="animation-delay: .8s; background: rgba(255,255,255,.84); color: #161616; border-radius: 18px; padding: 12px; font-size: 13px"><span style="font-size: 11px; color: #4a4a4a">WHATSAPP</span><br><b>Tu Plaza</b><br>Tu premio está listo. Muestra este mensaje en módulo de atención.</div>
+</div>
+</div>
+</div>
+<div style="flex: 1.2 1 440px; display: flex; flex-direction: column; gap: 16px"><span style="font-size: 13px; color: #1f6b33; font-weight: 600">Mercadotecnia y lealtad</span><h2 style="margin: 0; font-size: 44px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600">Lealtad que vive en el Wallet de tu visitante</h2><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4a4a4a">La tarjeta de tu plaza se guarda en Apple Wallet y Google Wallet con un toque. Suma puntos por visita, las tiendas la escanean desde cualquier celular y cada mensaje sale del mismo panel donde manejas tu mapa.</p>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #e3e8e1; margin-top: 6px">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px solid #e3e8e1; font-size: 15px"><b>En la tarjeta</b><span style="color: #4a4a4a; text-align: right">Puntos, premio y avisos sobre la misma tarjeta</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px solid #e3e8e1; font-size: 15px"><b>Avisos en pantalla</b><span style="color: #4a4a4a; text-align: right">Ofertas del día y avisos cuando pasa cerca</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px solid #e3e8e1; font-size: 15px"><b>WhatsApp automático</b><span style="color: #4a4a4a; text-align: right">Bienvenida, cumpleaños y "te extrañamos"</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 15px 0; border-bottom: 1px solid #e3e8e1; font-size: 15px"><b>Dónde ya compró</b><span style="color: #4a4a4a; text-align: right">Su saldo en cada tienda, dentro del mapa</span></div>
+</div></div>
+</div>
+</section>
+
+
+<section id="ofertas" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 100px">
+<div class="pad48" style="background: #fff; border-radius: 32px; padding: 48px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; color: #c4421f; font-weight: 600">Ofertas de tus tiendas</span><h2 style="margin: 0; font-size: 40px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600">Cada tienda publica su oferta. Tú sabes cuál funciona.</h2><p style="margin: 0; font-size: 16px; line-height: 1.55; color: #4a4a4a">Las ofertas aparecen en el mapa, en la ficha de la tienda y en la capa de Ofertas. Mides cuántos la vieron y cuántos la tocaron.</p></div>
+<div style="flex: 1.3 1 480px; display: flex; flex-direction: column">
+<div style="display: grid; grid-template-columns: 1fr 64px 64px 64px; gap: 8px; font-size: 11px; color: #4a4a4a; padding: 0 12px 8px; letter-spacing: .05em"><span>OFERTA</span><span style="text-align: right">VISTAS</span><span style="text-align: right">TOQUES</span><span style="text-align: right">% TOQUE</span></div>
+<sc-for list="{{offers}}" as="o" hint-placeholder-count="6"><div class="offer row" style="display: grid; grid-template-columns: 1fr 64px 64px 64px; gap: 8px; align-items: center; padding: 12px; border-top: 1px solid #eef1ec; border-radius: 12px"><span style="display: flex; gap: 10px; align-items: center"><b class="tag" style="display: inline-block; color: #c4421f; font-size: 16px; min-width: 52px">{{o.tag}}</b><span style="font-size: 14px"><b>{{o.t}}</b><br><span style="color: #4a4a4a; font-size: 12px">{{o.s}}</span></span></span><span style="text-align: right; font-size: 14px">{{o.v}}</span><span style="text-align: right; font-size: 14px">{{o.k}}</span><span style="text-align: right; font-size: 14px; color: #1f6b33; font-weight: 600">{{o.p}}</span></div></sc-for>
+<span style="font-size: 12px; color: #4a4a4a; padding: 10px 12px 0">Cifras de ejemplo</span>
+</div>
+</div>
+</section>
+
+<section id="datos" class="dk" style="background: #0f1a13; color: #fff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 100px 24px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; color: #8fdca3; font-weight: 600">Calor de visitas</span><h2 style="margin: 0; font-size: 44px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600">Ve en el mapa qué tiendas atraen a la gente</h2><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #c9d6cc">Las visitas de los últimos 30 días se pintan sobre cada local. Úsalo para acomodar promociones, eventos y para platicar con tus locatarios con datos en la mano.</p><button onClick="{{heatOn}}" class="btn" style="align-self: flex-start; margin-top: 8px; height: 50px; padding: 0 22px; border-radius: 999px; border: 0; background: #5cc274; color: #0f2a17; font: inherit; font-weight: 600; cursor: pointer">Activar en el mapa de arriba</button></div>
+<div class="heat" style="flex: 1 1 440px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{heatGrid}}" as="g" hint-placeholder-count="10"><div class="lift" style="height: 86px; border-radius: 14px; background: {{g.c}}; color: {{g.fg}}; padding: 10px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; font-size: 11px"><b>{{g.n}}</b><span style="font-size: 18px; font-weight: 600">{{g.v}}</span></div></sc-for>
+<span style="grid-column: 1 / -1; font-size: 12px; color: #c9d6cc; display: flex; gap: 8px; align-items: center">Menos <span style="flex: 1; height: 8px; border-radius: 9px; background: linear-gradient(90deg, #fff3c4, #f2b84b, #e0573a)"></span> Más · visitas de ejemplo</span>
+</div>
+</div>
+</section>
+<section id="porque" style="max-width: 1240px; margin: 0 auto; padding: 100px 24px 60px">
+<div style="max-width: 760px; margin-bottom: 36px"><span style="font-size: 13px; color: #1f6b33; font-weight: 600">Por qué Retenia</span><h2 style="margin: 10px 0 0; font-size: 46px; line-height: 1.06; letter-spacing: -0.025em; font-weight: 600">Cambia varios proveedores por una sola plataforma</h2><p style="margin: 16px 0 0; font-size: 17px; line-height: 1.55; color: #4a4a4a">Hoy la mayoría de las plazas paga por separado el directorio, la lealtad, los mensajes y los reportes. En Retenia todo corre sobre el mismo mapa, y tu equipo trabaja con los mismos números.</p></div>
+<div style="background: #fff; border-radius: 28px; overflow: hidden; overflow-x: auto">
+<div style="min-width: 760px">
+<div style="display: grid; grid-template-columns: 1fr 1.4fr 1.4fr; gap: 0; font-size: 12px; letter-spacing: .06em; color: #4a4a4a; border-bottom: 1px solid #eef1ec"><span style="padding: 16px 24px">NECESIDAD</span><span style="padding: 16px 24px">HOY</span><span style="padding: 16px 24px; color: #1f6b33; background: #f1f8f2">CON RETENIA PLAZAS</span></div>
+<sc-for list="{{compare}}" as="r" hint-placeholder-count="5"><div class="row" style="display: grid; grid-template-columns: 1fr 1.4fr 1.4fr; border-bottom: 1px solid #eef1ec; font-size: 15px; line-height: 1.5"><b style="padding: 18px 24px">{{r.n}}</b><span style="padding: 18px 24px; color: #4a4a4a; display: flex; gap: 10px"><span style="color: #c4421f; font-weight: 700">✕</span>{{r.a}}</span><span style="padding: 18px 24px; background: #f1f8f2; display: flex; gap: 10px"><span style="color: #1f6b33; font-weight: 700">✓</span>{{r.b}}</span></div></sc-for>
+</div>
+</div>
+<div style="margin-top: 24px; display: flex; justify-content: center"><a href="#contacto" class="btn" style="height: 52px; padding: 0 26px; border-radius: 999px; background: #161616; color: #fff; text-decoration: none; display: flex; align-items: center; font-weight: 500">Agenda una demo</a></div>
+</section>
+
+<section id="implementacion" style="max-width: 1240px; margin: 0 auto; padding: 60px 24px 90px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 14px"><span style="font-size: 13px; color: #1f6b33; font-weight: 600">Implementación</span><h2 style="margin: 0; font-size: 44px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600">Así lanzamos tu plaza</h2><p style="margin: 0; font-size: 17px; line-height: 1.55; color: #4a4a4a">Todo es a distancia y el trabajo lo hace nuestro equipo. De tus planos a un mapa en vivo en 1 día.</p></div>
+<ol style="flex: 1.3 1 460px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<li class="lift" style="background: #fff; border-radius: 20px; padding: 20px; display: flex; gap: 16px"><span style="flex: 0 0 40px; height: 40px; border-radius: 999px; background: #e3f4e7; color: #1f6b33; display: flex; align-items: center; justify-content: center; font-weight: 700">1</span><span><b style="font-size: 18px">Mándanos tus planos</b><br><span style="font-size: 15px; color: #4a4a4a; line-height: 1.5">Un PDF o imagen por piso, tu lista de tiendas y tu logo.</span></span></li>
+<li class="lift" style="background: #fff; border-radius: 20px; padding: 20px; display: flex; gap: 16px"><span style="flex: 0 0 40px; height: 40px; border-radius: 999px; background: #e3f4e7; color: #1f6b33; display: flex; align-items: center; justify-content: center; font-weight: 700">2</span><span><b style="font-size: 18px">Dibujamos tu plaza en 3D</b><br><span style="font-size: 15px; color: #4a4a4a; line-height: 1.5">Pisos, locales, pasillos, escaleras y elevadores, con cada tienda en su lugar.</span></span></li>
+<li class="lift" style="background: #fff; border-radius: 20px; padding: 20px; display: flex; gap: 16px"><span style="flex: 0 0 40px; height: 40px; border-radius: 999px; background: #e3f4e7; color: #1f6b33; display: flex; align-items: center; justify-content: center; font-weight: 700">3</span><span><b style="font-size: 18px">Activamos tarjeta, ofertas y mensajes</b><br><span style="font-size: 15px; color: #4a4a4a; line-height: 1.5">La tarjeta de tu plaza, las ofertas de tus tiendas y tu WhatsApp.</span></span></li>
+<li class="lift" style="background: #fff; border-radius: 20px; padding: 20px; display: flex; gap: 16px"><span style="flex: 0 0 40px; height: 40px; border-radius: 999px; background: #161616; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700">4</span><span><b style="font-size: 18px">Lanzamos y lo mantenemos al día</b><br><span style="font-size: 15px; color: #4a4a4a; line-height: 1.5">Compartes tu liga y QR. Cuando cambia una tienda, actualizamos el mapa.</span></span></li>
+</ol>
+</div>
+</section>
+
+<section style="background: #fff">
+<div style="max-width: 1240px; margin: 0 auto; padding: 90px 24px">
+<div style="max-width: 720px; margin-bottom: 32px"><span style="font-size: 13px; color: #1f6b33; font-weight: 600">Dónde se usa</span><h2 style="margin: 10px 0 0; font-size: 42px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600">Hecho para plazas, útil en cualquier lugar con muchas tiendas</h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<div class="lift" style="border-radius: 22px; padding: 22px; background: #0f1a13; color: #fff; min-height: 180px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px"><b style="font-size: 20px">Plazas comerciales</b><span style="font-size: 14px; color: #c9d6cc; line-height: 1.5">Mapa, ofertas y lealtad para toda la plaza.</span></div>
+<div class="lift" style="border-radius: 22px; padding: 22px; background: #1f6b33; color: #fff; min-height: 180px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px"><b style="font-size: 20px">Outlets y centros abiertos</b><span style="font-size: 14px; color: #d9f2df; line-height: 1.5">Un solo mapa para todos tus locales y pasillos.</span></div>
+<div class="lift" style="border-radius: 22px; padding: 22px; background: #e0a020; color: #2a1d03; min-height: 180px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px"><b style="font-size: 20px">Mercados y food halls</b><span style="font-size: 14px; line-height: 1.5">Cada puesto con su oferta y su tarjeta.</span></div>
+<div class="lift" style="border-radius: 22px; padding: 22px; background: #e3f4e7; color: #161616; min-height: 180px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px"><b style="font-size: 20px">Corredores comerciales</b><span style="font-size: 14px; color: #4a4a4a; line-height: 1.5">Varios locales de una misma administración.</span></div>
+</div>
+</div>
+</section>
+
+<section id="faq" style="max-width: 900px; margin: 0 auto; padding: 100px 24px 70px">
+<div style="text-align: center; margin-bottom: 32px"><span style="font-size: 13px; color: #1f6b33; font-weight: 600">Preguntas</span><h2 style="margin: 10px 0 0; font-size: 42px; line-height: 1.08; letter-spacing: -0.025em; font-weight: 600">Preguntas frecuentes</h2></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{faq}}" as="f" hint-placeholder-count="6"><div style="background: #fff; border-radius: 18px; overflow: hidden"><button onClick="{{f.pick}}" aria-expanded="{{f.aria}}" style="width: 100%; border: 0; background: transparent; font: inherit; font-size: 17px; font-weight: 600; text-align: left; padding: 20px 22px; display: flex; justify-content: space-between; gap: 16px; cursor: pointer; color: #161616">{{f.q}}<span style="font-size: 22px; line-height: 1; transform: rotate({{f.rot}}deg); transition: transform .3s; color: #1f6b33">+</span></button><div style="max-height: {{f.mh}}px; overflow: hidden; transition: max-height .4s cubic-bezier(.2,.8,.2,1)"><p style="margin: 0; padding: 0 22px 20px; font-size: 15px; line-height: 1.6; color: #4a4a4a">{{f.a}}</p></div></div></sc-for>
+</div>
+</section>
+
+
+<section id="agencias" style="max-width: 1240px; margin: 0 auto; padding: 100px 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px">
+<div class="lift" style="background: #fff; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; color: #1f6b33; font-weight: 600">Para la administración de la plaza</span><h3 style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 600">Un tablero para tu plaza y tus tiendas</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4a4a4a">Tiendas, clientes, tarjeta y mapa en un mismo panel. Escanea tarjetas desde cualquier celular en el escáner de Retenia.</p></div>
+<div class="lift" style="background: #161616; color: #fff; border-radius: 28px; padding: 32px; display: flex; flex-direction: column; gap: 12px"><span style="font-size: 13px; color: #8fdca3; font-weight: 600">Para agencias</span><h3 style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 600">Véndelo con tu marca</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #c9d6cc">Retenia en marca blanca: tu nombre, tu logo y tu dominio para las plazas y negocios que atiendes.</p><a href="/agencia" style="align-self: flex-start; margin-top: 6px; color: #8fdca3; text-decoration: none; font-weight: 600">Conocer el programa para agencias →</a></div>
+</div>
+</section>
+
+<section id="contacto" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 80px">
+<div class="sky" style="position: relative; overflow: hidden; border-radius: 40px; padding: 100px 32px 80px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<span class="cloud" style="left: -10%; top: -40px; width: 600px; height: 260px"></span><span class="cloud" style="right: -10%; bottom: -60px; width: 640px; height: 280px; animation-delay: -12s"></span>
+<h2 style="position: relative; margin: 0; font-size: 72px; line-height: .98; color: #fff; max-width: 900px; text-shadow: 0 2px 30px rgba(27,77,46,.3)">Haz que tus visitantes regresen desde este mes.</h2>
+<p style="position: relative; margin: 0; font-size: 18px; color: #1b3a28; max-width: 560px">Agenda 30 minutos y te mostramos tu propia plaza en 3D, con tus tiendas, rutas y ofertas.</p>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center"><a href="/agendar" class="cta" style="height: 54px; padding: 0 8px 0 24px; border-radius: 999px; background: #161616; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 14px; font-weight: 500">Agendar demo gratis<span class="arr" style="width: 38px; height: 38px; border-radius: 999px; background: #2f9e4f; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></span></a><a href="/agencia" class="cta" style="height: 54px; padding: 0 24px; border-radius: 999px; background: #fff; color: #161616; text-decoration: none; display: flex; align-items: center; font-weight: 500">Hablar de marca blanca</a></div>
+<div style="position: relative; display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; font-size: 14px; color: #1b3a28"><span>✓ Demo de 30 min</span><span>✓ Con tus propios planos</span><span>✓ Sin instalar nada</span></div>
+</div>
+</section>
+
+
+<footer><div style="max-width: 1240px; margin: 0 auto; padding: 10px 24px 40px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; font-size: 13px; color: #4a4a4a"><span style="font-weight: 800; font-size: 20px; letter-spacing: -0.04em; color: #161616">Retenia</span><span>© 2026 Retenia · Hecho en México · <a href="/privacidad" style="color: inherit">Aviso de privacidad</a> · <a href="https://www.instagram.com/retenia.mx/" rel="noopener" style="color: inherit">Instagram</a> · <a href="https://www.facebook.com/retenia.mx" rel="noopener" style="color: inherit">Facebook</a> · <a href="https://www.linkedin.com/company/retenia/" rel="noopener" style="color: inherit">LinkedIn</a></span></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":19340}}'>
+class Component extends DCLogic {
+  constructor(p){super(p);this.state={built:false,sel:'cp',floor:1,prog:-1,via:'esc',layer:'',q:'',ang:-38,auto:true,card:false,sparks:false,faq:0,how:0,howProg:0};}
+  rm(){return window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;}
+  componentDidMount(){
+    var rm=this.rm();
+    this.t0=setTimeout(()=>{this.setState({built:true});this.t9=setTimeout(()=>this.run('cp'),rm?0:1300);},rm?0:500);
+    if(!rm){this.hs=performance.now();this.iv=setInterval(()=>{var p=(performance.now()-this.hs)/42;if(p>=100){this.hs=performance.now();this.setState({how:(this.state.how+1)%7,howProg:0});}else this.setState({howProg:Math.round(p)});},120);
+      this.demo=setInterval(()=>{if(!this.state.auto)return;var seq=['cp','cf','js','zp','hn'];var i=(seq.indexOf(this.state.sel)+1)%seq.length;this.run(seq[i],true);},9000);}
+  }
+  componentWillUnmount(){[this.t0,this.t9,this.t1,this.t2,this.t3,this.t4,this.t5].forEach(clearTimeout);clearInterval(this.iv);clearInterval(this.demo);}
+  data(){return [
+    ['bl','Boutique Lía','Moda',1,20,20,130,120,46,'',''],['bn','Banco Norte','Servicios',1,160,20,90,120,58,'',''],['fp','Farmacia Plaza','Servicios',1,310,20,140,120,40,'',''],['tc','Tenis & Co','Moda',1,460,20,120,120,52,'',''],
+    ['js','Joyería Sol','Moda',1,20,224,110,130,36,'10%','En toda la plata'],['se','Súper Express','Comida',1,140,224,110,130,44,'',''],['lm','Librería Margen','Entretenimiento',1,310,224,120,130,40,'',''],['od','Óptica Demo','Servicios',1,440,224,140,130,34,'Gratis','Examen de la vista'],
+    ['cp','Cine Plaza','Entretenimiento',2,20,20,170,120,78,'2×1','En boletos'],['ap','Arcade Pixel','Entretenimiento',2,200,20,52,120,50,'',''],['hn','Helados Nube','Comida',2,310,20,90,120,38,'3×2','En conos sencillos'],['td','Tacos Don Beto','Comida',2,410,20,80,120,44,'',''],['bf','Barbería Filo','Servicios',2,500,20,80,120,36,'',''],
+    ['cf','Café Plaza','Comida',2,20,224,110,130,40,'50%','En tu segundo café'],['zp','Zapatería Demo','Moda',2,140,224,112,130,48,'2×1','En tenis de temporada'],['jk','Juguetería Kika','Entretenimiento',2,310,224,130,130,52,'',''],['gf','Gimnasio Fit','Servicios',2,450,224,130,130,60,'','']];}
+  mix(h,t,dark){var n=parseInt(h.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255,f=v=>Math.round(dark?v*(1-t):v+(255-v)*t).toString(16).padStart(2,'0');return '#'+f(r)+f(g)+f(b);}
+  run(id,fromAuto){
+    var S=this.data().find(s=>s[0]===id);if(!S)return;
+    [this.t1,this.t2,this.t3,this.t4,this.t5].forEach(clearTimeout);
+    var rm=this.rm(),up=S[3]===2;
+    this.setState({sel:id,floor:1,prog:-1,card:false,auto:fromAuto?this.state.auto:false});
+    if(rm){this.setState({floor:S[3],prog:9});return;}
+    this.t1=setTimeout(()=>this.setState({prog:0}),250);
+    this.t2=setTimeout(()=>this.setState({prog:1}),1500);
+    if(up){this.t3=setTimeout(()=>this.setState({prog:2,floor:2}),2700);this.t4=setTimeout(()=>this.setState({prog:3}),3800);this.t5=setTimeout(()=>this.setState({prog:4}),5100);}
+    else{this.t3=setTimeout(()=>this.setState({prog:2}),2700);this.t4=setTimeout(()=>this.setState({prog:3}),3900);}
+  }
+  renderVals(){
+    var st=this.state,D=this.data(),CAT={'Moda':'#3b6fd8','Comida':'#e0573a','Servicios':'#2fb36b','Entretenimiento':'#e0a020'};
+    var heat={bl:120,bn:60,fp:210,tc:150,js:90,se:260,lm:70,od:80,cp:300,ap:110,hn:180,td:230,bf:40,cf:280,zp:240,jk:130,gf:95},hmax=300;
+    var saldo={cf:'4 sellos',cp:'2 de 5',zp:'120 pts',js:'1 sello'};
+    var heatC=v=>{var t=v/hmax;return t<.25?'#fde9a8':t<.5?'#f6c665':t<.75?'#f0964a':'#e0573a';};
+    var S=D.find(s=>s[0]===st.sel)||D[8],up=S[3]===2;
+    var cx=S[4]+S[6]/2,top=S[5]<150,fy=top?140:224,ex=st.via==='esc'?280:236;
+    var r1=up?('M 280 372 L 280 182 L '+ex+' 182'):('M 280 372 L 280 182 L '+cx+' 182 L '+cx+' '+fy);
+    var r2='M '+ex+' 182 L '+cx+' 182 L '+cx+' '+fy;
+    var pr=st.prog,f1dash=pr>=0?0:100,f2dash=(up&&pr>=3)?0:100;
+    var q=(st.q||'').toLowerCase();
+    var floors=[1,2].map(n=>{var on=st.floor===n;
+      var blocks=D.filter(s=>s[3]===n).map((s,i)=>{var c=CAT[s[2]],isSel=s[0]===st.sel,hasOff=!!s[9],h=st.built?s[8]:0;
+        var topc=st.layer==='heat'?heatC(heat[s[0]]):c,dim=(st.layer==='off'&&!hasOff)||(q&&!(s[1]+' '+s[2]).toLowerCase().includes(q));
+        var badge='',bc='#2f9e4f',show=false;if(st.layer==='buy'&&saldo[s[0]]){badge=saldo[s[0]];bc='#161616';show=true;}else if(st.layer==='heat'){badge=String(heat[s[0]]);bc='#c4421f';show=true;}else if(hasOff){badge=s[9];show=true;}
+        return {x:s[4],y:s[5],w:s[6],d:s[7],h:h,lz:h+4,dl:st.built?i*70:0,top:topc,s1:this.mix(topc,.18,1),s2:this.mix(topc,.32,1),s3:this.mix(topc,.1,1),s4:this.mix(topc,.25,1),c:c,ini:s[1].split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(),n:s[1],op:dim?.18:1,ring:isSel?3:0,lb:isSel?'#1f6b33':'#fff',badge:badge,bc:bc,showBadge:show,pick:()=>this.run(s[0])};});
+      var route=n===1?r1:(up?r2:'M 0 0'),dash=n===1?f1dash:f2dash;
+      return {blocks:blocks,z:on?0:(n===1?-70:90),op:on?1:0,pe:on?'auto':'none',route:route,dash:dash,showStart:n===1};});
+    var neigh=D.filter(s=>s[3]===S[3]&&s[0]!==S[0]&&Math.abs((s[4]+s[6]/2)-cx)<200)[0]||D[2];
+    var m1=Math.round(Math.abs(cx-280)/6)+8;
+    var ST=up?[['Entra al pasillo central','Sigue la línea naranja'],['Continúa pasando Farmacia Plaza','17 m por el pasillo'],[st.via==='esc'?'Sube por la escalera eléctrica':'Sube por el elevador',st.via==='esc'?'Junto a Juguetería Kika':'Al lado de Arcade Pixel'],['Continúa pasando '+neigh[1],m1+' m por el pasillo'],['Llegaste a '+S[1],'Queda a tu '+(top?'izquierda':'derecha')]]
+      :[['Entra al pasillo central','Sigue la línea naranja'],['Continúa pasando '+neigh[1],m1+' m por el pasillo'],['Gira hacia el local','Busca el '+S[1]],['Llegaste a '+S[1],'Queda a tu '+(top?'izquierda':'derecha')]];
+    var steps=ST.map((x,i)=>({t:x[0],d:x[1],op:pr>=i?1:.4,dot:pr>=i?'#ff5a1f':'#fff'}));
+    var dir=D.filter(s=>(!q||(s[1]+' '+s[2]).toLowerCase().includes(q))&&(st.layer!=='off'||s[9])).sort((a,b)=>a[1].localeCompare(b[1])).map(s=>({n:s[1],ini:s[1].split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(),c:this.mix(CAT[s[2]],.3,1),where:(s[3]===2?'Planta alta':'Planta baja')+' · L-'+(s[3]*100+D.indexOf(s)),off:s[9],hasOff:!!s[9],bg:s[0]===st.sel?'#eef5ee':'transparent',pick:()=>this.run(s[0])}));
+    var LY=[['off','Ofertas','Tiendas con descuento o promoción'],['buy','Dónde ya compro','Tu saldo en cada tienda'],['heat','Calor de visitas','Visitas de 30 días por tienda']];
+    var layers=LY.map(l=>{var on=st.layer===l[0];return{t:l[1],d:l[2],bg:on?'#e3f4e7':'#fff',bd:on?'#1f6b33':'#e3e8e1',ck:on?'#1f6b33':'#c9d1c9',fill:on?'#1f6b33':'#fff',pick:()=>this.setState({layer:on?'':l[0],auto:false})};});
+    var JS=[['Busca en el directorio','Escribe una tienda o lo que necesita y el mapa le muestra dónde está.',0],['Abre el mapa desde un QR','Escanea el QR de la entrada o la liga en tus redes. Se abre en el navegador, sin descargar nada.',1],['Sigue la ruta paso a paso','Por escalera o elevador, con referencias reales hasta la puerta de la tienda.',2],['Ve la oferta de la tienda','Cada locatario publica su promo, que se activa con la tarjeta de la plaza.',3],['Guarda la tarjeta de tu plaza','Un toque y queda en su Apple o Google Wallet, sumando puntos por visita.',4],['Recibe un mensaje y regresa','Le escribes por Wallet y WhatsApp cuando hay ofertas, en su cumpleaños o si deja de venir.',5],['Aparece en tus datos','Cada búsqueda, ruta y clic en la tarjeta suma a tu tablero y al de tus locatarios.',6]];
+    var CH=[['Directorio y búsqueda',0],['Liga y QR del mapa',1],['Mapa 3D con rutas',2],['Ofertas de tus tiendas',3],['Tarjeta en Wallet',4],['WhatsApp y avisos',5],['Analítica de uso',6],['Escáner para tiendas',-1]];
+    var jc=st.how,jgo=i=>{this.hs=performance.now();this.setState({how:i,howProg:0});};
+    var jChips=CH.map(c=>{var on=c[1]===jc;return{t:c[0],bg:on?'#5cc274':'rgba(255,255,255,.04)',fg:on?'#0f2a17':'#fff',bd:on?'#5cc274':'rgba(255,255,255,.14)',sc:on?1.03:1,pick:()=>{if(c[1]>=0)jgo(c[1]);}};});
+    var jBars=JS.map((j,i)=>({w:i<jc?100:(i===jc?st.howProg:0),label:j[0],pick:()=>jgo(i)}));
+    var CMP=[['Mapa de la plaza','Directorio impreso o una imagen que nadie actualiza','Mapa 3D desde tus planos, actualizado cuando cambia una tienda'],['Encontrar una tienda','El visitante pregunta o se rinde','Búsqueda y ruta paso a paso por escalera o elevador'],['Promociones de locatarios','Carteles en vitrinas, sin saber si funcionaron','Ofertas en el mapa con vistas y toques medidos'],['Lealtad y contacto','Sin datos de quién vino ni forma de invitarlo de vuelta','Tarjeta de la plaza en Wallet y mensajes por WhatsApp'],['Datos para decidir','Conteos a mano o estimaciones de afuera','Visitas al mapa, tiendas más tocadas y calor de visitas']];
+    var FQ=[['¿Tengo que instalar algo en la plaza?','No. El mapa vive en una liga y se abre desde un QR en tus accesos, tus redes o WhatsApp. Las tiendas escanean la tarjeta desde cualquier celular.'],['¿Cuánto tarda en estar listo?','Con tus planos y tu lista de tiendas, tu mapa puede estar en vivo en 1 día. Nuestro equipo hace todo el trabajo.'],['¿Cuánto cuesta?','Depende del tamaño de tu plaza y del número de tiendas. En la demo te damos una propuesta.'],['¿Qué datos de los visitantes se guardan y para qué?','Solo los datos que el visitante da al guardar su tarjeta (nombre y WhatsApp), para enviarle sus puntos y ofertas, conforme a nuestro aviso de privacidad. El uso del mapa se muestra agregado en tu tablero, sin identificar a nadie.'],['¿Mis locatarios pueden publicar sus propias ofertas?','Sí. Cada oferta aparece en el mapa y en la ficha de la tienda, y medimos cuántos la vieron y la tocaron.'],['¿Funciona si tengo varias plazas?','Sí. Cada plaza tiene su propio mapa, tarjeta y tablero, y las administras desde una sola cuenta.']];
+    var faq=FQ.map((f,i)=>{var on=st.faq===i;return{q:f[0],a:f[1],rot:on?45:0,mh:on?220:0,aria:on?'true':'false',pick:()=>this.setState({faq:on?-1:i})};});
+    var OF=[['2×1','En tenis de temporada','Zapatería Demo','1,180','262','22%'],['15%','En botas con tu tarjeta de la plaza','Zapatería Demo','640','96','15%'],['50%','En tu segundo café','Café Plaza','2,310','598','26%'],['Gratis','Galleta en tu cumpleaños','Café Plaza','420','151','36%'],['2×1','En boletos','Cine Plaza','1,240','312','25%'],['Gratis','Examen de la vista','Óptica Demo','380','71','19%']];
+    var heatGrid=['bl','bn','fp','tc','se','cp','hn','td','cf','zp'].map(id=>{var s=D.find(x=>x[0]===id),v=heat[id];return{n:s[1],v:v,c:heatC(v),fg:v>200?'#fff':'#2a1d03'};});
+    var spark=[];for(var k=0;k<14;k++){var a=k/14*Math.PI*2;spark.push({dx:Math.round(Math.cos(a)*70),dy:Math.round(Math.sin(a)*40),c:['#5cc274','#e0a020','#ff5a1f','#3b6fd8'][k%4]});}
+    return {
+      demoHint:st.auto?'Demo en vivo · toca una tienda':'Tú controlas el mapa',
+      onQ:(e)=>this.setState({q:e.target.value,auto:false}),layers:layers,dir:dir,
+      floorTabs:[1,2].map(n=>({t:n===1?'Planta baja':'Planta alta',bg:st.floor===n?'#161616':'#fff',fg:st.floor===n?'#fff':'#161616',pick:()=>this.setState({floor:n,auto:false})})),
+      rotL:()=>this.setState({ang:st.ang-45,auto:false}),rotR:()=>this.setState({ang:st.ang+45,auto:false}),ang:st.ang,nang:-st.ang,
+      floors:floors,
+      selC:CAT[S[2]],selIni:S[1].split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(),selN:S[1],selCat:S[2],selWhere:(S[3]===2?'Planta alta':'Planta baja'),
+      replay:()=>this.run(st.sel),vias:[['esc','Escaleras'],['elev','Elevador']].map(v=>({t:v[1],bg:st.via===v[0]?'#ffe9df':'#fff',bd:st.via===v[0]?'#ff5a1f':'#e3e8e1',fg:'#161616',pick:()=>{this.setState({via:v[0]});setTimeout(()=>this.run(st.sel),30);}})),
+      steps:steps,selHasOff:!!S[9],selOff:S[9],selOffTxt:S[10],
+      getCard:()=>{if(st.card)return;this.setState({card:true,sparks:!this.rm(),auto:false});setTimeout(()=>this.setState({sparks:false}),900);},cardBg:st.card?'#2f9e4f':'#161616',cardLabel:st.card?'Guardada en tu Wallet':'Obtener tarjeta de la plaza',sparks:st.sparks,sparkList:spark,
+      j0:jc===0,j1:jc===1,j2:jc===2,j3:jc===3,j4:jc===4,j5:jc===5,j6:jc===6,jTitle:JS[jc][0],jText:JS[jc][1],jChips:jChips,jBars:jBars,compare:CMP.map(r=>({n:r[0],a:r[1],b:r[2]})),faq:faq,
+      qr:(function(){var o=[];for(var q=0;q<81;q++){var r=Math.floor(q/9),c=q%9,f=(r<3&&c<3)||(r<3&&c>5)||(r>5&&c<3);o.push(f||((q*31+r*5)%3===0)?'#161616':'transparent');}return o;})(),
+      offers:OF.map(o=>({tag:o[0],t:o[1],s:o[2],v:o[3],k:o[4],p:o[5]})),
+      heatGrid:heatGrid,heatOn:()=>{this.setState({layer:'heat',auto:false});var el=document.getElementById('mapa');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:this.rm()?'auto':'smooth'});}
+    };
+  }
+}
+</script>
+</body>
+</html>
