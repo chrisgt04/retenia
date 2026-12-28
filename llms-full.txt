@@ -440,6 +440,156 @@ Preguntas frecuentes:
 - ¿Cuánto cuesta para una boutique?
   Desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis, sin contratos.
 
+## Retenia para bares y cervecerías
+URL: https://retenia.mx/bares-y-cervecerias
+
+Con Retenia tu bar o cervecería tiene una tarjeta de lealtad digital en Apple Wallet o Google Wallet: tus clientes se registran con un QR en la mesa o la barra, suman en cada visita o consumo y reciben avisos de tus noches especiales, su cumpleaños o cuando están cerca de su premio.
+
+Preguntas frecuentes:
+- ¿Sellos o puntos para un bar?
+  Sellos por visita si quieres algo simple («10 visitas = una ronda»); puntos por monto si el consumo varía mucho entre clientes.
+- ¿Puedo avisar de partidos, música en vivo o promociones?
+  Sí, mandas un mensaje a todos tus clientes o solo a un grupo y les llega al celular en su tarjeta.
+- ¿Mis clientes tienen que descargar una app?
+  No. Escanean un QR, ponen su nombre y WhatsApp, y la tarjeta se guarda en Apple Wallet o Google Wallet.
+- ¿Cuánto cuesta para un bar?
+  Desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis, sin contratos.
+
+## Retenia para pizzerías
+URL: https://retenia.mx/pizzerias
+
+Retenia le da a tu pizzería una tarjeta de lealtad digital que tus clientes guardan en Apple Wallet o Google Wallet: cada pedido suma un sello o puntos y, cuando alguien deja de pedir, le llega un aviso para regresar. Sin app y sin tarjetas de papel.
+
+Preguntas frecuentes:
+- ¿Sirve para pedidos a domicilio?
+  Sí. Puedes sumar el pedido buscando al cliente por su teléfono, sin tener que escanear la tarjeta.
+- ¿Puedo conectarla con mi sistema de pedidos?
+  Sí, con la API de Retenia cada venta puede sumar sola a la tarjeta del cliente. La documentación está en retenia.mx/developers.
+- ¿Mis clientes tienen que descargar una app?
+  No. Escanean un QR, ponen su nombre y WhatsApp, y la tarjeta se guarda en Apple Wallet o Google Wallet.
+- ¿Cuánto cuesta para una pizzería?
+  Desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis, sin contratos.
+
+## Retenia para farmacias
+URL: https://retenia.mx/farmacias
+
+Con Retenia tu farmacia tiene una tarjeta de lealtad digital de puntos o cashback en Apple Wallet o Google Wallet: tus clientes acumulan en cada compra, ven su saldo en el celular y reciben avisos para volver. Es la forma de competir con el monedero de las grandes cadenas.
+
+Preguntas frecuentes:
+- ¿Puntos o cashback para una farmacia?
+  Cashback es el más fácil de entender: tu cliente ve un saldo en pesos. Puntos si prefieres un catálogo de premios.
+- ¿Puedo tener varias sucursales?
+  Sí, según tu plan puedes registrar tus sucursales y ver en cuál compra cada cliente.
+- ¿Mis clientes tienen que descargar una app?
+  No. Escanean un QR, ponen su nombre y WhatsApp, y la tarjeta se guarda en Apple Wallet o Google Wallet.
+- ¿Cuánto cuesta para una farmacia?
+  Desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis, sin contratos.
+
+## Retenia para florerías
+URL: https://retenia.mx/florerias
+
+Retenia le da a tu florería una tarjeta de lealtad digital en Apple Wallet o Google Wallet: tus clientes acumulan puntos o cashback en cada arreglo y les llegan avisos antes del 14 de febrero, el 10 de mayo y su propio cumpleaños.
+
+Preguntas frecuentes:
+- ¿Puedo mandar avisos antes del 14 de febrero y el 10 de mayo?
+  Sí. Programas el mensaje con anticipación y les llega a tus clientes al celular en su tarjeta.
+- ¿Sirve si vendo por WhatsApp?
+  Sí. Buscas al cliente por su teléfono y le sumas la compra aunque no venga a la tienda.
+- ¿Mis clientes tienen que descargar una app?
+  No. Escanean un QR, ponen su nombre y WhatsApp, y la tarjeta se guarda en Apple Wallet o Google Wallet.
+- ¿Cuánto cuesta para una florería?
+  Desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis, sin contratos.
+
+## Retenia para spas y masajes
+URL: https://retenia.mx/spas
+
+Con Retenia tu spa tiene una tarjeta de lealtad digital en Apple Wallet o Google Wallet: sellos por sesión, membresía mensual o paquetes de sesiones, con avisos para que tus clientes regresen y agenden su siguiente visita.
+
+Preguntas frecuentes:
+- ¿Puedo vender paquetes de sesiones?
+  Sí. Con la tarjeta de membresía o de paquetes tu cliente ve en su celular cuántas sesiones le quedan.
+- ¿Puedo agendar citas?
+  Sí, Retenia tiene agenda de citas según tu plan. Más información en retenia.mx/agenda-de-citas.
+- ¿Mis clientes tienen que descargar una app?
+  No. Escanean un QR, ponen su nombre y WhatsApp, y la tarjeta se guarda en Apple Wallet o Google Wallet.
+- ¿Cuánto cuesta para un spa?
+  Desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis, sin contratos.
+
+## Retenia para escuelas y academias
+URL: https://retenia.mx/escuelas-y-academias
+
+Retenia le da a tu academia una tarjeta digital en Apple Wallet o Google Wallet para tus alumnos: membresía mensual, paquetes de clases o tarjeta de referidos, con avisos de renovación y recordatorios para que no dejen de venir.
+
+Preguntas frecuentes:
+- ¿Sirve para academias de idiomas, música o baile?
+  Sí. Funciona para cualquier academia que venda mensualidades o paquetes de clases.
+- ¿Puedo cobrar la mensualidad?
+  Según tu plan, puedes cobrar membresías con Mercado Pago y la tarjeta se renueva sola al pagar.
+- ¿Mis clientes tienen que descargar una app?
+  No. Escanean un QR, ponen su nombre y WhatsApp, y la tarjeta se guarda en Apple Wallet o Google Wallet.
+- ¿Cuánto cuesta para una academia?
+  Desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis, sin contratos.
+
+## Retenia para carnicerías
+URL: https://retenia.mx/carnicerias
+
+Con Retenia tu carnicería tiene una tarjeta de lealtad digital en Apple Wallet o Google Wallet: tus clientes acumulan puntos o cashback en cada compra y les llegan avisos de tus ofertas del fin de semana o de la temporada de carne asada.
+
+Preguntas frecuentes:
+- ¿Puntos por monto o sellos por visita?
+  Por monto (puntos o cashback) funciona mejor porque las compras varían mucho entre clientes.
+- ¿Sirve para pollerías y salchichonerías?
+  Sí, funciona igual para cualquier negocio de compras frecuentes.
+- ¿Mis clientes tienen que descargar una app?
+  No. Escanean un QR, ponen su nombre y WhatsApp, y la tarjeta se guarda en Apple Wallet o Google Wallet.
+- ¿Cuánto cuesta para una carnicería?
+  Desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis, sin contratos.
+
+## Retenia para ferreterías
+URL: https://retenia.mx/ferreterias
+
+Retenia le da a tu ferretería una tarjeta de lealtad digital en Apple Wallet o Google Wallet: tus clientes (y los maestros que te compran cada semana) acumulan puntos o cashback en cada compra y ven su saldo en el celular.
+
+Preguntas frecuentes:
+- ¿Puedo premiar distinto a los maestros?
+  Sí, puedes darles una tarjeta propia con más cashback o mandarles mensajes solo a ellos.
+- ¿Funciona con mi punto de venta?
+  Sí, con la API de Retenia cada venta puede sumar sola a la tarjeta del cliente.
+- ¿Mis clientes tienen que descargar una app?
+  No. Escanean un QR, ponen su nombre y WhatsApp, y la tarjeta se guarda en Apple Wallet o Google Wallet.
+- ¿Cuánto cuesta para una ferretería?
+  Desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis, sin contratos.
+
+## Retenia para papelerías
+URL: https://retenia.mx/papelerias
+
+Con Retenia tu papelería tiene una tarjeta de lealtad digital en Apple Wallet o Google Wallet: sellos por compra o puntos por monto, con avisos del regreso a clases para que las listas de útiles se compren contigo.
+
+Preguntas frecuentes:
+- ¿Sellos o puntos para una papelería?
+  Sellos para compras chicas y frecuentes (copias, impresiones); puntos o cashback si las compras varían mucho, como en regreso a clases.
+- ¿Puedo avisar del regreso a clases?
+  Sí, programas el mensaje y les llega a tus clientes al celular.
+- ¿Mis clientes tienen que descargar una app?
+  No. Escanean un QR, ponen su nombre y WhatsApp, y la tarjeta se guarda en Apple Wallet o Google Wallet.
+- ¿Cuánto cuesta para una papelería?
+  Desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis, sin contratos.
+
+## Retenia para tiendas de abarrotes
+URL: https://retenia.mx/abarrotes
+
+Retenia le da a tu tienda de abarrotes una tarjeta de lealtad digital en Apple Wallet o Google Wallet: tus vecinos acumulan puntos o cashback en cada compra y lo ven en su celular. Así compites con el monedero de las tiendas de cadena.
+
+Preguntas frecuentes:
+- ¿Vale la pena para una tienda chica?
+  Sí. Cuesta desde $5 pesos al día y no necesitas computadora: todo se hace desde tu celular.
+- ¿Sirve para misceláneas y minisúpers?
+  Sí, funciona igual para cualquier tienda de compras diarias.
+- ¿Mis clientes tienen que descargar una app?
+  No. Escanean un QR, ponen su nombre y WhatsApp, y la tarjeta se guarda en Apple Wallet o Google Wallet.
+- ¿Cuánto cuesta para una tienda de abarrotes?
+  Desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis, sin contratos.
+
 ## Retenia vs Boomerangme
 URL: https://retenia.mx/comparativa/retenia-vs-boomerangme
 

@@ -9,8 +9,9 @@ from datetime import date
 from build_blog import BASE, FOOT, ROOT, SAME_AS, esc, head
 from giros import GIROS as GIROS_1
 from giros_2 import GIROS_2
+from giros_3 import GIROS_3
 
-GIROS = GIROS_1 + GIROS_2
+GIROS = GIROS_1 + GIROS_2 + GIROS_3
 
 SIGNUP = 'https://club.retenia.mx/registro?origen=web'
 # Funciones que más le sirven a cada giro (páginas de build_funciones.py).

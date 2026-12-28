@@ -53,6 +53,16 @@ Datos clave:
 - [Veterinarias](https://retenia.mx/veterinarias): Tarjeta de lealtad digital para veterinarias y grooming: sellos por baño, puntos en alimento, agenda de citas y recordatorios. Desde $5 pesos al día.
 - [Autolavados](https://retenia.mx/autolavados): Tarjeta de sellos y paquetes de lavadas para autolavados en Apple y Google Wallet: premia cada lavada y vende membresías mensuales. Desde $5 pesos al día.
 - [Boutiques y tiendas de ropa](https://retenia.mx/boutiques): Tarjeta de puntos o cashback para boutiques y tiendas de ropa en Apple y Google Wallet: premia cada compra y avisa de nuevas colecciones a tus clientas. Desde $5 pesos al día.
+- [Bares y cervecerías](https://retenia.mx/bares-y-cervecerias): Tarjeta de sellos, puntos o membresía para bares y cervecerías en Apple y Google Wallet: premia a tus clientes frecuentes y llénate los días flojos con avisos al celular. Desde $5 pesos al día.
+- [Pizzerías](https://retenia.mx/pizzerias): Tarjeta de sellos o puntos para pizzerías en Apple y Google Wallet: premia cada pedido en mostrador o a domicilio y trae de vuelta a quien dejó de pedir. Desde $5 pesos al día.
+- [Farmacias](https://retenia.mx/farmacias): Tarjeta de puntos o cashback para farmacias independientes en Apple y Google Wallet: premia cada compra, avisa cuando toca resurtir y compite con las cadenas. Desde $5 pesos al día.
+- [Florerías](https://retenia.mx/florerias): Tarjeta de puntos o cashback para florerías en Apple y Google Wallet: recuerda a tus clientes las fechas importantes y premia cada arreglo. Desde $5 pesos al día.
+- [Spas y masajes](https://retenia.mx/spas): Tarjeta de sellos, membresía o paquetes para spas y centros de masajes en Apple y Google Wallet: premia cada sesión y recuerda a tus clientes que les toca su siguiente cita. Desde $5 pesos al día.
+- [Escuelas y academias](https://retenia.mx/escuelas-y-academias): Tarjeta de membresía, paquetes de clases o referidos para academias de idiomas, música, baile y regularización en Apple y Google Wallet. Desde $5 pesos al día.
+- [Carnicerías](https://retenia.mx/carnicerias): Tarjeta de puntos o cashback para carnicerías y pollerías en Apple y Google Wallet: premia cada compra y avisa de tus ofertas de fin de semana. Desde $5 pesos al día.
+- [Ferreterías](https://retenia.mx/ferreterias): Tarjeta de puntos o cashback para ferreterías, tlapalerías y materiales en Apple y Google Wallet: premia a tus maestros y clientes frecuentes. Desde $5 pesos al día.
+- [Papelerías](https://retenia.mx/papelerias): Tarjeta de sellos, puntos o cashback para papelerías y centros de copiado en Apple y Google Wallet: premia cada compra y avisa del regreso a clases. Desde $5 pesos al día.
+- [Tiendas de abarrotes](https://retenia.mx/abarrotes): Tarjeta de puntos o cashback para tiendas de abarrotes y misceláneas en Apple y Google Wallet: premia a tus clientes de todos los días y compite con las tiendas de cadena. Desde $5 pesos al día.
 
 ## Comparativas
 - [Retenia vs Boomerangme](https://retenia.mx/comparativa/retenia-vs-boomerangme): Retenia y Boomerangme frente a frente: precio en pesos o dólares, WhatsApp, menú digital, agenda, paquetes con cobro automático y soporte en México.
