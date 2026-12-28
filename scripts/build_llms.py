@@ -37,11 +37,12 @@ Datos clave:
 def build():
     pages = [('Inicio', f'{BASE}/', 'Qué es Retenia, cómo funciona, planes y preguntas frecuentes.'),
              ('Retenia para agencias', f'{BASE}/agencia', 'Plataforma de lealtad marca blanca para agencias.'),
+             ('Retenia Plazas', f'{BASE}/plazas', 'Mapa 3D de plazas comerciales para el visitante: búsqueda de tiendas, rutas por escalera o elevador, ofertas de cada tienda, tarjeta de la plaza en Wallet, WhatsApp y datos de uso.'),
              ('Agendar demo', f'{BASE}/agendar', 'Demo gratis de 30 minutos.')]
     out = [INTRO, '## Páginas principales'] + [f'- [{n}]({u}): {d}' for n, u, d in pages]
     out += ['', '## Funciones'] + [f'- [{f["name"]}]({BASE}/{f["slug"]}): {f["description"]}' for f in FUNCIONES]
     out += ['', '## Tipos de tarjeta', f'- [Todos los tipos de tarjeta]({BASE}/tipos-de-tarjeta)'] + [f'- [{t["name"]}]({BASE}/{t["slug"]}): {t["description"]}' for t in TARJETAS]
-    out += ['', '## Por giro'] + [f'- [{g["name"]}]({BASE}/{g["slug"]}): {g["description"]}' for g in GIROS]
+    out += ['', '## Por giro', f'- [Todos los giros]({BASE}/giros)'] + [f'- [{g["name"]}]({BASE}/{g["slug"]}): {g["description"]}' for g in GIROS]
     out += ['', '## Comparativas'] + [f'- [{c["name"]}]({BASE}/comparativa/{c["slug"]}): {c["description"]}' for c in COMPARATIVAS]
     out += ['', '## Guías del blog'] + [f'- [{p["title"]}]({BASE}/blog/{p["slug"]})' for p in POSTS]
     out += ['', '## Texto completo', f'- [llms-full.txt]({BASE}/llms-full.txt): resumen y preguntas frecuentes de cada página.',
@@ -50,11 +51,21 @@ def build():
     (ROOT / 'llms.txt').write_text('\n'.join(out))
 
     full = [INTRO]
+    PLAZAS = ('Retenia Plazas convierte una plaza comercial en un mapa 3D que el visitante abre desde un QR o una liga, sin descargar ninguna app: busca una tienda por nombre o por lo que necesita, ve la ruta paso a paso por escalera eléctrica o elevador desde la entrada, consulta las ofertas de cada tienda y guarda la tarjeta de lealtad de la plaza en Apple Wallet o Google Wallet. '
+              'La administración de la plaza ve visitas al mapa, tiendas más tocadas, rutas iniciadas, resultados de cada oferta y calor de visitas por local, y puede escribirle a sus visitantes por Wallet y WhatsApp. Retenia dibuja el mapa a partir de los planos de la plaza y lo mantiene actualizado.')
+    PLAZAS_FAQ = [('¿Tengo que instalar algo en la plaza?', 'No. El mapa vive en una liga y se abre desde un QR en los accesos, redes o WhatsApp. Las tiendas escanean la tarjeta desde cualquier celular.'),
+                  ('¿Cuánto tarda en estar listo?', 'Con los planos y la lista de tiendas, el mapa puede estar en vivo en 1 día; el equipo de Retenia hace el trabajo.'),
+                  ('¿Cuánto cuesta?', 'Depende del tamaño de la plaza y del número de tiendas; en la demo se da una propuesta.'),
+                  ('¿Qué datos de los visitantes se guardan?', 'Solo los que el visitante da al guardar su tarjeta (nombre y WhatsApp), para enviarle puntos y ofertas. El uso del mapa se muestra agregado, sin identificar a nadie.'),
+                  ('¿Los locatarios pueden publicar sus ofertas?', 'Sí. Cada oferta aparece en el mapa y en la ficha de la tienda, y se mide cuántos la vieron y la tocaron.'),
+                  ('¿Funciona con varias plazas?', 'Sí. Cada plaza tiene su propio mapa, tarjeta y tablero, administrados desde una sola cuenta.')]
     def section(title, url, answer, faq, extra=''):
         full.append(f'\n## {title}\nURL: {url}\n\n{plain(answer)}\n{extra}')
         if faq:
             full.append('Preguntas frecuentes:')
             full.extend(f'- {q}\n  {a}' for q, a in faq)
+    section('Retenia Plazas: mapa 3D, lealtad y datos para plazas comerciales', f'{BASE}/plazas', PLAZAS, PLAZAS_FAQ,
+            '- Mapa 3D por pisos con búsqueda de tiendas\n- Rutas paso a paso por escalera o elevador\n- Ofertas de cada tienda medidas por vistas y toques\n- Tarjeta de la plaza en Apple y Google Wallet\n- WhatsApp y avisos automáticos\n- Calor de visitas por local')
     for f in FUNCIONES:
         section(f['name'], f'{BASE}/{f["slug"]}', f['answer'], f['faq'], '\n'.join(f'- {t}: {d}' for t, d in f['features']))
     for t in TARJETAS:

@@ -14,6 +14,7 @@ Datos clave:
 ## Páginas principales
 - [Inicio](https://retenia.mx/): Qué es Retenia, cómo funciona, planes y preguntas frecuentes.
 - [Retenia para agencias](https://retenia.mx/agencia): Plataforma de lealtad marca blanca para agencias.
+- [Retenia Plazas](https://retenia.mx/plazas): Mapa 3D de plazas comerciales para el visitante: búsqueda de tiendas, rutas por escalera o elevador, ofertas de cada tienda, tarjeta de la plaza en Wallet, WhatsApp y datos de uso.
 - [Agendar demo](https://retenia.mx/agendar): Demo gratis de 30 minutos.
 
 ## Funciones
@@ -33,6 +34,7 @@ Datos clave:
 - [Tarjeta de descuento](https://retenia.mx/tarjeta-de-descuento): Cómo funciona la tarjeta de descuento de Retenia: el cliente tiene un % de descuento en cada compra que sube por niveles según sus visitas.
 
 ## Por giro
+- [Todos los giros](https://retenia.mx/giros)
 - [Cafeterías](https://retenia.mx/cafeterias): Tarjeta de sellos para cafeterías en Apple y Google Wallet: el cliente se registra con un QR, junta sellos en cada café y recibe avisos para volver. Desde $5 pesos al día.
 - [Restaurantes](https://retenia.mx/restaurantes): Programa de lealtad para restaurantes con puntos, sellos o cashback en Apple y Google Wallet, mensajes para que regresen y tablero de clientes. Desde $5 pesos al día.
 - [Estéticas y barberías](https://retenia.mx/esteticas): Tarjeta de lealtad digital para estéticas, salones y barberías: sellos por corte o servicio, recordatorio para su próxima cita y regalo de cumpleaños. Desde $5 pesos al día.
@@ -73,6 +75,7 @@ Datos clave:
 - [Cuánto cuesta un cliente nuevo vs. retener uno (con ejemplo)](https://retenia.mx/blog/costo-de-conseguir-un-cliente-nuevo-vs-retener)
 - [Por qué fallan los programas de lealtad (y cómo evitarlo)](https://retenia.mx/blog/por-que-fallan-los-programas-de-lealtad)
 - [WhatsApp y celular para fidelizar clientes en México](https://retenia.mx/blog/whatsapp-y-celular-para-fidelizar-clientes-en-mexico)
+- [Cómo empezar tu propio negocio de tarjetas de lealtad (sin programar y con tu marca)](https://retenia.mx/blog/como-empezar-un-negocio-de-tarjetas-de-lealtad)
 
 ## Texto completo
 - [llms-full.txt](https://retenia.mx/llms-full.txt): resumen y preguntas frecuentes de cada página.
