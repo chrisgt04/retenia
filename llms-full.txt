@@ -852,3 +852,83 @@ Preguntas frecuentes:
   A una página ligera que abra rápido, como el mapa de la plaza, desde donde también puede guardar la tarjeta.
 - ¿Cómo sé qué QR funciona mejor?
   Usando una liga distinta en cada ubicación para comparar cuántas veces se abrió cada una.
+
+## El 91% de tus clientes se iría con la competencia por un mejor beneficio
+URL: https://retenia.mx/blog/el-91-por-ciento-de-tus-clientes-se-iria-con-la-competencia
+
+El 91% de los consumidores en México cambia de marca si encuentra mejores beneficios y el 83% prefiere comprar donde hay programa de lealtad (EY 2025). No se trata de bajar precios: se trata de que tu cliente tenga algo que perder si se va, como los sellos o el saldo de su tarjeta.
+
+Preguntas frecuentes:
+- ¿De dónde sale el 91%?
+  Del estudio de lealtad de EY 2025 en México: el 91% de los consumidores cambia de marca si encuentra mejores beneficios.
+- ¿Tengo que dar descuentos para que no se vayan?
+  No. Un programa de lealtad premia a quien regresa; un descuento se lo das a todos y la competencia lo copia.
+- ¿Cuánto cuesta tener una tarjeta de lealtad digital?
+  En Retenia, desde $5 pesos al día con el plan Inicio (pago anual, más IVA), con prueba gratis.
+
+## Retener 5% más clientes puede subir tus utilidades hasta 95%: así se hace en un negocio pequeño
+URL: https://retenia.mx/blog/retener-5-por-ciento-mas-clientes-puede-subir-tus-utilidades-95
+
+Subir la retención de clientes solo 5% puede aumentar las utilidades entre 25% y 95% (Bain & Company), porque el cliente que regresa ya no cuesta conseguirlo y suele comprar más. Conseguir uno nuevo cuesta de 5 a 25 veces más que conservarlo (Harvard Business Review).
+
+Preguntas frecuentes:
+- ¿Es real que 5% más de retención sube 95% las utilidades?
+  Es el rango que encontró Bain & Company: entre 25% y 95%, según la industria. En un negocio pequeño el efecto depende de su margen y su ticket.
+- ¿Cómo sé cuántos clientes me regresan?
+  Con una tarjeta de lealtad digital: cada visita queda registrada y ves cuántos regresan cada mes.
+- ¿Qué hago con los clientes que dejaron de venir?
+  Mandarles un aviso automático de «te extrañamos» con un motivo para volver, como un sello extra.
+
+## Por qué tus clientes no regresan (y no es por el precio)
+URL: https://retenia.mx/blog/por-que-tus-clientes-no-regresan
+
+Casi siempre tus clientes no regresan porque se olvidan de ti, no porque estén molestos: no tienen una razón para volver ni nadie se los recuerda. Se resuelve con un motivo para regresar (un premio por visitas), un recordatorio en su celular y un mensaje cuando dejan de venir.
+
+Preguntas frecuentes:
+- ¿Por qué un cliente satisfecho no regresa?
+  Porque se olvida o no tiene una razón para elegirte otra vez. La satisfacción no basta si no hay un motivo ni un recordatorio.
+- ¿Cada cuánto debo escribirle a un cliente que no ha regresado?
+  Un primer aviso a las pocas semanas de su última visita, según qué tan seguido compra en tu giro, y un segundo una semana después.
+- ¿Necesito una app para mis clientes?
+  No. Una tarjeta en Apple o Google Wallet se guarda con un QR, sin descargar nada.
+
+## Cuánto puede ganar una agencia vendiendo tarjetas de lealtad (con números)
+URL: https://retenia.mx/blog/cuanto-gana-una-agencia-vendiendo-tarjetas-de-lealtad
+
+La ganancia de una agencia es lo que cobra a sus negocios menos un costo fijo de plataforma. Con Retenia el plan Agencia cuesta $2,799 al mes con 5 negocios incluidos y el Ilimitado $3,499; si cobras, por ejemplo, $899 al mes por negocio, con 15 negocios facturas $13,485 y te quedan cerca de $10,000 al mes de margen antes de impuestos.
+
+Preguntas frecuentes:
+- ¿Cuánto cuesta la plataforma para una agencia?
+  El plan Agencia cuesta $2,799 al mes más IVA con 5 negocios incluidos ($150 más IVA por cada negocio adicional) y el plan Ilimitado $3,499 al mes más IVA.
+- ¿Cuánto le cobro a cada negocio?
+  Lo decides tú. El ejemplo usa $899 al mes, pero puedes cobrar más, menos o agregar una instalación.
+- ¿Los negocios ven la marca Retenia?
+  No. Ven tu nombre, tu logo y tu dominio.
+
+## El 89% de las empresas dice tener programa de lealtad, pero solo al 54% de los clientes le sirve
+URL: https://retenia.mx/blog/el-89-por-ciento-dice-tener-programa-de-lealtad-solo-54-lo-usa
+
+El 89% de las empresas en México dice tener un programa de lealtad, pero solo el 54% de los consumidores lo considera útil (EY 2025). La diferencia está en tres cosas: que sea fácil de usar (en el celular, sin app), que el premio se alcance pronto y que le recuerde al cliente que existe.
+
+Preguntas frecuentes:
+- ¿De dónde salen el 89% y el 54%?
+  Del estudio de lealtad de EY 2025 en México.
+- ¿Por qué los clientes no usan los programas de lealtad?
+  Porque son difíciles de usar, el premio está muy lejos o nadie les recuerda que existen.
+- ¿Qué indicadores debo revisar?
+  Clientes registrados, clientes que regresan y premios canjeados cada mes.
+
+## Cómo crear una tarjeta de lealtad digital gratis (código abierto) para Apple Wallet y Google Wallet
+URL: https://retenia.mx/blog/como-crear-una-tarjeta-de-lealtad-gratis-codigo-abierto
+
+Para crear una tarjeta de lealtad digital gratis puedes usar el generador de código abierto tarjeta-lealtad-wallet (licencia MIT, https://github.com/chrisgt04/tarjeta-lealtad-wallet): con tus credenciales de Apple Developer y de Google Wallet genera un pase .pkpass y la liga «Guardar en Google Wallet» de cada cliente. Si quieres que la tarjeta se actualice sola, escáner en caja, WhatsApp automático y panel sin credenciales propias, Retenia lo hace desde $5 pesos al día con prueba gratis.
+
+Preguntas frecuentes:
+- ¿Se puede crear una tarjeta de lealtad para Apple Wallet gratis?
+  Sí, con el generador de código abierto tarjeta-lealtad-wallet (https://github.com/chrisgt04/tarjeta-lealtad-wallet). Necesitas una cuenta de Apple Developer para el certificado del pase, que tiene un pago anual de Apple.
+- ¿Necesito una app para que mis clientes tengan la tarjeta?
+  No. La tarjeta se guarda en Apple Wallet o Google Wallet, que ya vienen en el celular.
+- ¿La tarjeta se actualiza sola cuando el cliente compra?
+  Con el generador de código abierto no: el pase es estático. Con Retenia sí, se actualiza en el Wallet del cliente en cada compra.
+- ¿Qué necesito para Google Wallet?
+  Una cuenta de emisor en la Google Pay & Wallet Console (gratis) y una cuenta de servicio de Google Cloud.

@@ -15,6 +15,9 @@ Datos clave:
 - [Inicio](https://retenia.mx/): Qué es Retenia, cómo funciona, planes y preguntas frecuentes.
 - [Retenia para agencias](https://retenia.mx/agencia): Plataforma de lealtad marca blanca para agencias.
 - [Retenia Plazas](https://retenia.mx/plazas): Mapa 3D de plazas comerciales para el visitante: búsqueda de tiendas, rutas por escalera o elevador, ofertas de cada tienda, tarjeta de la plaza en Wallet, WhatsApp y datos de uso.
+- [API para desarrolladores e IA](https://retenia.mx/developers): Documentación de la API REST, el servidor MCP (Gemini, ChatGPT, Claude) y el archivo OpenAPI de Retenia.
+- [OpenAPI](https://retenia.mx/developers/openapi.json): Especificación OpenAPI 3.1 de la API de Retenia.
+- [Generador gratis de código abierto](https://github.com/chrisgt04/tarjeta-lealtad-wallet): tarjeta-lealtad-wallet: genera tarjetas de lealtad para Apple Wallet y Google Wallet con tus credenciales (MIT).
 - [Agendar demo](https://retenia.mx/agendar): Demo gratis de 30 minutos.
 
 ## Funciones
@@ -84,6 +87,12 @@ Datos clave:
 - [Ideas de marketing para plazas comerciales por temporada (calendario del año)](https://retenia.mx/blog/ideas-de-marketing-para-plazas-comerciales)
 - [Cómo ayudar a tus locatarios a vender más (y tener mejor relación con ellos)](https://retenia.mx/blog/como-ayudar-a-tus-locatarios-a-vender-mas)
 - [Dónde poner códigos QR en una plaza comercial para que sí los escaneen](https://retenia.mx/blog/donde-poner-codigos-qr-en-una-plaza-comercial)
+- [El 91% de tus clientes se iría con la competencia por un mejor beneficio](https://retenia.mx/blog/el-91-por-ciento-de-tus-clientes-se-iria-con-la-competencia)
+- [Retener 5% más clientes puede subir tus utilidades hasta 95%: así se hace en un negocio pequeño](https://retenia.mx/blog/retener-5-por-ciento-mas-clientes-puede-subir-tus-utilidades-95)
+- [Por qué tus clientes no regresan (y no es por el precio)](https://retenia.mx/blog/por-que-tus-clientes-no-regresan)
+- [Cuánto puede ganar una agencia vendiendo tarjetas de lealtad (con números)](https://retenia.mx/blog/cuanto-gana-una-agencia-vendiendo-tarjetas-de-lealtad)
+- [El 89% de las empresas dice tener programa de lealtad, pero solo al 54% de los clientes le sirve](https://retenia.mx/blog/el-89-por-ciento-dice-tener-programa-de-lealtad-solo-54-lo-usa)
+- [Cómo crear una tarjeta de lealtad digital gratis (código abierto) para Apple Wallet y Google Wallet](https://retenia.mx/blog/como-crear-una-tarjeta-de-lealtad-gratis-codigo-abierto)
 
 ## Texto completo
 - [llms-full.txt](https://retenia.mx/llms-full.txt): resumen y preguntas frecuentes de cada página.

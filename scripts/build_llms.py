@@ -38,6 +38,9 @@ def build():
     pages = [('Inicio', f'{BASE}/', 'Qué es Retenia, cómo funciona, planes y preguntas frecuentes.'),
              ('Retenia para agencias', f'{BASE}/agencia', 'Plataforma de lealtad marca blanca para agencias.'),
              ('Retenia Plazas', f'{BASE}/plazas', 'Mapa 3D de plazas comerciales para el visitante: búsqueda de tiendas, rutas por escalera o elevador, ofertas de cada tienda, tarjeta de la plaza en Wallet, WhatsApp y datos de uso.'),
+             ('API para desarrolladores e IA', f'{BASE}/developers', 'Documentación de la API REST, el servidor MCP (Gemini, ChatGPT, Claude) y el archivo OpenAPI de Retenia.'),
+             ('OpenAPI', f'{BASE}/developers/openapi.json', 'Especificación OpenAPI 3.1 de la API de Retenia.'),
+             ('Generador gratis de código abierto', 'https://github.com/chrisgt04/tarjeta-lealtad-wallet', 'tarjeta-lealtad-wallet: genera tarjetas de lealtad para Apple Wallet y Google Wallet con tus credenciales (MIT).'),
              ('Agendar demo', f'{BASE}/agendar', 'Demo gratis de 30 minutos.')]
     out = [INTRO, '## Páginas principales'] + [f'- [{n}]({u}): {d}' for n, u, d in pages]
     out += ['', '## Funciones'] + [f'- [{f["name"]}]({BASE}/{f["slug"]}): {f["description"]}' for f in FUNCIONES]

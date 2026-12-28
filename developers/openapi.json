@@ -1,0 +1,510 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API de Retenia",
+    "version": "1.0.0",
+    "description": "API REST para tarjetas de lealtad en Apple Wallet y Google Wallet de un negocio en Retenia: registrar clientes, sumar visitas o compras y canjear recompensas. Montos en pesos mexicanos; teléfonos a 10 dígitos. Respuestas JSON {ok, data} o {ok:false, error}.",
+    "contact": {
+      "name": "Retenia",
+      "url": "https://retenia.mx/developers",
+      "email": "hola@retenia.mx"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://club.retenia.mx/api/v1"
+    }
+  ],
+  "externalDocs": {
+    "url": "https://retenia.mx/developers"
+  },
+  "components": {
+    "securitySchemes": {
+      "llave": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Llave del negocio (rtn_neg_…), creada en el panel en Integraciones."
+      }
+    },
+    "responses": {
+      "E400": {
+        "description": "Faltan datos o vienen mal (por ejemplo, el teléfono no tiene 10 dígitos).",
+        "content": {
+          "application/json": {
+            "example": {
+              "ok": false,
+              "error": "Faltan datos o vienen mal (por ejemplo, el teléfono no tiene 10 dígitos)."
+            }
+          }
+        }
+      },
+      "E401": {
+        "description": "Llave inválida o revocada.",
+        "content": {
+          "application/json": {
+            "example": {
+              "ok": false,
+              "error": "Llave inválida o revocada."
+            }
+          }
+        }
+      },
+      "E402": {
+        "description": "El negocio está en pausa por falta de pago.",
+        "content": {
+          "application/json": {
+            "example": {
+              "ok": false,
+              "error": "El negocio está en pausa por falta de pago."
+            }
+          }
+        }
+      },
+      "E404": {
+        "description": "Cliente o tarjeta no encontrados.",
+        "content": {
+          "application/json": {
+            "example": {
+              "ok": false,
+              "error": "Cliente o tarjeta no encontrados."
+            }
+          }
+        }
+      },
+      "E422": {
+        "description": "La regla de la tarjeta no lo permite (por ejemplo «Ya sumó hoy» o «Aún no tiene premio»); el motivo viene en error.",
+        "content": {
+          "application/json": {
+            "example": {
+              "ok": false,
+              "error": "La regla de la tarjeta no lo permite (por ejemplo «Ya sumó hoy» o «Aún no tiene premio»); el motivo viene en error."
+            }
+          }
+        }
+      },
+      "E500": {
+        "description": "Error interno; reintenta (usa clave para no duplicar).",
+        "content": {
+          "application/json": {
+            "example": {
+              "ok": false,
+              "error": "Error interno; reintenta (usa clave para no duplicar)."
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/tarjetas": {
+      "get": {
+        "operationId": "listarTarjetas",
+        "summary": "Listar tarjetas",
+        "description": "Las tarjetas (programas de lealtad) del negocio: sellos, puntos, cashback, cupón…, si están activas y su liga de registro.",
+        "security": [
+          {
+            "llave": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "data": [
+                    {
+                      "id": "946bdb50-…",
+                      "nombre": "Club del café",
+                      "tipo": "stamp",
+                      "tipo_nombre": "Sellos",
+                      "activa": true,
+                      "liga_registro": "https://club.retenia.mx/c/mi-negocio?t=946bdb50-…"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "402": {
+            "$ref": "#/components/responses/E402"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          }
+        }
+      }
+    },
+    "/clientes": {
+      "get": {
+        "operationId": "buscarCliente",
+        "summary": "Buscar cliente",
+        "description": "Un cliente con todas sus tarjetas, su saldo y sus recompensas disponibles. Se busca por teléfono o por el serial de su tarjeta.",
+        "security": [
+          {
+            "llave": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "data": {
+                    "cliente": {
+                      "id": "…",
+                      "nombre": "Ana López",
+                      "telefono": "5512345678",
+                      "correo": null,
+                      "cumpleanos": "1990-05-14",
+                      "desde": "2026-11-02T18:20:00Z"
+                    },
+                    "tarjetas": [
+                      {
+                        "serial": "1c5e6a3afc3b6a7d459f1900",
+                        "tarjeta_id": "946bdb50-…",
+                        "tarjeta": "Club del café",
+                        "tipo": "stamp",
+                        "tipo_nombre": "Sellos",
+                        "saldo": "7 sellos",
+                        "detalle": "3 para tu premio",
+                        "recompensas_disponibles": 0,
+                        "ultima_visita": "2026-12-20T17:05:00Z",
+                        "desde": "2026-11-02T18:20:00Z",
+                        "liga_tarjeta": "https://club.retenia.mx/p/1c5e6a3afc3b6a7d459f1900"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "402": {
+            "$ref": "#/components/responses/E402"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          }
+        },
+        "parameters": [
+          {
+            "name": "telefono",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Teléfono a 10 dígitos. Uno de telefono o serial."
+          },
+          {
+            "name": "serial",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Serial de la tarjeta (el código del QR)."
+          }
+        ]
+      },
+      "post": {
+        "operationId": "registrarCliente",
+        "summary": "Registrar cliente",
+        "description": "Registra a un cliente y le da su tarjeta. Si ya la tenía, regresa la misma con nuevo: false. Responde la liga para que la agregue a Apple Wallet o Google Wallet.",
+        "security": [
+          {
+            "llave": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "data": {
+                    "nuevo": true,
+                    "cliente_id": "…",
+                    "serial": "1c5e6a3afc3b6a7d459f1900",
+                    "tarjeta": "Club del café",
+                    "liga_tarjeta": "https://club.retenia.mx/p/1c5e6a3afc3b6a7d459f1900"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "402": {
+            "$ref": "#/components/responses/E402"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "telefono": {
+                    "type": "string",
+                    "description": "Obligatorio, 10 dígitos."
+                  },
+                  "nombre": {
+                    "type": "string",
+                    "description": "Opcional."
+                  },
+                  "correo": {
+                    "type": "string",
+                    "description": "Opcional."
+                  },
+                  "cumpleanos": {
+                    "type": "string",
+                    "description": "Opcional, AAAA-MM-DD."
+                  },
+                  "tarjeta_id": {
+                    "type": "string",
+                    "description": "Opcional. Si no se manda, la primera tarjeta activa del negocio."
+                  }
+                },
+                "required": [
+                  "telefono"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/visitas": {
+      "post": {
+        "operationId": "sumarVisita",
+        "summary": "Sumar visita o compra",
+        "description": "Suma una visita o compra con las mismas reglas que el escáner de caja (compra mínima, máximo por día, premios y avisos al Wallet): sellos, puntos o cashback según la tarjeta. En tarjeta de regalo carga saldo; en membresía renueva.",
+        "security": [
+          {
+            "llave": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "data": {
+                    "mensaje": "+1 sello",
+                    "tarjeta": {
+                      "serial": "1c5e6a3afc3b6a7d459f1900",
+                      "cliente": "Ana López",
+                      "tarjeta": "Club del café",
+                      "tipo": "stamp",
+                      "saldo": {
+                        "sellos": 8,
+                        "puntos": 0,
+                        "pesos": 0
+                      },
+                      "recompensas_disponibles": 0,
+                      "liga_tarjeta": "https://club.retenia.mx/p/1c5e6a3afc3b6a7d459f1900"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "402": {
+            "$ref": "#/components/responses/E402"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "telefono": {
+                    "type": "string",
+                    "description": "Quién (uno de los dos)."
+                  },
+                  "serial": {
+                    "type": "string",
+                    "description": "Quién (uno de los dos)."
+                  },
+                  "monto": {
+                    "type": "number",
+                    "description": "Monto de la compra en pesos. Obligatorio en puntos, cashback y regalo."
+                  },
+                  "sellos": {
+                    "type": "integer",
+                    "description": "Sellos a sumar (tarjeta de sellos; por defecto 1)."
+                  },
+                  "producto": {
+                    "type": "string",
+                    "description": "Qué compró (opcional, para métricas)."
+                  },
+                  "renovar_dias": {
+                    "type": "integer",
+                    "description": "Membresía: días a renovar."
+                  },
+                  "tarjeta_id": {
+                    "type": "string",
+                    "description": "Si el cliente tiene varias tarjetas."
+                  },
+                  "sucursal_id": {
+                    "type": "string",
+                    "description": "Sucursal donde fue la compra (opcional)."
+                  },
+                  "clave": {
+                    "type": "string",
+                    "description": "Opcional: id único de la venta (8–60 caracteres). Si reintentas con la misma clave no se duplica."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/canjes": {
+      "post": {
+        "operationId": "canjear",
+        "summary": "Canjear recompensa",
+        "description": "Canjea la recompensa del cliente: el premio de la tarjeta de sellos o cupón, un nivel de puntos, un monto de cashback o saldo de regalo, o un premio intermedio.",
+        "security": [
+          {
+            "llave": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "data": {
+                    "mensaje": "Recompensa canjeada",
+                    "tarjeta": {
+                      "serial": "1c5e6a3afc3b6a7d459f1900",
+                      "cliente": "Ana López",
+                      "tarjeta": "Club del café",
+                      "tipo": "stamp",
+                      "saldo": {
+                        "sellos": 0,
+                        "puntos": 0,
+                        "pesos": 0
+                      },
+                      "recompensas_disponibles": 0,
+                      "liga_tarjeta": "https://club.retenia.mx/p/1c5e6a3afc3b6a7d459f1900"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/E400"
+          },
+          "401": {
+            "$ref": "#/components/responses/E401"
+          },
+          "402": {
+            "$ref": "#/components/responses/E402"
+          },
+          "404": {
+            "$ref": "#/components/responses/E404"
+          },
+          "422": {
+            "$ref": "#/components/responses/E422"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "telefono": {
+                    "type": "string",
+                    "description": "Quién (uno de los dos)."
+                  },
+                  "serial": {
+                    "type": "string",
+                    "description": "Quién (uno de los dos)."
+                  },
+                  "recompensa": {
+                    "type": "integer",
+                    "description": "Puntos: índice del nivel a canjear (0 = el primero)."
+                  },
+                  "monto": {
+                    "type": "number",
+                    "description": "Cashback o tarjeta de regalo: pesos a usar."
+                  },
+                  "hito": {
+                    "type": "integer",
+                    "description": "Sellos: número de sello del premio intermedio."
+                  },
+                  "tarjeta_id": {
+                    "type": "string",
+                    "description": "Si el cliente tiene varias tarjetas."
+                  },
+                  "clave": {
+                    "type": "string",
+                    "description": "Opcional: id único para no duplicar si reintentas."
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
