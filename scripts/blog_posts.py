@@ -395,3 +395,7 @@ from blog_posts_5 import POSTS_5  # quinta tanda: gancho del anuncio de agencias
 POSTS += POSTS_5
 from blog_posts_6 import POSTS_6  # sexta tanda: plazas comerciales (28-dic-2026)
 POSTS += POSTS_6
+from blog_posts_7 import POSTS_7  # séptima tanda: artículos gancho (28-dic-2026)
+POSTS += POSTS_7
+from blog_posts_8 import POSTS_8  # octava tanda: tarjeta gratis con código abierto (28-dic-2026)
+POSTS += POSTS_8

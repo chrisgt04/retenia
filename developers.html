@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- Google tag (GTM-N2DQ926B) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N2DQ926B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <title>API de Retenia: documentación para desarrolladores e IA (REST, MCP y OpenAPI)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Documentación de la API de Retenia: registra clientes, suma visitas y canjea recompensas de tarjetas de lealtad en Apple y Google Wallet desde tu punto de venta, tu web o tu IA (Gemini, ChatGPT, Claude) con MCP y OpenAPI.">
+  <link rel="canonical" href="https://retenia.mx/developers">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="API de Retenia: documentación para desarrolladores e IA (REST, MCP y OpenAPI)">
+  <meta property="og:description" content="Documentación de la API de Retenia: registra clientes, suma visitas y canjea recompensas de tarjetas de lealtad en Apple y Google Wallet desde tu punto de venta, tu web o tu IA (Gemini, ChatGPT, Claude) con MCP y OpenAPI.">
+  <meta property="og:url" content="https://retenia.mx/developers">
+  <meta property="og:image" content="https://retenia.mx/assets/og/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Retenia">
+  <meta property="og:locale" content="es_MX">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="/assets/favicon.png?v=2">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Instrument+Sans:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700&family=Instrument+Sans:wght@400;500;600&display=swap"></noscript>
+  <style>
+:root{--g:#1f9371;--gd:#0e4a3b;--mint:#a8ebd3;--ink:#0e1a15;--muted:#46524d;--cream:#faf9f5;--line:#e6e4dc}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;font-size:18px;line-height:1.65}
+a{color:var(--gd)}img{max-width:100%;height:auto}
+.top{position:sticky;top:0;z-index:10;background:rgba(250,249,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top img{height:26px;display:block}.top nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.top nav a{text-decoration:none;color:var(--ink);font-size:15px;font-weight:500;padding:8px 12px;border-radius:999px}
+.top nav a.cta{background:var(--ink);color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+.crumbs{font-size:14px;color:var(--muted)}.crumbs a{color:var(--muted)}
+h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(32px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:14px 0 10px}
+.meta{font-size:14px;color:var(--muted);margin-bottom:22px}
+h2{font-family:'Bricolage Grotesque',sans-serif;font-size:27px;line-height:1.2;margin:40px 0 10px;letter-spacing:-.01em}
+.answer{background:#fff;border:1px solid var(--line);border-left:5px solid var(--g);border-radius:18px;padding:18px 20px;margin:0 0 26px}
+.answer b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--gd);margin-bottom:4px}
+.disclosure{background:#fff7e6;border-radius:14px;padding:12px 16px;font-size:15px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px;background:#fff;border-radius:14px;overflow:hidden;display:block;overflow-x:auto}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eef6f1;font-weight:600}
+li{margin:6px 0}code{background:#eef0ec;padding:2px 6px;border-radius:6px;font-size:.9em;overflow-wrap:anywhere}
+.cta-box{margin:42px 0;background:linear-gradient(135deg,var(--gd),#0a100e);color:#fff;border-radius:24px;padding:26px}
+.cta-box h3{font-family:'Bricolage Grotesque',sans-serif;font-size:26px;margin:0 0 6px}.cta-box p{margin:0 0 16px;color:rgba(255,255,255,.85)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.g{background:#7fd9b0;color:#0a100e}.btn.w{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:0 18px;margin:10px 0}
+.faq summary{cursor:pointer;font-weight:600;padding:14px 0}.faq details p{margin:0 0 14px;color:var(--muted)}
+.related a{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:10px 0;text-decoration:none;color:var(--ink);font-weight:600}
+.cards{display:grid;gap:14px;margin-top:22px}.card{display:block;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;text-decoration:none;color:var(--ink)}
+.card span{font-size:13px;color:var(--g);font-weight:600;text-transform:uppercase;letter-spacing:.05em}.card h2{font-size:23px;margin:6px 0}.card p{margin:0;color:var(--muted);font-size:16px}
+.cover{display:block;width:100%;height:auto;border-radius:22px;margin:0 0 22px;aspect-ratio:1200/630;object-fit:cover}
+.card img{display:block;width:100%;height:auto;border-radius:14px;margin-bottom:12px;aspect-ratio:1200/630;object-fit:cover}
+figure.giro{margin:8px 0 12px;display:flex;justify-content:center;background:radial-gradient(circle at 50% 70%,#cfeee0 0%,#eef6f1 60%,transparent 61%);border-radius:22px}
+figure.giro img{height:240px;width:auto}
+.wide{max-width:1100px}.wide .cards{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}.wide .card h2{font-size:21px}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--muted)}footer .in{max-width:1100px;margin:0 auto;padding:22px 20px;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}footer a{color:var(--muted)}
+@media(max-width:640px){body{font-size:17px}.top nav a:not(.cta){display:none}h2{font-size:24px}}
+</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "API de Retenia: documentación para desarrolladores e IA (REST, MCP y OpenAPI)", "description": "Documentación de la API de Retenia: registra clientes, suma visitas y canjea recompensas de tarjetas de lealtad en Apple y Google Wallet desde tu punto de venta, tu web o tu IA (Gemini, ChatGPT, Claude) con MCP y OpenAPI.", "inLanguage": "es-MX", "url": "https://retenia.mx/developers", "dateModified": "2026-12-28", "author": {"@type": "Organization", "name": "Retenia", "url": "https://retenia.mx/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebAPI", "name": "API de Retenia", "description": "API REST y servidor MCP para tarjetas de lealtad en Apple Wallet y Google Wallet.", "documentation": "https://retenia.mx/developers", "url": "https://club.retenia.mx/api/v1", "provider": {"@type": "Organization", "name": "Retenia", "url": "https://retenia.mx/"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cómo obtengo una llave de la API de Retenia?", "acceptedAnswer": {"@type": "Answer", "text": "En el panel de tu negocio, en Integraciones, con el botón «Crear llave». La llave empieza con rtn_neg_ y se manda en el encabezado Authorization: Bearer."}}, {"@type": "Question", "name": "¿La API sirve para conectar mi punto de venta?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Cada venta puede sumar sola a la tarjeta del cliente con POST /visitas, con las mismas reglas que el escáner de caja."}}, {"@type": "Question", "name": "¿Puedo usar Retenia con Gemini, ChatGPT o Claude?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El servidor MCP de Retenia (https://club.retenia.mx/api/mcp/negocio) se conecta con la misma llave en Gemini CLI, Claude, ChatGPT (conectores) y otros clientes MCP. También hay un archivo OpenAPI en https://retenia.mx/developers/openapi.json."}}, {"@type": "Question", "name": "¿Cómo evito sumar dos veces la misma venta?", "acceptedAnswer": {"@type": "Answer", "text": "Manda el campo clave con un id único de la venta. Si reintentas con la misma clave, no se duplica."}}, {"@type": "Question", "name": "¿En qué formato van los montos y teléfonos?", "acceptedAnswer": {"@type": "Answer", "text": "Montos en pesos mexicanos (por ejemplo 185.50) y teléfonos a 10 dígitos."}}, {"@type": "Question", "name": "¿Las agencias con marca blanca pueden usar la API?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Cada negocio crea su llave en su panel; si la agencia tiene dominio propio, la URL base también funciona con ese dominio."}}]}</script>
+  <!-- Meta Pixel -->
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init','2223417451555632');fbq('track','PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2223417451555632&ev=PageView&noscript=1"/></noscript>
+  <!-- End Meta Pixel -->
+  <script src="/assets/track.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="in"><a href="/" aria-label="Retenia, inicio"><img src="/assets/logo-dark.png" alt="Retenia" width="110" height="26"></a>
+<nav><a href="/blog">Blog</a><a href="/#precios">Precios</a><a href="/agencia">Para agencias</a><a class="cta" href="/agendar">Agendar demo</a></nav></div></header>
+<style>
+.dv-wrap{max-width:900px}.dv-wrap td,.dv-wrap li,.dv-wrap p{overflow-wrap:anywhere}.dv-ep td:first-child{white-space:normal!important}
+.dv-toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}.dv-toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--ink);font-size:15px}
+pre{background:#0e1a15;color:#e8f3ee;border-radius:16px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.5;margin:10px 0 18px}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.dv-ep{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin:18px 0}
+.dv-ep h3{margin:0;font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dv-m{font:600 13px/1 ui-monospace,monospace;color:#fff;border-radius:8px;padding:6px 9px}.dv-m.GET{background:#1f9371}.dv-m.POST{background:#0e4a3b}
+.dv-p{font-family:ui-monospace,monospace;font-size:16px}
+.dv-ep table{font-size:15px}.dv-ep td:first-child{font-family:ui-monospace,monospace;white-space:nowrap}
+.dv-box{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.dv-box div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.dv-box small{display:block;color:var(--muted);font-size:13px}.dv-box code{word-break:break-all}
+@media(max-width:600px){.dv-box{grid-template-columns:1fr}}
+</style><main class="wrap dv-wrap">
+<nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a> › Desarrolladores</nav>
+<h1>API de Retenia</h1>
+<p class="meta">REST, MCP y OpenAPI · para tu punto de venta, tu web o tu IA</p>
+<div class="answer"><b>Respuesta corta</b>La API de Retenia permite a un negocio registrar clientes, sumar visitas o compras y canjear recompensas de sus tarjetas de lealtad en Apple Wallet y Google Wallet. Se usa con una llave del negocio (<code>Authorization: Bearer rtn_neg_…</code>) en <code>https://club.retenia.mx/api/v1</code>, o desde una IA como Gemini, ChatGPT o Claude con el servidor MCP <code>https://club.retenia.mx/api/mcp/negocio</code>.</div>
+<div class="dv-toc"><a href="#empezar">Empezar</a><a href="#autenticacion">Llave</a><a href="#endpoints">Endpoints</a><a href="#errores">Errores</a><a href="#mcp">IA (MCP)</a><a href="#openapi">OpenAPI</a></div>
+
+<h2 id="empezar">Empezar en 3 pasos</h2>
+<ol><li>Entra al panel de tu negocio en <a href="https://club.retenia.mx/login">club.retenia.mx</a> → <b>Integraciones</b> → <b>Crear llave</b>.</li>
+<li>Guarda la llave como una contraseña (empieza con <code>rtn_neg_</code>).</li>
+<li>Prueba la primera llamada:</li></ol>
+<pre><code>curl https://club.retenia.mx/api/v1/tarjetas \
+  -H "Authorization: Bearer rtn_neg_TU_LLAVE"</code></pre>
+
+<h2 id="autenticacion">Llave y formato</h2>
+<div class="dv-box"><div><small>URL base</small><code>https://club.retenia.mx/api/v1</code></div><div><small>Encabezado</small><code>Authorization: Bearer rtn_neg_…</code></div></div>
+<ul><li>Cada llave opera solo sobre su negocio. Revócala desde Integraciones si se comparte por error.</li>
+<li>Respuestas JSON: <code>{"ok": true, "data": …}</code> o <code>{"ok": false, "error": "…"}</code>.</li>
+<li>Montos en pesos mexicanos (<code>185.50</code>); teléfonos a 10 dígitos; fechas <code>AAAA-MM-DD</code>.</li>
+<li>Agencias con marca blanca: la misma API funciona con el dominio propio de la agencia.</li></ul>
+
+<h2 id="endpoints">Endpoints</h2>
+<section class="dv-ep" id="listar-tarjetas"><h3><span class="dv-m GET">GET</span><span class="dv-p">/tarjetas</span> · Listar tarjetas</h3>
+<p>Las tarjetas (programas de lealtad) del negocio: sellos, puntos, cashback, cupón…, si están activas y su liga de registro.</p><pre><code>curl https://club.retenia.mx/api/v1/tarjetas \
+  -H &quot;Authorization: Bearer rtn_neg_TU_LLAVE&quot;</code></pre><p><b>Respuesta</b></p><pre><code>{
+  &quot;ok&quot;: true,
+  &quot;data&quot;: [
+    {
+      &quot;id&quot;: &quot;946bdb50-…&quot;,
+      &quot;nombre&quot;: &quot;Club del café&quot;,
+      &quot;tipo&quot;: &quot;stamp&quot;,
+      &quot;tipo_nombre&quot;: &quot;Sellos&quot;,
+      &quot;activa&quot;: true,
+      &quot;liga_registro&quot;: &quot;https://club.retenia.mx/c/mi-negocio?t=946bdb50-…&quot;
+    }
+  ]
+}</code></pre></section><section class="dv-ep" id="buscar-cliente"><h3><span class="dv-m GET">GET</span><span class="dv-p">/clientes</span> · Buscar cliente</h3>
+<p>Un cliente con todas sus tarjetas, su saldo y sus recompensas disponibles. Se busca por teléfono o por el serial de su tarjeta.</p><table><tr><th>Campo</th><th>Descripción</th></tr><tr><td>telefono</td><td>Teléfono a 10 dígitos. Uno de telefono o serial.</td></tr><tr><td>serial</td><td>Serial de la tarjeta (el código del QR).</td></tr></table><pre><code>curl &quot;https://club.retenia.mx/api/v1/clientes?telefono=5512345678&quot; \
+  -H &quot;Authorization: Bearer rtn_neg_TU_LLAVE&quot;</code></pre><p><b>Respuesta</b></p><pre><code>{
+  &quot;ok&quot;: true,
+  &quot;data&quot;: {
+    &quot;cliente&quot;: {
+      &quot;id&quot;: &quot;…&quot;,
+      &quot;nombre&quot;: &quot;Ana López&quot;,
+      &quot;telefono&quot;: &quot;5512345678&quot;,
+      &quot;correo&quot;: null,
+      &quot;cumpleanos&quot;: &quot;1990-05-14&quot;,
+      &quot;desde&quot;: &quot;2026-11-02T18:20:00Z&quot;
+    },
+    &quot;tarjetas&quot;: [
+      {
+        &quot;serial&quot;: &quot;1c5e6a3afc3b6a7d459f1900&quot;,
+        &quot;tarjeta_id&quot;: &quot;946bdb50-…&quot;,
+        &quot;tarjeta&quot;: &quot;Club del café&quot;,
+        &quot;tipo&quot;: &quot;stamp&quot;,
+        &quot;tipo_nombre&quot;: &quot;Sellos&quot;,
+        &quot;saldo&quot;: &quot;7 sellos&quot;,
+        &quot;detalle&quot;: &quot;3 para tu premio&quot;,
+        &quot;recompensas_disponibles&quot;: 0,
+        &quot;ultima_visita&quot;: &quot;2026-12-20T17:05:00Z&quot;,
+        &quot;desde&quot;: &quot;2026-11-02T18:20:00Z&quot;,
+        &quot;liga_tarjeta&quot;: &quot;https://club.retenia.mx/p/1c5e6a3afc3b6a7d459f1900&quot;
+      }
+    ]
+  }
+}</code></pre></section><section class="dv-ep" id="registrar-cliente"><h3><span class="dv-m POST">POST</span><span class="dv-p">/clientes</span> · Registrar cliente</h3>
+<p>Registra a un cliente y le da su tarjeta. Si ya la tenía, regresa la misma con nuevo: false. Responde la liga para que la agregue a Apple Wallet o Google Wallet.</p><table><tr><th>Campo</th><th>Descripción</th></tr><tr><td>telefono</td><td>Obligatorio, 10 dígitos.</td></tr><tr><td>nombre</td><td>Opcional.</td></tr><tr><td>correo</td><td>Opcional.</td></tr><tr><td>cumpleanos</td><td>Opcional, AAAA-MM-DD.</td></tr><tr><td>tarjeta_id</td><td>Opcional. Si no se manda, la primera tarjeta activa del negocio.</td></tr></table><pre><code>curl -X POST https://club.retenia.mx/api/v1/clientes \
+  -H &quot;Authorization: Bearer rtn_neg_TU_LLAVE&quot; -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;telefono&quot;:&quot;5512345678&quot;,&quot;nombre&quot;:&quot;Ana López&quot;}&#x27;</code></pre><p><b>Respuesta</b></p><pre><code>{
+  &quot;ok&quot;: true,
+  &quot;data&quot;: {
+    &quot;nuevo&quot;: true,
+    &quot;cliente_id&quot;: &quot;…&quot;,
+    &quot;serial&quot;: &quot;1c5e6a3afc3b6a7d459f1900&quot;,
+    &quot;tarjeta&quot;: &quot;Club del café&quot;,
+    &quot;liga_tarjeta&quot;: &quot;https://club.retenia.mx/p/1c5e6a3afc3b6a7d459f1900&quot;
+  }
+}</code></pre></section><section class="dv-ep" id="sumar-visita"><h3><span class="dv-m POST">POST</span><span class="dv-p">/visitas</span> · Sumar visita o compra</h3>
+<p>Suma una visita o compra con las mismas reglas que el escáner de caja (compra mínima, máximo por día, premios y avisos al Wallet): sellos, puntos o cashback según la tarjeta. En tarjeta de regalo carga saldo; en membresía renueva.</p><table><tr><th>Campo</th><th>Descripción</th></tr><tr><td>telefono | serial</td><td>Quién (uno de los dos).</td></tr><tr><td>monto</td><td>Monto de la compra en pesos. Obligatorio en puntos, cashback y regalo.</td></tr><tr><td>sellos</td><td>Sellos a sumar (tarjeta de sellos; por defecto 1).</td></tr><tr><td>producto</td><td>Qué compró (opcional, para métricas).</td></tr><tr><td>renovar_dias</td><td>Membresía: días a renovar.</td></tr><tr><td>tarjeta_id</td><td>Si el cliente tiene varias tarjetas.</td></tr><tr><td>sucursal_id</td><td>Sucursal donde fue la compra (opcional).</td></tr><tr><td>clave</td><td>Opcional: id único de la venta (8–60 caracteres). Si reintentas con la misma clave no se duplica.</td></tr></table><pre><code>curl -X POST https://club.retenia.mx/api/v1/visitas \
+  -H &quot;Authorization: Bearer rtn_neg_TU_LLAVE&quot; -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;telefono&quot;:&quot;5512345678&quot;,&quot;monto&quot;:185.50,&quot;producto&quot;:&quot;Combo&quot;,&quot;clave&quot;:&quot;venta-10234&quot;}&#x27;</code></pre><p><b>Respuesta</b></p><pre><code>{
+  &quot;ok&quot;: true,
+  &quot;data&quot;: {
+    &quot;mensaje&quot;: &quot;+1 sello&quot;,
+    &quot;tarjeta&quot;: {
+      &quot;serial&quot;: &quot;1c5e6a3afc3b6a7d459f1900&quot;,
+      &quot;cliente&quot;: &quot;Ana López&quot;,
+      &quot;tarjeta&quot;: &quot;Club del café&quot;,
+      &quot;tipo&quot;: &quot;stamp&quot;,
+      &quot;saldo&quot;: {
+        &quot;sellos&quot;: 8,
+        &quot;puntos&quot;: 0,
+        &quot;pesos&quot;: 0
+      },
+      &quot;recompensas_disponibles&quot;: 0,
+      &quot;liga_tarjeta&quot;: &quot;https://club.retenia.mx/p/1c5e6a3afc3b6a7d459f1900&quot;
+    }
+  }
+}</code></pre></section><section class="dv-ep" id="canjear"><h3><span class="dv-m POST">POST</span><span class="dv-p">/canjes</span> · Canjear recompensa</h3>
+<p>Canjea la recompensa del cliente: el premio de la tarjeta de sellos o cupón, un nivel de puntos, un monto de cashback o saldo de regalo, o un premio intermedio.</p><table><tr><th>Campo</th><th>Descripción</th></tr><tr><td>telefono | serial</td><td>Quién (uno de los dos).</td></tr><tr><td>recompensa</td><td>Puntos: índice del nivel a canjear (0 = el primero).</td></tr><tr><td>monto</td><td>Cashback o tarjeta de regalo: pesos a usar.</td></tr><tr><td>hito</td><td>Sellos: número de sello del premio intermedio.</td></tr><tr><td>tarjeta_id</td><td>Si el cliente tiene varias tarjetas.</td></tr><tr><td>clave</td><td>Opcional: id único para no duplicar si reintentas.</td></tr></table><pre><code>curl -X POST https://club.retenia.mx/api/v1/canjes \
+  -H &quot;Authorization: Bearer rtn_neg_TU_LLAVE&quot; -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;telefono&quot;:&quot;5512345678&quot;}&#x27;</code></pre><p><b>Respuesta</b></p><pre><code>{
+  &quot;ok&quot;: true,
+  &quot;data&quot;: {
+    &quot;mensaje&quot;: &quot;Recompensa canjeada&quot;,
+    &quot;tarjeta&quot;: {
+      &quot;serial&quot;: &quot;1c5e6a3afc3b6a7d459f1900&quot;,
+      &quot;cliente&quot;: &quot;Ana López&quot;,
+      &quot;tarjeta&quot;: &quot;Club del café&quot;,
+      &quot;tipo&quot;: &quot;stamp&quot;,
+      &quot;saldo&quot;: {
+        &quot;sellos&quot;: 0,
+        &quot;puntos&quot;: 0,
+        &quot;pesos&quot;: 0
+      },
+      &quot;recompensas_disponibles&quot;: 0,
+      &quot;liga_tarjeta&quot;: &quot;https://club.retenia.mx/p/1c5e6a3afc3b6a7d459f1900&quot;
+    }
+  }
+}</code></pre></section>
+
+<h2 id="errores">Errores</h2>
+<table><tr><th>Código</th><th>Significado</th></tr><tr><td><code>400</code></td><td>Faltan datos o vienen mal (por ejemplo, el teléfono no tiene 10 dígitos).</td></tr><tr><td><code>401</code></td><td>Llave inválida o revocada.</td></tr><tr><td><code>402</code></td><td>El negocio está en pausa por falta de pago.</td></tr><tr><td><code>404</code></td><td>Cliente o tarjeta no encontrados.</td></tr><tr><td><code>422</code></td><td>La regla de la tarjeta no lo permite (por ejemplo «Ya sumó hoy» o «Aún no tiene premio»); el motivo viene en error.</td></tr><tr><td><code>500</code></td><td>Error interno; reintenta (usa clave para no duplicar).</td></tr></table>
+
+<h2 id="mcp">Conectar una IA (MCP): Gemini, ChatGPT, Claude</h2>
+<p>Con la misma llave, una IA consulta y opera el programa de lealtad en palabras: «¿cuántos sellos tiene Ana?», «súmale una visita de $200 al 5512345678», «canjea su premio». Antes de cambiar datos, la IA debe confirmar con la persona.</p>
+<div class="dv-box"><div><small>Servidor MCP (HTTP)</small><code>https://club.retenia.mx/api/mcp/negocio</code></div><div><small>Encabezado</small><code>Authorization: Bearer rtn_neg_…</code></div></div>
+<h3>Gemini CLI</h3><p>En <code>~/.gemini/settings.json</code>:</p><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;retenia&quot;: {
+      &quot;httpUrl&quot;: &quot;https://club.retenia.mx/api/mcp/negocio&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer rtn_neg_TU_LLAVE&quot;
+      }
+    }
+  }
+}</code></pre>
+<h3>Claude Code</h3><pre><code>claude mcp add --transport http retenia https://club.retenia.mx/api/mcp/negocio \
+  --header "Authorization: Bearer rtn_neg_TU_LLAVE"</code></pre>
+<h3>Claude Desktop, Cursor y otros</h3><pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;retenia&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [
+        &quot;mcp-remote&quot;,
+        &quot;https://club.retenia.mx/api/mcp/negocio&quot;,
+        &quot;--header&quot;,
+        &quot;Authorization: Bearer rtn_neg_TU_LLAVE&quot;
+      ]
+    }
+  }
+}</code></pre>
+<h3>ChatGPT</h3><p>En los clientes que permiten agregar un conector o servidor MCP remoto, usa la URL del servidor y el encabezado de autorización de arriba.</p>
+<h3>Herramientas</h3><table><tr><th>Herramienta</th><th>Qué hace</th></tr><tr><td><code>listar_tarjetas</code></td><td>Las tarjetas del negocio.</td></tr><tr><td><code>buscar_cliente</code></td><td>Un cliente por teléfono o serial, con saldos.</td></tr><tr><td><code>registrar_cliente</code></td><td>Registra a un cliente y le da su tarjeta.</td></tr><tr><td><code>sumar_visita</code></td><td>Suma una visita o compra.</td></tr><tr><td><code>canjear</code></td><td>Canjea una recompensa.</td></tr></table>
+
+<h2 id="openapi">OpenAPI</h2>
+<p>La especificación completa en OpenAPI 3.1, para importarla en Gemini (function calling), agentes, Postman o generadores de código: <a href="/developers/openapi.json">retenia.mx/developers/openapi.json</a>.</p>
+
+<section class="faq"><h2>Preguntas frecuentes</h2><details><summary>¿Cómo obtengo una llave de la API de Retenia?</summary><p>En el panel de tu negocio, en Integraciones, con el botón «Crear llave». La llave empieza con rtn_neg_ y se manda en el encabezado Authorization: Bearer.</p></details><details><summary>¿La API sirve para conectar mi punto de venta?</summary><p>Sí. Cada venta puede sumar sola a la tarjeta del cliente con POST /visitas, con las mismas reglas que el escáner de caja.</p></details><details><summary>¿Puedo usar Retenia con Gemini, ChatGPT o Claude?</summary><p>Sí. El servidor MCP de Retenia (https://club.retenia.mx/api/mcp/negocio) se conecta con la misma llave en Gemini CLI, Claude, ChatGPT (conectores) y otros clientes MCP. También hay un archivo OpenAPI en https://retenia.mx/developers/openapi.json.</p></details><details><summary>¿Cómo evito sumar dos veces la misma venta?</summary><p>Manda el campo clave con un id único de la venta. Si reintentas con la misma clave, no se duplica.</p></details><details><summary>¿En qué formato van los montos y teléfonos?</summary><p>Montos en pesos mexicanos (por ejemplo 185.50) y teléfonos a 10 dígitos.</p></details><details><summary>¿Las agencias con marca blanca pueden usar la API?</summary><p>Sí. Cada negocio crea su llave en su panel; si la agencia tiene dominio propio, la URL base también funciona con ese dominio.</p></details></section>
+<div class="cta-box"><h3>¿Aún no tienes Retenia?</h3><p>Crea tu tarjeta de lealtad y conecta tu sistema el mismo día.</p><div class="btns"><a class="btn g" href="https://club.retenia.mx/registro?origen=developers">Crear mi cuenta</a><a class="btn w" href="/agendar">Agendar demo</a></div></div>
+</main>
+<footer><div class="in"><span>© 2026 Retenia · Hecho en México</span><span><a href="/">Inicio</a> · <a href="/cafeterias">Cafeterías</a> · <a href="/restaurantes">Restaurantes</a> · <a href="/esteticas">Estéticas</a> · <a href="/gimnasios">Gimnasios</a> · <a href="/consultorios">Consultorios</a> · <a href="/giros">Más giros</a> · <a href="/menu-digital">Menú digital</a> · <a href="/agenda-de-citas">Agenda de citas</a> · <a href="/tarjeta-de-suscripcion">Paquetes de clases</a> · <a href="/tipos-de-tarjeta">Tipos de tarjeta</a> · <a href="/comparativa">Comparativas</a> · <a href="/blog">Blog</a> · <a href="/agencia">Para agencias</a> · <a href="/privacidad">Aviso de privacidad</a> · <a href="https://www.instagram.com/retenia.mx/" rel="me noopener" target="_blank">Instagram</a> · <a href="https://www.facebook.com/retenia.mx" rel="me noopener" target="_blank">Facebook</a> · <a href="https://www.linkedin.com/company/retenia/" rel="me noopener" target="_blank">LinkedIn</a></span></div></footer>
+</body>
+</html>
