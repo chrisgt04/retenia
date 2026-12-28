@@ -393,3 +393,5 @@ from blog_posts_4 import POSTS_4  # cuarta tanda: datos con fuente (13-dic-2026)
 POSTS += POSTS_4
 from blog_posts_5 import POSTS_5  # quinta tanda: gancho del anuncio de agencias (17-dic-2026)
 POSTS += POSTS_5
+from blog_posts_6 import POSTS_6  # sexta tanda: plazas comerciales (28-dic-2026)
+POSTS += POSTS_6

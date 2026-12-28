@@ -26,7 +26,7 @@ h1{position:absolute;left:72px;top:130px;width:700px;font-family:'Bricolage Grot
 .logo{position:absolute;left:72px;bottom:58px;height:56px}
 .circle{position:absolute;right:40px;bottom:-140px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#7fd9b0 0%,#1f9371 70%)}
 .fig{position:absolute;right:70px;bottom:0;height:600px}
-</style></head><body><span class="k">${p.audience === 'agencias' ? 'Para agencias' : 'Blog de Retenia'}</span><h1>${p.short_title}</h1>
+</style></head><body><span class="k">${p.audience === 'agencias' ? 'Para agencias' : p.audience === 'plazas' ? 'Para plazas' : 'Blog de Retenia'}</span><h1>${p.short_title}</h1>
 <div class="circle"></div>${p.cover ? `<img class="fig" src="data:image/png;base64,${b64(`heroimages/${p.cover}.png`)}">` : ''}
 <img class="logo" src="data:image/png;base64,${logo}"></body></html>`;
 

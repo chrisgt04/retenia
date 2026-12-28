@@ -746,3 +746,109 @@ Preguntas frecuentes:
   No. Ven tu nombre, tu logo y tu dominio.
 - ¿Cuánto cuesta?
   Plan Agencia: $2,799 MXN al mes con 5 negocios ($150 + IVA por negocio extra). Plan Ilimitado: $3,499 MXN al mes. Tú decides cuánto cobras.
+
+## Mapa digital para plaza comercial: qué es, qué debe tener y cómo implementarlo
+URL: https://retenia.mx/blog/mapa-digital-para-plaza-comercial
+
+Un mapa digital de plaza comercial es un directorio interactivo que el visitante abre desde su celular (con un QR o una liga, sin descargar app) para buscar una tienda, ver en qué piso está y seguir una ruta hasta su puerta. Los mejores además muestran las ofertas de cada tienda y le dan a la administración datos de qué buscan y a dónde van sus visitantes.
+
+Preguntas frecuentes:
+- ¿El visitante tiene que descargar una app?
+  No. El mapa se abre en el navegador del celular desde un QR o una liga, sin instalar nada.
+- ¿Qué necesito para tener el mapa de mi plaza?
+  Los planos de cada piso (PDF o imagen), la lista de tiendas con su local y tu logo. Con Retenia Plazas el equipo de Retenia dibuja el mapa.
+- ¿Se pueden mostrar las ofertas de las tiendas?
+  Sí. Cada tienda puede tener su oferta en el mapa y en su ficha, y la plaza ve cuántas personas la vieron y la tocaron.
+- ¿Funciona con varios pisos?
+  Sí. El mapa se ve por pisos y las rutas indican cuándo subir por escalera eléctrica o elevador.
+
+## Cómo medir el tráfico de una plaza comercial (y saber qué pasa dentro)
+URL: https://retenia.mx/blog/como-medir-el-trafico-de-una-plaza-comercial
+
+El tráfico de una plaza se mide en dos niveles: cuántas personas entran (conteo en accesos, cámaras o wifi) y qué hacen adentro (qué tiendas buscan, a dónde van, qué ofertas les interesan y si regresan). Lo segundo se obtiene con un mapa digital y una tarjeta de lealtad de la plaza, sin hardware adicional.
+
+Preguntas frecuentes:
+- ¿Necesito instalar sensores para medir el tráfico?
+  Para contar entradas, sí (o cámaras o wifi). Para saber qué hacen los visitantes dentro basta un mapa digital que abren con un QR, sin instalar hardware.
+- ¿Se identifica a los visitantes?
+  No. El uso del mapa se muestra agregado. Solo quien guarda la tarjeta de la plaza deja su nombre y WhatsApp, para recibir sus puntos y ofertas.
+- ¿Mis locatarios pueden ver cómo van sus ofertas?
+  Sí. Cada oferta muestra cuántas personas la vieron y la tocaron.
+
+## Directorio digital vs. directorio impreso para plazas comerciales
+URL: https://retenia.mx/blog/directorio-digital-vs-directorio-impreso
+
+El directorio impreso sirve para orientarse en lo básico, pero se queda viejo cada vez que cambia un locatario y no da ningún dato. Un directorio digital en el celular busca tiendas, traza rutas por piso, muestra ofertas, se actualiza al momento y le dice a la plaza qué buscan sus visitantes.
+
+Preguntas frecuentes:
+- ¿El directorio digital reemplaza al tótem o cartel?
+  Puede convivir: el cartel lleva un QR que abre el directorio digital en el celular.
+- ¿Quién actualiza el directorio digital?
+  Con Retenia Plazas, el equipo de Retenia actualiza el mapa cuando cambia una tienda.
+- ¿Cuánto cuesta un directorio digital?
+  Depende del tamaño de la plaza y del número de tiendas. Agenda una demo y te damos una propuesta.
+
+## Programa de lealtad para plaza comercial: una sola tarjeta para todas las tiendas
+URL: https://retenia.mx/blog/programa-de-lealtad-para-plaza-comercial
+
+Un programa de lealtad de plaza es una sola tarjeta que el visitante guarda en Apple Wallet o Google Wallet y usa en todas las tiendas participantes. Cada tienda decide su recompensa (sellos, puntos o cashback) y la plaza puede escribirle a todos sus visitantes por Wallet y WhatsApp para traerlos de vuelta.
+
+Preguntas frecuentes:
+- ¿El visitante tiene que descargar una app?
+  No. La tarjeta se guarda en Apple Wallet o Google Wallet desde un QR o una liga.
+- ¿Cada tienda puede tener su propia recompensa?
+  Sí. Cada tienda decide si da sellos, puntos o cashback, y el saldo de cada tienda se lleva por separado.
+- ¿La plaza ve los datos de los clientes de cada tienda?
+  Cada tienda ve a sus propios clientes en su panel. La plaza ve el resumen de toda la plaza y puede escribirle a los visitantes que guardaron su tarjeta.
+
+## Cómo aumentar las visitas a una plaza comercial: 9 estrategias que se pueden medir
+URL: https://retenia.mx/blog/como-aumentar-las-visitas-a-una-plaza-comercial
+
+Para aumentar las visitas a una plaza hay que atraer gente nueva y, sobre todo, hacer que regrese: una tarjeta de lealtad de la plaza para tener contacto con los visitantes, mensajes por Wallet y WhatsApp, ofertas de los locatarios visibles en el mapa, eventos en las fechas correctas y datos para saber qué funciona.
+
+Preguntas frecuentes:
+- ¿Qué es lo más efectivo para que los visitantes regresen?
+  Tener forma de contactarlos: una tarjeta de lealtad de la plaza en su Wallet y mensajes por WhatsApp. Sin contacto, cada visita depende de la publicidad.
+- ¿Los avisos en el Wallet tienen costo?
+  No tienen costo por mensaje. Los mensajes de WhatsApp los cobra Meta según su tarifa.
+- ¿Cómo sé qué estrategia funciona?
+  Midiendo visitas al mapa, ofertas vistas y tocadas, tarjetas guardadas y visitantes que regresan, antes y después de cada campaña.
+
+## Ideas de marketing para plazas comerciales por temporada (calendario del año)
+URL: https://retenia.mx/blog/ideas-de-marketing-para-plazas-comerciales
+
+Las mejores campañas de una plaza aprovechan las fechas en que la gente ya planea salir a comprar (Reyes, San Valentín, Día de las Madres, regreso a clases, Buen Fin, Navidad) y se conectan con la tarjeta de la plaza, para que cada campaña deje visitantes a quienes invitar de regreso.
+
+Preguntas frecuentes:
+- ¿Cuáles son las fechas más importantes para una plaza?
+  En México destacan Reyes, San Valentín, Día de las Madres, regreso a clases, Buen Fin y Navidad.
+- ¿Cómo convierto un evento en visitantes que regresan?
+  Pidiendo que guarden la tarjeta de la plaza para obtener un beneficio en el evento; después puedes avisarles de la siguiente fecha por Wallet o WhatsApp.
+- ¿Las tiendas pueden participar con sus propias ofertas?
+  Sí. Cada tienda publica su oferta en el mapa y se mide cuántos la vieron y la tocaron.
+
+## Cómo ayudar a tus locatarios a vender más (y tener mejor relación con ellos)
+URL: https://retenia.mx/blog/como-ayudar-a-tus-locatarios-a-vender-mas
+
+La plaza ayuda a sus locatarios a vender más cuando les da visibilidad (sus ofertas en el mapa), clientes que regresan (una tarjeta de lealtad compartida), campañas de toda la plaza y datos para decidir. Además, la conversación de renovación es mejor cuando hay números en la mesa.
+
+Preguntas frecuentes:
+- ¿Los locatarios pagan aparte por el programa de lealtad?
+  Depende de cómo lo arme la plaza: puede cubrir a sus tiendas o que cada tienda pague la suya.
+- ¿Cada locatario ve a sus propios clientes?
+  Sí. Cada tienda tiene su panel con sus clientes, su escáner y sus reglas.
+- ¿Qué datos puedo compartir con mis locatarios?
+  Las búsquedas y rutas hacia su tienda en el mapa y las vistas y toques de sus ofertas.
+
+## Dónde poner códigos QR en una plaza comercial para que sí los escaneen
+URL: https://retenia.mx/blog/donde-poner-codigos-qr-en-una-plaza-comercial
+
+Pon los QR donde la gente llega o espera: accesos, estacionamiento, elevadores, área de comida, filas de cajas y el directorio físico. Cada QR debe decir qué gana el visitante al escanearlo («encuentra tu tienda», «guarda tu tarjeta y recibe ofertas»).
+
+Preguntas frecuentes:
+- ¿Qué debe decir un QR para que lo escaneen?
+  Lo que gana el visitante: «Encuentra tu tienda», «Guarda tu tarjeta y recibe ofertas». Evita solo «Escanea aquí».
+- ¿A dónde debe llevar el QR de una plaza?
+  A una página ligera que abra rápido, como el mapa de la plaza, desde donde también puede guardar la tarjeta.
+- ¿Cómo sé qué QR funciona mejor?
+  Usando una liga distinta en cada ubicación para comparar cuántas veces se abrió cada una.

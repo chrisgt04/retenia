@@ -117,6 +117,9 @@ FOOT = '''<footer><div class="in"><span>© 2026 Retenia · Hecho en México</spa
 
 
 def cta(audience):
+    if audience == 'plazas':
+        return ('<div class="cta-box"><h3>Tu plaza en 3D, con tus tiendas, rutas y ofertas</h3><p>Mapa en el celular del visitante, tarjeta de la plaza en Wallet y datos de cada visita. Sin apps.</p>'
+                '<div class="btns"><a class="btn g" href="/agendar">Agendar demo gratis</a><a class="btn w" href="/plazas">Ver Retenia Plazas</a></div></div>')
     if audience == 'agencias':
         return ('<div class="cta-box"><h3>Lanza tu marca de lealtad este mes</h3><p>Tu nombre, tu logo y tu dominio. Tú pones el precio y te quedas con el margen.</p>'
                 '<div class="btns"><a class="btn g" href="/agencia/agendar">Agendar llamada</a><a class="btn w" href="/agencia">Ver Retenia para agencias</a></div></div>')
@@ -164,7 +167,7 @@ def build_post(p):
 def build_index():
     ld = [{'@context': 'https://schema.org', '@type': 'Blog', 'name': 'Blog de Retenia', 'url': f'{BASE}/blog', 'inLanguage': 'es-MX',
            'blogPost': [{'@type': 'BlogPosting', 'headline': p['title'], 'url': f'{BASE}/blog/{p["slug"]}', 'datePublished': p['date']} for p in POSTS]}]
-    cards = ''.join(f'<a class="card" href="/blog/{p["slug"]}"><img src="/blog/img/{p["slug"]}.jpg" alt="" width="1200" height="630" loading="lazy"><span>{"Para agencias" if p["audience"] == "agencias" else "Para negocios"}</span><h2>{esc(p["title"])}</h2><p>{esc(p["description"])}</p></a>' for p in POSTS)
+    cards = ''.join(f'<a class="card" href="/blog/{p["slug"]}"><img src="/blog/img/{p["slug"]}.jpg" alt="" width="1200" height="630" loading="lazy"><span>{"Para agencias" if p["audience"] == "agencias" else "Para plazas" if p["audience"] == "plazas" else "Para negocios"}</span><h2>{esc(p["title"])}</h2><p>{esc(p["description"])}</p></a>' for p in POSTS)
     out = head('Blog de Retenia: tarjetas de lealtad y clientes que regresan', 'Guías prácticas para negocios y agencias en México: tarjetas de lealtad digitales, programas por giro, precios y cómo hacer que tus clientes regresen.', '/blog', ld=ld, kind='website') + f'''<main class="wrap wide">
 <h1>Blog de Retenia</h1>
 <p class="meta">Guías prácticas para que tus clientes regresen: tarjetas de lealtad digitales, ideas por giro, precios y marca blanca para agencias.</p>
