@@ -1,151 +1,345 @@
-# Novena tanda (28-dic-2026): «Estrategias de marketing para <giro>» para los 10 giros de giros_3.py. Cada artículo compara
-# las estrategias de siempre (anuncios, volantes, descuentos, redes) y concluye que lo que más rinde es un programa de lealtad,
-# porque trabaja con los clientes que ya tienes. Solo datos con fuente (EY 2025, Bain, HBR); los ejemplos se marcan como ejemplo.
+# Novena tanda (28-dic-2026, reescrita a mano): «Estrategias de marketing para <giro>» para los 10 giros de giros_3.py.
+# Cada artículo es propio (sin párrafos repetidos entre giros): 5 estrategias del giro + el programa de lealtad como la
+# sexta y la más rentable. Solo datos con fuente (EY 2025, HBR); los porcentajes de cashback son ejemplos.
 from blog_posts_5 import STYLE
 from blog_posts_7 import REGISTRO, mid
 
-DATA = '''<div class="rx-kpis">
-<div class="rx-kpi"><b>91%</b><span>cambia de marca por mejores beneficios</span></div>
-<div class="rx-kpi"><b>83%</b><span>prefiere comprar donde hay programa de lealtad</span></div>
-<div class="rx-kpi"><b>5 a 25×</b><span>más caro conseguir un cliente que conservarlo</span></div>
-</div>
-<p class="rx-src">Fuentes: EY, estudio de lealtad 2025 (México); Harvard Business Review.</p>'''
-
-# (slug del giro, nombre en plural, «tu X», cliente, cover, fechas clave, estrategias [(título, texto)], idea de programa, faq extra)
-G = [
- ('bares-y-cervecerias', 'bares y cervecerías', 'tu bar', 'cliente', 1, 'partidos importantes, quincenas, viernes de fin de mes y temporada navideña',
-  [('Noches temáticas', 'Trivia, karaoke o música en vivo un día fijo de la semana crean costumbre: la gente sabe que «el jueves hay algo».'),
-   ('Partidos en pantalla', 'Los partidos importantes llenan cualquier bar. Avisa con anticipación a quienes ya te visitan y aparta mesas.'),
-   ('Alianzas con vecinos', 'Una pizzería o taquería cercana puede mandar clientes a cambio de que tú recomiendes la suya.'),
-   ('Cumpleaños', 'Quien festeja trae a sus amigos. Un regalo de cumpleaños hace que el festejo sea en tu bar y no en otro.'),
-   ('Días flojos con incentivo', 'En vez de bajar precios todo el día, premia solo a quien viene el martes o el miércoles.')],
-  'sellos por visita («10 visitas = una ronda de cortesía»), regalo de cumpleaños y sello doble los días flojos',
-  [('¿Qué día conviene hacer promociones en un bar?', 'Los días más flojos (normalmente de lunes a miércoles). Los fines de semana se llenan solos; ahí no hace falta descuento.')]),
- ('pizzerias', 'pizzerías', 'tu pizzería', 'cliente', 2, 'partidos, quincenas, viernes y regreso a clases',
-  [('Pedido directo', 'Cada pedido que llega por una app de entregas paga comisión. Dale a tus clientes una razón para pedirte directo por teléfono o WhatsApp.'),
-   ('Combos para compartir', 'Pizza + refresco + postre para la familia sube el ticket sin bajar tu precio por pizza.'),
-   ('Viernes de pizza', 'Muchas familias piden pizza el fin de semana. Un recordatorio el viernes en la tarde llega justo cuando están decidiendo.'),
-   ('Reseñas en Google', 'Quien busca «pizza cerca de mí» elige por estrellas. Pide reseña a los clientes contentos.'),
-   ('Cumpleaños y fiestas', 'Las fiestas infantiles y reuniones piden varias pizzas a la vez: ofrece un paquete y un regalo de cumpleaños.')],
-  'sellos por pizza («8 pizzas = 1 gratis»), sumando también los pedidos a domicilio por teléfono',
-  [('¿Cómo quito clientes a las apps de entrega?', 'Con un beneficio que solo tienen al pedirte directo, como sumar sellos a su tarjeta en cada pedido por teléfono o WhatsApp.')]),
- ('farmacias', 'farmacias independientes', 'tu farmacia', 'cliente', 3, 'temporada de frío y lluvias, regreso a clases y quincenas',
-  [('Atención que conoce al cliente', 'La gran ventaja de una farmacia de barrio es el trato: saber quién es cada cliente y qué suele necesitar.'),
-   ('Productos de temporada a la vista', 'En temporada de frío o de lluvias, acomoda al frente lo que más se busca.'),
-   ('Servicio a domicilio', 'Muchos clientes mayores agradecen pedir por WhatsApp y recibir en casa.'),
-   ('Recordatorio de compra mensual', 'Hay clientes que compran lo mismo cada mes: un recordatorio a tiempo evita que lo compren en otro lado.'),
-   ('Monedero propio', 'Las cadenas fidelizan con monedero electrónico. Tu farmacia puede ofrecer lo mismo con tu nombre.')],
-  'cashback en cada compra (por ejemplo 3%), con saldo visible en el celular y aviso cuando tiene saldo por usar',
-  [('¿Cómo compite una farmacia independiente con las cadenas?', 'Con trato personal y un programa de lealtad propio (puntos o cashback) que premie cada compra, igual que el monedero de las cadenas.')]),
- ('florerias', 'florerías', 'tu florería', 'cliente', 4, '14 de febrero, 10 de mayo, Día de Muertos, Navidad y aniversarios',
-  [('Preventa de fechas fuertes', 'Abre pedidos para el 14 de febrero y el 10 de mayo con semanas de anticipación: ordenas tu compra de flor y aseguras ventas.'),
-   ('Catálogo por WhatsApp', 'Fotos claras con precio facilitan el pedido de quien no puede ir a la tienda.'),
-   ('Suscripción de flores', 'Oficinas, restaurantes y clientes frecuentes pueden recibir un arreglo cada semana o cada mes.'),
-   ('Recordatorio de fechas', 'Quien compró para un aniversario volverá a necesitarlo el próximo año. Avísale antes.'),
-   ('Alianzas con eventos', 'Salones de fiestas, organizadores de bodas y funerarias recomiendan florerías de confianza.')],
-  'cashback en cada arreglo (por ejemplo 5%), con avisos antes del 14 de febrero y el 10 de mayo',
-  [('¿Cuándo debo anunciar el 10 de mayo?', 'Dos o tres semanas antes, a tus clientes de años anteriores, para que aparten su arreglo antes de buscar en otro lado.')]),
- ('spas', 'spas y centros de masajes', 'tu spa', 'cliente', 5, 'Día de las Madres, San Valentín, Navidad y cumpleaños',
-  [('Paquetes de sesiones', 'Vender 5 sesiones por adelantado asegura que el cliente regrese y te da flujo de efectivo.'),
-   ('Tarjetas de regalo', 'Un masaje es uno de los regalos favoritos en Día de las Madres y Navidad. Véndelos como tarjeta de regalo.'),
-   ('Membresía mensual', 'Un masaje incluido al mes con precio especial convierte una visita ocasional en un hábito.'),
-   ('Reseñas después de la sesión', 'Quien sale relajado es el mejor momento para pedir una reseña en Google.'),
-   ('Recordatorio de la siguiente cita', 'Un aviso a las 4 semanas de la última sesión trae de vuelta a quien se le olvidó agendar.')],
-  'sellos por sesión («6 sesiones = 1 gratis»), paquetes o membresía en la tarjeta y recordatorio de la siguiente cita',
-  [('¿Paquetes o membresía para un spa?', 'Paquetes si tus clientes vienen de forma irregular; membresía mensual si quieres que vengan cada mes. Con Retenia puedes tener ambos.')]),
- ('escuelas-y-academias', 'escuelas y academias', 'tu academia', 'alumno', 6, 'inscripciones de enero y agosto, vacaciones de verano y fin de cursos',
-  [('Clase muestra gratis', 'Quitar el riesgo de la primera clase es la forma más fácil de convertir a un interesado en alumno.'),
-   ('Presentaciones y recitales', 'Un recital de música o una muestra de baile trae a familias completas que se convierten en nuevos alumnos.'),
-   ('Cursos de verano', 'Llenan los meses en que bajan las inscripciones y dejan alumnos para el siguiente ciclo.'),
-   ('Alumnos que traen alumnos', 'El mejor alumno nuevo viene recomendado por uno actual. Prémialo.'),
-   ('Evitar bajas', 'Detectar a quien dejó de venir y escribirle a tiempo cuesta menos que conseguir un alumno nuevo.')],
-  'paquetes de clases o membresía mensual en el celular del alumno, tarjeta de referidos y aviso a quien deja de venir',
-  [('¿Cómo evito que los alumnos abandonen?', 'Detecta a quien lleva 2 semanas sin venir y escríbele. Una tarjeta digital te muestra quién dejó de asistir.')]),
- ('carnicerias', 'carnicerías', 'tu carnicería', 'cliente', 7, 'temporada de carne asada, quincenas, fiestas patrias y fin de año',
-  [('Paquetes para asar', 'Un paquete armado (arrachera, chorizo, cebollitas) facilita la compra y sube el ticket.'),
-   ('Pedidos por WhatsApp', 'Muchos clientes prefieren pedir y pasar a recoger ya listo.'),
-   ('Cortes de temporada', 'En fiestas patrias y fin de año, anuncia con anticipación los cortes especiales.'),
-   ('Asesoría de cortes', 'Recomendar el corte ideal para cada platillo es algo que el súper no ofrece.'),
-   ('Premiar la compra semanal', 'Tus mejores clientes compran cada semana: dales una razón para no cambiarse al súper.')],
-  'puntos o cashback por monto (por ejemplo 3%), con avisos de paquetes para asar el fin de semana',
-  [('¿Qué promoción funciona en una carnicería?', 'Paquetes para asar el fin de semana y un programa de puntos o cashback que premie la compra de cada semana.')]),
- ('ferreterias', 'ferreterías y tlapalerías', 'tu ferretería', 'cliente', 1, 'temporada de lluvias (impermeabilizante), fin de año y regreso de vacaciones',
-  [('Cuidar a los maestros', 'Plomeros, electricistas y albañiles compran muchas veces al mes y recomiendan dónde comprar a sus clientes.'),
-   ('Asesoría en mostrador', 'Saber qué pieza necesita alguien es la ventaja de la ferretería de barrio sobre las grandes tiendas.'),
-   ('Temporadas', 'Antes de lluvias, impermeabilizante; en fin de año, pintura. Anuncia con anticipación.'),
-   ('Pedidos por WhatsApp', 'Un maestro en obra agradece pedir por mensaje y pasar a recoger.'),
-   ('Crédito y saldo', 'Un saldo a favor por compras anteriores es una razón poderosa para regresar.')],
-  'cashback por compra (por ejemplo 2%) y una tarjeta especial para maestros con más beneficios',
-  [('¿Cómo fidelizo a los maestros que me compran?', 'Con una tarjeta propia para ellos que les dé más cashback y mensajes solo para ellos.')]),
- ('papelerias', 'papelerías', 'tu papelería', 'cliente', 2, 'regreso a clases, fin de cursos, Día del Niño y temporada de proyectos escolares',
-  [('Listas de útiles armadas', 'Recibir la lista y entregarla completa ahorra tiempo a los papás en regreso a clases.'),
-   ('Copias e impresiones', 'Son compras pequeñas pero frecuentes: lo que trae al estudiante cada semana.'),
-   ('Pedidos por WhatsApp', 'Mandar el archivo y recoger la impresión ya lista ahorra filas.'),
-   ('Alianzas con escuelas cercanas', 'Una escuela puede recomendar tu papelería para sus listas de útiles.'),
-   ('Temporadas escolares', 'Proyectos, maquetas y fin de cursos: anuncia lo que se va a necesitar.')],
-  'sellos por compra («10 compras = un cuaderno») y puntos dobles en listas de útiles',
-  [('¿Cómo vendo más en regreso a clases?', 'Avisa a tus clientes antes que nadie, ofrece armar la lista completa y dales puntos dobles en esa compra.')]),
- ('abarrotes', 'tiendas de abarrotes', 'tu tienda', 'cliente', 3, 'quincenas, fines de semana, partidos y temporada de calor',
-  [('Surtido de lo que más se pide', 'Que nunca falte lo básico: el cliente que no encuentra algo se va a otra tienda y puede no volver.'),
-   ('Servicio a domicilio por WhatsApp', 'Tus vecinos agradecen pedir sin salir de casa.'),
-   ('Combos de fin de semana', 'Botana + refresco + hielo para el partido o la reunión.'),
-   ('Trato de vecino', 'Conocer a tus clientes por su nombre es algo que la tienda de cadena no puede copiar.'),
-   ('Monedero propio', 'Las tiendas de cadena premian cada compra. Tu tienda puede hacer lo mismo con tu nombre.')],
-  'cashback en cada compra (por ejemplo 2%), con avisos de ofertas a tus vecinos',
-  [('¿Cómo compite una tienda de abarrotes con las de cadena?', 'Con trato personal, servicio a domicilio y un programa de lealtad propio que premie cada compra.')]),
-]
+FUENTES = '<p class="rx-src">Fuentes: EY, estudio de lealtad 2025 (México); Harvard Business Review.</p>'
 
 
-def post(slug, plural, tu, cli, cover, fechas, estr, idea, extra):
-    titulo = plural[0].upper() + plural[1:]
-    steps = ''.join(f'<div class="rx-step"><b>{i}</b><p><b>{t}.</b> {d}</p></div>' for i, (t, d) in enumerate(estr, 1))
-    n = len(estr) + 1
+def kpis(a, b, c):
+    return '<div class="rx-kpis">' + ''.join(f'<div class="rx-kpi"><b>{n}</b><span>{t}</span></div>' for n, t in (a, b, c)) + '</div>' + FUENTES
+
+
+K_EY = ('83%', 'de los consumidores en México prefiere comprar donde hay programa de lealtad')
+K_91 = ('91%', 'cambiaría de marca si otra le da mejores beneficios')
+K_HBR = ('5 a 25×', 'cuesta más conseguir un cliente nuevo que conservar uno')
+
+
+def steps(items):
+    return ''.join(f'<div class="rx-step"><b>{i}</b><p><b>{t}</b> {d}</p></div>' for i, (t, d) in enumerate(items, 1))
+
+
+def table(rows):
+    body = ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in rows)
+    return f'<table><tr><th>Estrategia</th><th>Lo que cuesta</th><th>¿Hace que regresen?</th></tr>{body}</table>'
+
+
+def art(slug, cover, title, short, desc, answer, intro, items, why, k, tbl, cta, fechas, empezar, giro_link, faq):
     return {
-        'slug': f'estrategias-de-marketing-para-{slug}',
-        'cover': cover,
-        'title': f'Estrategias de marketing para {plural}: {n} ideas y la que más clientes trae de vuelta',
-        'short_title': f'Marketing para {plural}',
-        'description': f'{n} estrategias de marketing para {plural} en México, cuáles cuestan más y cuáles traen al {cli} de vuelta. Por qué un programa de lealtad rinde más que los anuncios, los volantes o bajar precios.',
-        'date': '2026-12-28',
-        'audience': 'negocios',
-        'answer': f'Las mejores estrategias de marketing para {plural} combinan atraer clientes nuevos con hacer que regresen. De todas, la que más rinde es un programa de lealtad, porque trabaja con quien ya te compró: conseguir un {cli} nuevo cuesta de 5 a 25 veces más que conservarlo (Harvard Business Review) y el 83% de los consumidores en México prefiere comprar donde hay programa de lealtad (EY 2025).',
+        'slug': f'estrategias-de-marketing-para-{slug}', 'cover': cover, 'title': title, 'short_title': short,
+        'description': desc, 'date': '2026-12-28', 'audience': 'negocios', 'answer': answer,
         'body': STYLE + f'''
-<p>Casi todo el marketing de {plural} se gasta en conseguir gente nueva: anuncios, volantes, promociones. Pero el {cli} que más vale es el que ya te conoce y puede regresar la próxima semana. Estas son {n} estrategias que funcionan, ordenadas de la que atrae a la que retiene.</p>
-
-<h2>{len(estr)} estrategias que funcionan en {plural}</h2>
-{steps}
-<h2>{n}. La que más rinde: un programa de lealtad</h2>
-<p>Las estrategias de arriba atraen o mejoran la experiencia, pero ninguna asegura que el {cli} regrese. Un programa de lealtad sí: le da una razón concreta para volver (un premio que se acerca) y te deja recordárselo en su celular. Para {tu} funciona bien: <b>{idea}</b>.</p>
-{DATA}
-''' + mid(f'Crea la tarjeta de lealtad de {tu} hoy, sin app.', REGISTRO, 'Crear mi tarjeta gratis') + f'''
-<h2>Comparación: qué estrategia trae al {cli} de vuelta</h2>
-<table>
-<tr><th>Estrategia</th><th>Costo</th><th>¿Hace que regresen?</th></tr>
-<tr><td>Anuncios en redes</td><td>Pagas cada vez</td><td>Poco: llegan a desconocidos</td></tr>
-<tr><td>Volantes y lonas</td><td>Pagas cada vez</td><td>No</td></tr>
-<tr><td>Bajar precios</td><td>Pierdes margen</td><td>No: se van con quien baje más</td></tr>
-<tr><td>Publicar en redes</td><td>Tu tiempo</td><td>Poco: el algoritmo decide quién lo ve</td></tr>
-<tr><td><b>Programa de lealtad</b></td><td>Desde $5 al día</td><td><b>Sí: premio + aviso en su celular</b></td></tr>
-</table>
-
-<h2>Fechas clave para {plural}</h2>
-<p>Planea tus mensajes alrededor de {fechas}. Con una tarjeta en el Wallet, el aviso llega directo al celular de quien ya te compró, sin pagar anuncios. Más ideas en el <a href="/blog/calendario-de-promociones-para-negocios-en-mexico">calendario de promociones</a>.</p>
-
+{intro}
+<h2>Las 6 estrategias</h2>
+{steps(items)}
+<h2>Por qué el programa de lealtad rinde más</h2>
+{why}
+{kpis(*k)}
+''' + mid(cta, REGISTRO, 'Crear mi tarjeta gratis') + f'''
+<h2>Comparación rápida</h2>
+{table(tbl)}
+<h2>Fechas que no debes dejar pasar</h2>
+{fechas}
 <h2>Cómo empezar esta semana</h2>
-<ol>
-<li>Define el premio: que se alcance pronto (de 6 a 10 visitas, o un porcentaje de cashback).</li>
-<li>Pon un QR en el mostrador: tu {cli} se registra con su nombre y WhatsApp y guarda la tarjeta en Apple o Google Wallet.</li>
-<li>Programa tres avisos: bienvenida, «te falta poco» y «te extrañamos».</li>
-</ol>
-<p>Ve ejemplos de premios y mensajes para tu giro en <a href="/{slug}">programa de lealtad para {plural}</a>.</p>
+<ol>{''.join(f'<li>{x}</li>' for x in empezar)}</ol>
+{giro_link}
 ''',
-        'faq': [
-            (f'¿Cuál es la mejor estrategia de marketing para {plural}?', f'La que hace que el {cli} regrese: un programa de lealtad. Atraer clientes nuevos con anuncios cuesta más y no asegura que vuelvan.'),
-            *extra,
-            ('¿Un programa de lealtad es mejor que bajar precios?', 'Sí. Bajar precios reduce tu margen y atrae a quien busca lo más barato; un programa de lealtad premia a quien ya te compra y le da una razón para volver.'),
-            (f'¿Cuánto cuesta un programa de lealtad para {plural}?', 'Con Retenia, desde $5 pesos al día con el plan Inicio (pago anual, más IVA) y 14 días de prueba gratis.'),
-        ],
+        'faq': faq,
     }
 
 
-POSTS_9 = [post(*g) for g in G]
+PRECIO_FAQ = 'Con Retenia, desde $5 pesos al día con el plan Inicio (pago anual, más IVA), con 14 días de prueba gratis y sin contratos.'
+
+POSTS_9 = [
+
+art('bares-y-cervecerias', 1,
+    'Estrategias de marketing para bares y cervecerías: 6 ideas para llenar también entre semana',
+    'Marketing para bares y cervecerías',
+    'Seis estrategias de marketing para bares y cervecerías en México: noches temáticas, partidos, cumpleaños y la que hace que tus clientes vuelvan cada semana.',
+    'Para un bar o una cervecería, lo que más rinde es que el mismo grupo de amigos vuelva cada semana. Las noches temáticas y los partidos atraen gente; un programa de lealtad con sellos por visita y regalo de cumpleaños hace que regresen. El 83% de los consumidores en México prefiere comprar donde hay programa de lealtad (EY 2025).',
+    '<p>El viernes y el sábado tu bar se llena solo. El reto está de lunes a jueves, y ahí no sirve de mucho pagar anuncios para gente que no te conoce: sirve que quienes ya vinieron tengan un motivo para regresar. Estas seis estrategias van en ese orden: primero atraer, después hacer que vuelvan.</p>',
+    [('Una noche fija con algo especial.', 'Trivia los martes, karaoke los miércoles, música en vivo los jueves. Lo importante es que siempre sea el mismo día, para que la gente lo ubique: «el miércoles hay karaoke en tal lugar».'),
+     ('Los partidos como evento.', 'Un partido importante llena cualquier bar, pero gana el que avisa primero. Manda el aviso dos o tres días antes y ofrece apartar mesa.'),
+     ('Alianzas con los negocios de al lado.', 'Una taquería o una pizzería cercana puede recomendarte a sus clientes de la noche, y tú a ellos. No cuesta nada y llegan clientes que ya están en la zona.'),
+     ('El cumpleaños, tu mejor día.', 'Quien festeja nunca llega solo. Si le regalas algo en su cumpleaños, el festejo (y sus ocho amigos) será en tu bar.'),
+     ('Premia los días flojos, no todos los días.', 'Bajar precios toda la semana solo te quita margen. Mejor da un beneficio extra únicamente de lunes a miércoles.'),
+     ('Un programa de lealtad que junte todo lo anterior.', 'Una tarjeta en el celular con sellos por visita («10 visitas, una ronda de cortesía»), regalo de cumpleaños y sello doble los días flojos. Es la que hace que las otras cinco funcionen mejor.')],
+    '<p>Las primeras cinco estrategias traen gente, pero ninguna le recuerda a tu cliente que existes cuando está decidiendo a dónde ir. La tarjeta en Apple Wallet o Google Wallet sí: ve cuántos sellos lleva, le llega el aviso de la noche de trivia y sabe que le faltan dos visitas para su ronda. Y conservar a ese cliente cuesta mucho menos que conseguir uno nuevo.</p>',
+    (K_EY, K_91, K_HBR),
+    [('Anuncios en redes', 'Pagas cada vez', 'Poco: le llegan a desconocidos'),
+     ('Bajar precios toda la semana', 'Margen', 'No: atraes a quien busca lo más barato'),
+     ('Noches temáticas', 'Organización', 'Sí, si se vuelven costumbre'),
+     ('<b>Programa de lealtad</b>', 'Desde $5 al día', '<b>Sí: premio y aviso en su celular</b>')],
+    'Crea la tarjeta de tu bar hoy: tus clientes la guardan en su celular, sin descargar nada.',
+    '<p>Planea con tiempo los partidos importantes (sobre todo las finales), las quincenas, el último viernes del mes y la temporada de posadas en diciembre. Con la tarjeta, el aviso llega directo al celular de tus clientes, sin pagar publicidad. Más ideas en el <a href="/blog/calendario-de-promociones-para-negocios-en-mexico">calendario de promociones</a>.</p>',
+    ['Elige un premio que se alcance en un par de meses, por ejemplo una ronda de cortesía a las 10 visitas.',
+     'Pon el QR en las mesas y en la barra: tus clientes se registran con su nombre y WhatsApp en segundos.',
+     'Programa tres avisos: bienvenida, «te falta una visita para tu ronda» y uno para quien lleva un mes sin venir.'],
+    '<p>Ve más ideas de premios y mensajes en <a href="/bares-y-cervecerias">programa de lealtad para bares y cervecerías</a>.</p>',
+    [('¿Cuál es la mejor estrategia de marketing para un bar?', 'Combinar algo que atraiga (noches temáticas, partidos) con un programa de lealtad que haga que el mismo cliente regrese cada semana.'),
+     ('¿Qué días conviene hacer promociones en un bar?', 'Los días más flojos, normalmente de lunes a miércoles. El fin de semana se llena solo y ahí no hace falta descuento.'),
+     ('¿Es mejor un programa de lealtad que bajar precios?', 'Sí. Bajar precios reduce tu margen y atrae a quien busca lo más barato. Un programa de lealtad premia a quien ya te visita y le da una razón para volver.'),
+     ('¿Cuánto cuesta un programa de lealtad para un bar?', PRECIO_FAQ)]),
+
+art('pizzerias', 2,
+    'Estrategias de marketing para pizzerías: 6 ideas para que te pidan directo y más seguido',
+    'Marketing para pizzerías',
+    'Seis estrategias de marketing para pizzerías en México: pedidos directos sin comisión, combos, reseñas y un programa de lealtad que haga que te vuelvan a pedir.',
+    'En una pizzería, el marketing que más rinde es el que hace que el cliente te vuelva a pedir, y que lo haga directo, sin pagar comisión a una app de entregas. Un programa de lealtad con sellos por pizza, que también cuente los pedidos por teléfono o WhatsApp, logra las dos cosas.',
+    '<p>Mucha gente pide pizza una o dos veces al mes, y casi siempre al mismo lugar. Si ese lugar eres tú, tienes un cliente para años; si no, cada pedido es una pelea contra la app de entregas y la pizzería de la esquina. Estas son seis estrategias para ganarla.</p>',
+    [('Que te pidan directo.', 'Cada pedido que llega por una app de entregas paga comisión. Pon tu WhatsApp en la caja de cada pizza y dale al cliente un motivo para usarlo la próxima vez.'),
+     ('Combos pensados para compartir.', 'Pizza grande, refresco y postre para la familia suben el ticket sin que tengas que bajar el precio de la pizza.'),
+     ('Recordatorio de viernes.', 'Muchas familias deciden la cena del fin de semana el viernes en la tarde. Un aviso a esa hora llega justo cuando están pensando qué pedir.'),
+     ('Reseñas en Google.', 'Quien busca «pizza cerca de mí» elige por estrellas y fotos. Pide la reseña a los clientes que te felicitan.'),
+     ('Paquetes para fiestas.', 'Fiestas infantiles, reuniones de oficina y partidos piden varias pizzas a la vez. Ten un paquete listo para ofrecer.'),
+     ('Un programa de lealtad que cuente cada pedido.', 'Sellos por pizza («la novena es gratis») que sumen igual en el mostrador que en los pedidos por teléfono, buscando al cliente por su número.')],
+    '<p>Los combos y las reseñas atraen el primer pedido; la tarjeta de lealtad trae el segundo, el tercero y el décimo. Tu cliente ve en su celular cuántas pizzas lleva, le llega el aviso del viernes y sabe que pedirte directo le suma. Eso no lo logra ninguna app de entregas.</p>',
+    (K_EY, K_HBR, K_91),
+    [('Apps de entregas', 'Comisión en cada pedido', 'No: el cliente es de la app'),
+     ('Volantes en la colonia', 'Pagas cada vez', 'Poco'),
+     ('Combos y paquetes', 'Nada extra', 'Ayudan, pero no recuerdan'),
+     ('<b>Programa de lealtad</b>', 'Desde $5 al día', '<b>Sí: sellos y aviso en su celular</b>')],
+    'Crea la tarjeta de tu pizzería hoy y que cada pedido directo sume.',
+    '<p>Ten listos tus mensajes para los partidos de fútbol, las quincenas, el regreso a clases y diciembre, cuando hay más reuniones. Más ideas en el <a href="/blog/calendario-de-promociones-para-negocios-en-mexico">calendario de promociones</a>.</p>',
+    ['Define el premio: por ejemplo, la novena pizza gratis.',
+     'Pon el QR en el mostrador y en la caja de la pizza para que los clientes de domicilio también se registren.',
+     'Programa la bienvenida, el aviso de «te falta una pizza» y uno para quien lleva un mes sin pedir.'],
+    '<p>Ve más ideas en <a href="/pizzerias">tarjeta de lealtad para pizzerías</a>.</p>',
+    [('¿Cómo hago que me pidan directo y no por apps?', 'Dale al cliente un beneficio que solo tiene al pedirte directo, como sumar sellos a su tarjeta en cada pedido por teléfono o WhatsApp.'),
+     ('¿Funciona para pedidos a domicilio?', 'Sí. Buscas al cliente por su teléfono y le sumas el pedido sin tener que escanear su tarjeta.'),
+     ('¿Es mejor un programa de lealtad que dar descuentos?', 'Sí. El descuento se lo das a todos, incluso a quien nunca regresa; el programa de lealtad premia solo a quien vuelve.'),
+     ('¿Cuánto cuesta un programa de lealtad para una pizzería?', PRECIO_FAQ)]),
+
+art('farmacias', 3,
+    'Estrategias de marketing para farmacias independientes: 6 ideas para competir con las cadenas',
+    'Marketing para farmacias independientes',
+    'Seis estrategias de marketing para farmacias independientes en México: trato personal, servicio a domicilio, recordatorios y un monedero propio para competir con las cadenas.',
+    'Una farmacia independiente compite con las cadenas con lo que ellas no pueden copiar: el trato personal. Le falta una cosa que las cadenas sí tienen: un monedero que premie cada compra. Un programa de lealtad con cashback cubre ese hueco, y el 83% de los consumidores en México prefiere comprar donde hay programa de lealtad (EY 2025).',
+    '<p>Las cadenas tienen precio, ubicación y un monedero electrónico que hace que la gente regrese. Tu farmacia tiene algo que ellas no: conoces a tus clientes por su nombre. Estas seis estrategias aprovechan esa ventaja y cierran la distancia en lo demás.</p>',
+    [('El trato como ventaja.', 'Saludar por su nombre, recordar qué compra cada quien y orientar con paciencia es lo que hace que un cliente prefiera tu farmacia a la de la cadena.'),
+     ('Lo de temporada, al frente.', 'En temporada de frío y de lluvias, acomoda a la vista lo que más se busca. Parece obvio, pero vende.'),
+     ('Servicio a domicilio por WhatsApp.', 'Muchos clientes mayores, o con niños enfermos en casa, agradecen pedir por mensaje y recibir sin salir.'),
+     ('Recordatorio de la compra de cada mes.', 'Hay clientes que compran lo mismo cada mes. Un aviso a tiempo evita que esa compra se vaya a otro lado.'),
+     ('Ofertas para tus clientes, no para todos.', 'En lugar de poner precios bajos para cualquiera, da beneficios a quien te compra seguido.'),
+     ('Un monedero propio.', 'Un programa de lealtad con cashback (por ejemplo, 3% de cada compra) que tu cliente ve en su celular como saldo para la siguiente compra. Es lo mismo que ofrecen las cadenas, pero con el nombre de tu farmacia.')],
+    '<p>El trato personal hace que el cliente te prefiera; el monedero hace que no se le olvide. Cuando tu cliente ve en su celular que tiene $85 de saldo en tu farmacia, tiene una razón concreta para no comprar en la de enfrente. Y conservarlo cuesta mucho menos que conseguir uno nuevo.</p>',
+    (K_EY, K_91, K_HBR),
+    [('Bajar precios', 'Margen', 'No: la cadena siempre puede bajar más'),
+     ('Volantes', 'Pagas cada vez', 'Poco'),
+     ('Servicio a domicilio', 'Tiempo y envío', 'Ayuda, si lo recuerdan'),
+     ('<b>Monedero propio (cashback)</b>', 'Desde $5 al día', '<b>Sí: saldo visible en su celular</b>')],
+    'Crea el monedero de tu farmacia hoy: tus clientes lo guardan en su celular, sin app.',
+    '<p>Prepara tus mensajes para la temporada de frío y lluvias, el regreso a clases y las quincenas. Más ideas en el <a href="/blog/calendario-de-promociones-para-negocios-en-mexico">calendario de promociones</a>.</p>',
+    ['Define el porcentaje de cashback que puedes dar sin afectar tu margen (por ejemplo, 2% o 3%).',
+     'Pon el QR en el mostrador y ofrécelo en cada cobro: el cliente se registra con su nombre y WhatsApp.',
+     'Programa la bienvenida, el aviso de «tienes saldo para usar» y uno para quien lleva tiempo sin venir.'],
+    '<p>Ve más ideas en <a href="/farmacias">programa de lealtad para farmacias independientes</a>.</p>',
+    [('¿Cómo compite una farmacia independiente con las cadenas?', 'Con trato personal, servicio a domicilio y un monedero propio (cashback) que premie cada compra, igual que el de las cadenas.'),
+     ('¿Cashback o puntos para una farmacia?', 'Cashback, porque el cliente entiende de inmediato cuánto tiene: pesos para su siguiente compra.'),
+     ('¿Es mejor un programa de lealtad que bajar precios?', 'Sí. En precio siempre gana la cadena; en lealtad puedes ganar tú, porque premias a quien ya te conoce.'),
+     ('¿Cuánto cuesta un programa de lealtad para una farmacia?', PRECIO_FAQ)]),
+
+art('florerias', 4,
+    'Estrategias de marketing para florerías: 6 ideas para vender todo el año, no solo el 14 de febrero',
+    'Marketing para florerías',
+    'Seis estrategias de marketing para florerías en México: preventa de fechas fuertes, catálogo por WhatsApp, suscripciones y un programa de lealtad que recuerde las fechas de tus clientes.',
+    'Una florería vende mucho en unas cuantas fechas y poco el resto del año. Lo que más rinde es que quien te compró para un aniversario o un cumpleaños te vuelva a comprar el año siguiente. Un programa de lealtad con cashback y avisos antes de las fechas importantes logra justo eso.',
+    '<p>El 14 de febrero y el 10 de mayo se venden solos. El problema es lo que pasa entre esas fechas, y que cada año tienes que volver a convencer a los mismos clientes. Estas seis estrategias ayudan a que te compren antes, más seguido y siempre a ti.</p>',
+    [('Preventa de las fechas fuertes.', 'Abre pedidos del 14 de febrero y del 10 de mayo con dos o tres semanas de anticipación. Así calculas mejor tu compra de flor y aseguras ventas antes de que el cliente busque en otro lado.'),
+     ('Catálogo por WhatsApp.', 'Fotos claras con precio facilitan el pedido de quien no puede ir a la tienda, que en esta industria es casi todo el mundo.'),
+     ('Suscripción de flores.', 'Oficinas, restaurantes, consultorios y clientes que quieren flores frescas en casa pueden recibir un arreglo cada semana o cada mes. Es venta asegurada.'),
+     ('Alianzas con eventos.', 'Salones de fiestas, organizadores de bodas y funerarias recomiendan florerías de confianza. Una buena relación con ellos vale más que cualquier anuncio.'),
+     ('Recordar la fecha de cada cliente.', 'Quien te compró para un aniversario lo volverá a necesitar el próximo año. Si le avisas una semana antes, la venta es tuya.'),
+     ('Un programa de lealtad con saldo.', 'Cashback en cada arreglo (por ejemplo, 5%), con avisos antes del 14 de febrero, el 10 de mayo y el cumpleaños del cliente. Junta en un solo lugar la preventa y los recordatorios.')],
+    '<p>Las primeras cinco estrategias consiguen pedidos; la tarjeta de lealtad hace que el cliente regrese el año siguiente sin que tengas que volver a anunciarte. Tu cliente ve en su celular el saldo que tiene contigo y le llega el aviso justo antes de la fecha.</p>',
+    (K_EY, K_HBR, K_91),
+    [('Anuncios en fechas fuertes', 'Caros justo cuando todos anuncian', 'Poco'),
+     ('Catálogo por WhatsApp', 'Tu tiempo', 'Ayuda, si te recuerdan'),
+     ('Suscripción de flores', 'Organización', 'Sí, para quien se suscribe'),
+     ('<b>Programa de lealtad</b>', 'Desde $5 al día', '<b>Sí: saldo y aviso antes de cada fecha</b>')],
+    'Crea la tarjeta de tu florería hoy y que tus clientes te recuerden en cada fecha.',
+    '<p>Tus fechas clave: 14 de febrero, 10 de mayo, Día del Maestro, Día de Muertos, Navidad, graduaciones y los cumpleaños de tus clientes. Programa los avisos con anticipación. Más ideas en el <a href="/blog/calendario-de-promociones-para-negocios-en-mexico">calendario de promociones</a>.</p>',
+    ['Define el porcentaje de cashback; en flores funciona bien entre 5% y 10%.',
+     'Pon el QR en el mostrador y mándalo por WhatsApp con cada pedido a domicilio.',
+     'Programa la bienvenida, los avisos del 14 de febrero y el 10 de mayo y uno de cumpleaños.'],
+    '<p>Ve más ideas en <a href="/florerias">programa de lealtad para florerías</a>.</p>',
+    [('¿Cuándo debo anunciar el 10 de mayo?', 'Dos o tres semanas antes, a tus clientes de años anteriores, para que aparten su arreglo antes de buscar en otro lado.'),
+     ('¿Cómo vendo flores fuera de temporada?', 'Con suscripciones, alianzas con eventos y recordatorios de aniversarios y cumpleaños de tus clientes.'),
+     ('¿Es mejor un programa de lealtad que hacer descuentos?', 'Sí. En una florería el descuento en fechas fuertes solo te quita margen cuando más vendes; el programa de lealtad hace que regresen el resto del año.'),
+     ('¿Cuánto cuesta un programa de lealtad para una florería?', PRECIO_FAQ)]),
+
+art('spas', 5,
+    'Estrategias de marketing para spas y centros de masajes: 6 ideas para que tus clientes vuelvan cada mes',
+    'Marketing para spas y centros de masajes',
+    'Seis estrategias de marketing para spas y centros de masajes en México: paquetes, tarjetas de regalo, membresías, reseñas y un programa de lealtad que recuerde la siguiente cita.',
+    'En un spa, el mejor cliente es el que viene cada mes. Paquetes, membresías y tarjetas de regalo atraen y aseguran ingresos; un programa de lealtad con sellos por sesión y un recordatorio de la siguiente cita convierte una visita ocasional en costumbre.',
+    '<p>Casi nadie deja un spa porque le haya ido mal. Lo deja porque se le olvida agendar, pasa un mes, luego tres, y cuando vuelve a pensar en un masaje busca en Google. Estas seis estrategias están pensadas para que eso no pase.</p>',
+    [('Paquetes de sesiones.', 'Vender cinco sesiones por adelantado asegura que el cliente regrese y te da flujo de efectivo desde el primer día.'),
+     ('Tarjetas de regalo.', 'Un masaje es de los regalos favoritos en Día de las Madres, San Valentín y Navidad. Cada tarjeta de regalo trae a un cliente nuevo.'),
+     ('Membresía mensual.', 'Un masaje incluido al mes con precio especial convierte la visita ocasional en hábito.'),
+     ('Reseñas justo después de la sesión.', 'Quien sale relajado es el cliente más dispuesto a dejarte cinco estrellas en Google. Pídela en ese momento.'),
+     ('Recordatorio de la siguiente cita.', 'Un aviso a las cuatro semanas de la última sesión trae de vuelta a quien se le pasó agendar.'),
+     ('Un programa de lealtad que lo junte todo.', 'Sellos por sesión («la séptima es de regalo»), paquetes o membresía visibles en el celular y el recordatorio automático de la siguiente cita.')],
+    '<p>Los paquetes y las tarjetas de regalo traen ingresos; la tarjeta de lealtad hace que el cliente no se olvide de ti entre una sesión y otra. Ve en su celular cuántas sesiones le quedan, cuántos sellos lleva y le llega el aviso cuando ya le toca. Conservarlo cuesta mucho menos que conseguir uno nuevo en Google.</p>',
+    (K_EY, K_HBR, K_91),
+    [('Anuncios en redes', 'Pagas cada vez', 'Poco'),
+     ('Promociones de primera visita', 'Margen', 'No: atraen a quien solo viene una vez'),
+     ('Paquetes y membresías', 'Nada extra', 'Sí, mientras le queden sesiones'),
+     ('<b>Programa de lealtad</b>', 'Desde $5 al día', '<b>Sí: sellos y recordatorio de cita</b>')],
+    'Crea la tarjeta de tu spa hoy y que tus clientes regresen cada mes.',
+    '<p>Tus fechas clave: San Valentín, Día de las Madres, Navidad y el cumpleaños de cada cliente. Ten listas tus tarjetas de regalo semanas antes. Más ideas en el <a href="/blog/calendario-de-promociones-para-negocios-en-mexico">calendario de promociones</a>.</p>',
+    ['Elige el premio: por ejemplo, la séptima sesión de regalo.',
+     'Pon el QR en recepción y ofrécelo al cobrar: el cliente se registra con su nombre y WhatsApp.',
+     'Programa la bienvenida, el recordatorio a las cuatro semanas y el regalo de cumpleaños.'],
+    '<p>Ve más ideas en <a href="/spas">programa de lealtad para spas y centros de masajes</a>.</p>',
+    [('¿Paquetes o membresía para un spa?', 'Paquetes si tus clientes vienen de forma irregular; membresía si quieres que vengan cada mes. Con Retenia puedes tener los dos.'),
+     ('¿Cómo hago que mis clientes agenden de nuevo?', 'Con un recordatorio automático unas cuatro semanas después de su última sesión y un premio que se acerque con cada visita.'),
+     ('¿Es mejor un programa de lealtad que una promoción de primera visita?', 'Sí. La promoción atrae a quien viene una vez; el programa de lealtad premia a quien regresa.'),
+     ('¿Cuánto cuesta un programa de lealtad para un spa?', PRECIO_FAQ)]),
+
+art('escuelas-y-academias', 6,
+    'Estrategias de marketing para escuelas y academias: 6 ideas para inscribir más y que no se den de baja',
+    'Marketing para escuelas y academias',
+    'Seis estrategias de marketing para academias de idiomas, música, baile y regularización en México: clase muestra, recitales, referidos y cómo evitar que tus alumnos se den de baja.',
+    'Para una academia, cada alumno que se da de baja cuesta lo mismo que conseguir uno nuevo, o más. Las clases muestra y los recitales atraen inscripciones; un programa con paquetes de clases en el celular, tarjeta de referidos y aviso a quien deja de venir hace que los alumnos se queden.',
+    '<p>La mayoría de las academias gastan casi todo su esfuerzo en las inscripciones de enero y agosto, y muy poco en que los alumnos sigan en marzo o en octubre. Estas seis estrategias cubren las dos partes: que lleguen y que se queden.</p>',
+    [('Clase muestra gratis.', 'Quitar el riesgo de la primera clase es la forma más sencilla de convertir a un interesado en alumno.'),
+     ('Recitales y presentaciones.', 'Un recital de música o una muestra de baile trae a familias completas, y muchas veces salen hermanos o primos inscritos.'),
+     ('Cursos de verano.', 'Llenan los meses en que bajan las inscripciones y dejan alumnos para el siguiente ciclo.'),
+     ('Alumnos que traen alumnos.', 'El mejor alumno nuevo llega recomendado por uno actual. Premia a los dos cuando se inscribe.'),
+     ('Detectar a tiempo a quien deja de venir.', 'Un alumno que falta dos semanas seguidas está a punto de darse de baja. Escríbele antes de que lo haga.'),
+     ('Un programa que lo haga solo.', 'Paquetes de clases o mensualidad visibles en el celular del alumno, tarjeta de referidos y aviso automático a quien lleva dos semanas sin venir.')],
+    '<p>Las clases muestra y los recitales llenan los grupos; el programa evita que se vacíen. El alumno ve en su celular cuántas clases le quedan y cuándo vence su mensualidad, y tú sabes quién dejó de venir sin revisar listas. Conservar a un alumno cuesta mucho menos que conseguir uno nuevo.</p>',
+    (K_HBR, K_EY, K_91),
+    [('Anuncios en temporada de inscripciones', 'Caros en enero y agosto', 'No: solo atraen'),
+     ('Descuento de inscripción', 'Margen', 'No'),
+     ('Recitales y clases muestra', 'Organización', 'Ayudan a que se queden'),
+     ('<b>Paquetes, referidos y avisos</b>', 'Desde $5 al día', '<b>Sí: evitan bajas</b>')],
+    'Crea la tarjeta de tu academia hoy y que tus alumnos no se den de baja.',
+    '<p>Tus fechas clave: inscripciones de enero y agosto, vacaciones de verano, recitales y fin de cursos. Avisa a tus alumnos actuales antes de que empiecen las inscripciones. Más ideas en el <a href="/blog/calendario-de-promociones-para-negocios-en-mexico">calendario de promociones</a>.</p>',
+    ['Elige el formato: paquete de clases (por ejemplo, 8 clases) o mensualidad.',
+     'Registra a tus alumnos en recepción con un QR: cada uno guarda su tarjeta en el celular.',
+     'Programa la bienvenida, el aviso de renovación y el de «te extrañamos en clase».'],
+    '<p>Ve más ideas en <a href="/escuelas-y-academias">programa de lealtad para escuelas y academias</a>.</p>',
+    [('¿Cómo evito que los alumnos se den de baja?', 'Detecta a quien lleva dos semanas sin venir y escríbele. Una tarjeta digital te muestra quién dejó de asistir.'),
+     ('¿Cómo consigo más alumnos sin pagar anuncios?', 'Con clases muestra, recitales y un programa de referidos que premie al alumno que invita y al que se inscribe.'),
+     ('¿Es mejor un programa de lealtad que un descuento de inscripción?', 'Sí. El descuento atrae al alumno una vez; el programa lo ayuda a quedarse.'),
+     ('¿Cuánto cuesta para una academia?', PRECIO_FAQ)]),
+
+art('carnicerias', 7,
+    'Estrategias de marketing para carnicerías: 6 ideas para que no se te vayan al súper',
+    'Marketing para carnicerías',
+    'Seis estrategias de marketing para carnicerías y pollerías en México: paquetes para asar, pedidos por WhatsApp, asesoría de cortes y un programa de puntos que premie la compra de cada semana.',
+    'La carnicería de barrio compite con el súper con calidad y asesoría, pero el súper tiene monedero y ofertas. Lo que más rinde es premiar la compra de cada semana con un programa de puntos o cashback y avisar de los paquetes para asar del fin de semana.',
+    '<p>Tus mejores clientes compran cada semana. Cada vez que uno se cambia al súper por comodidad o por una oferta, pierdes cincuenta compras al año. Estas seis estrategias están pensadas para que eso no pase.</p>',
+    [('Paquetes para asar.', 'Un paquete armado (arrachera, chorizo, cebollitas, tortillas) facilita la compra del fin de semana y sube el ticket.'),
+     ('Pedidos por WhatsApp.', 'Muchos clientes prefieren pedir en la mañana y pasar a recoger ya listo. Es comodidad que el súper no da.'),
+     ('Cortes de temporada.', 'En fiestas patrias y fin de año, anuncia con anticipación los cortes especiales y toma pedidos.'),
+     ('Asesoría de cortes.', 'Recomendar el corte ideal para cada platillo es algo que en el súper nadie hace. Úsalo.'),
+     ('Premiar a quien compra cada semana.', 'En lugar de ofertas para cualquiera, da beneficios a tus clientes de siempre.'),
+     ('Un programa de puntos o cashback.', 'Por ejemplo, 3% de cada compra como saldo en el celular del cliente, y un aviso el viernes con el paquete para asar del fin de semana.')],
+    '<p>La calidad y la asesoría hacen que el cliente te prefiera; el programa de puntos le da una razón concreta para no cambiarse. Ve en su celular el saldo que tiene contigo y el viernes le llega el aviso del paquete para asar. Conservarlo cuesta mucho menos que conseguir uno nuevo.</p>',
+    (K_EY, K_91, K_HBR),
+    [('Bajar precios', 'Margen', 'No: el súper puede bajar más'),
+     ('Lonas y volantes', 'Pagas cada vez', 'Poco'),
+     ('Paquetes para asar', 'Nada extra', 'Ayudan el fin de semana'),
+     ('<b>Puntos o cashback</b>', 'Desde $5 al día', '<b>Sí: saldo y aviso cada semana</b>')],
+    'Crea la tarjeta de tu carnicería hoy: tus clientes acumulan en cada compra.',
+    '<p>Tus fechas clave: temporada de carne asada (de marzo a agosto), quincenas, fiestas patrias, posadas y fin de año. Más ideas en el <a href="/blog/calendario-de-promociones-para-negocios-en-mexico">calendario de promociones</a>.</p>',
+    ['Define el porcentaje de cashback o los puntos por cada peso que puedes dar.',
+     'Pon el QR en el mostrador y ofrécelo al cobrar: el cliente se registra con su nombre y WhatsApp.',
+     'Programa la bienvenida, el aviso de saldo y el del paquete para asar del fin de semana.'],
+    '<p>Ve más ideas en <a href="/carnicerias">tarjeta de lealtad para carnicerías</a>.</p>',
+    [('¿Qué promoción funciona en una carnicería?', 'Paquetes para asar el fin de semana y un programa de puntos o cashback que premie la compra de cada semana.'),
+     ('¿Puntos por monto o sellos por visita?', 'Por monto, porque las compras varían mucho de un cliente a otro.'),
+     ('¿Es mejor un programa de lealtad que competir en precio con el súper?', 'Sí. En precio gana el súper; con un programa de lealtad premias a quien ya te prefiere.'),
+     ('¿Cuánto cuesta un programa de lealtad para una carnicería?', PRECIO_FAQ)]),
+
+art('ferreterias', 1,
+    'Estrategias de marketing para ferreterías: 6 ideas para que los maestros te compren siempre a ti',
+    'Marketing para ferreterías',
+    'Seis estrategias de marketing para ferreterías y tlapalerías en México: cuidar a los maestros, asesoría, temporadas y un programa de cashback que los haga volver.',
+    'En una ferretería, una parte importante de la venta viene de maestros (plomeros, electricistas, albañiles) que compran muchas veces al mes. Lo que más rinde es premiarlos: un programa de cashback con una tarjeta especial para ellos hace que te compren siempre a ti.',
+    '<p>Un maestro que compra en tu ferretería todas las semanas vale más que cien clientes ocasionales, y además recomienda dónde comprar a sus clientes. Estas seis estrategias empiezan por ahí.</p>',
+    [('Cuidar a los maestros.', 'Plomeros, electricistas y albañiles compran muchas veces al mes. Conócelos por su nombre, apártales material y atiéndelos rápido.'),
+     ('Asesoría en el mostrador.', 'Saber qué pieza necesita alguien y cómo se instala es la ventaja de la ferretería de barrio sobre las grandes tiendas.'),
+     ('Anunciar las temporadas.', 'Antes de lluvias, impermeabilizante; en fin de año, pintura. Avisa antes de que empiece la temporada.'),
+     ('Pedidos por WhatsApp.', 'Un maestro en obra agradece pedir por mensaje y pasar a recoger todo listo.'),
+     ('Saldo a favor.', 'Tener dinero acumulado en tu ferretería es una de las razones más fuertes para regresar.'),
+     ('Un programa de cashback, con nivel para maestros.', 'Por ejemplo, 2% de cada compra para todos y una tarjeta especial con más beneficios para maestros y contratistas.')],
+    '<p>La asesoría y el buen trato hacen que el maestro te prefiera; el saldo acumulado hace que no se vaya a la tienda grande por una oferta. Lo ve en su celular cada vez que compra. Conservar a ese cliente cuesta mucho menos que conseguir uno nuevo.</p>',
+    (K_EY, K_91, K_HBR),
+    [('Bajar precios', 'Margen', 'No: la tienda grande puede bajar más'),
+     ('Volantes y lonas', 'Pagas cada vez', 'Poco'),
+     ('Asesoría y buen trato', 'Tu tiempo', 'Sí, pero no lo recuerda solo'),
+     ('<b>Cashback con nivel para maestros</b>', 'Desde $5 al día', '<b>Sí: saldo que se acumula</b>')],
+    'Crea la tarjeta de tu ferretería hoy y premia a tus maestros.',
+    '<p>Tus fechas clave: temporada de lluvias (impermeabilizante), fin de año (pintura y remodelaciones), regreso de vacaciones y quincenas. Más ideas en el <a href="/blog/calendario-de-promociones-para-negocios-en-mexico">calendario de promociones</a>.</p>',
+    ['Define el cashback para todos y uno más alto para maestros.',
+     'Registra a tus maestros primero: con un QR guardan su tarjeta en el celular.',
+     'Programa la bienvenida, el aviso de saldo y los de temporada.'],
+    '<p>Ve más ideas en <a href="/ferreterias">programa de lealtad para ferreterías y tlapalerías</a>.</p>',
+    [('¿Cómo fidelizo a los maestros que me compran?', 'Con una tarjeta propia para ellos que les dé más cashback y mensajes solo para ellos.'),
+     ('¿Funciona con mi punto de venta?', 'Sí. Con la API de Retenia cada venta puede sumar sola a la tarjeta del cliente.'),
+     ('¿Es mejor un programa de lealtad que bajar precios?', 'Sí. En precio ganan las tiendas grandes; con cashback premias a quien ya te compra y le das una razón para volver.'),
+     ('¿Cuánto cuesta para una ferretería?', PRECIO_FAQ)]),
+
+art('papelerias', 2,
+    'Estrategias de marketing para papelerías: 6 ideas para vender todo el año, no solo en regreso a clases',
+    'Marketing para papelerías',
+    'Seis estrategias de marketing para papelerías y centros de copiado en México: listas de útiles, impresiones, alianzas con escuelas y un programa de sellos que traiga a los estudiantes cada semana.',
+    'Una papelería vende mucho en regreso a clases y vive el resto del año de compras chicas y frecuentes: copias, impresiones, material para tareas. Lo que más rinde es premiar esas compras con sellos y avisar del regreso a clases a tus clientes antes que nadie.',
+    '<p>En agosto todos venden útiles. Lo que separa a una papelería que crece de una que sobrevive es lo que pasa de septiembre a julio: si los estudiantes y las oficinas de la zona te eligen para cada copia e impresión. Estas seis estrategias cubren las dos temporadas.</p>',
+    [('Listas de útiles armadas.', 'Recibir la lista por WhatsApp y entregarla completa ahorra a los papás tiempo y filas en la semana más pesada del año.'),
+     ('Copias e impresiones rápidas.', 'Son compras pequeñas, pero traen al mismo estudiante cada semana.'),
+     ('Pedidos por WhatsApp.', 'Que manden el archivo y recojan la impresión ya lista evita filas y te da clientes fieles.'),
+     ('Alianzas con escuelas cercanas.', 'Una escuela puede recomendar tu papelería para sus listas de útiles o para el material de proyectos.'),
+     ('Anunciar las temporadas escolares.', 'Proyectos, maquetas, fin de cursos, Día del Niño: avisa de lo que se va a necesitar.'),
+     ('Un programa de sellos.', 'Por ejemplo, un cuaderno o 50 copias gratis por cada 10 compras, y puntos dobles en la lista de útiles.')],
+    '<p>Las listas de útiles traen la venta grande; los sellos traen la compra de cada semana. El estudiante ve en su celular que le faltan dos compras para su premio y regresa contigo en lugar de ir a la papelería de enfrente.</p>',
+    (K_EY, K_HBR, K_91),
+    [('Ofertas de regreso a clases', 'Margen', 'Solo en agosto'),
+     ('Lonas', 'Pagas cada vez', 'No'),
+     ('Listas armadas', 'Tu tiempo', 'Ayudan, una vez al año'),
+     ('<b>Programa de sellos</b>', 'Desde $5 al día', '<b>Sí: cada semana</b>')],
+    'Crea la tarjeta de tu papelería hoy y que los estudiantes regresen cada semana.',
+    '<p>Tus fechas clave: regreso a clases en agosto, inicio de semestre en enero, Día del Niño, fin de cursos y temporada de proyectos. Más ideas en el <a href="/blog/calendario-de-promociones-para-negocios-en-mexico">calendario de promociones</a>.</p>',
+    ['Elige el premio: por ejemplo, un cuaderno o 50 copias gratis a las 10 compras.',
+     'Pon el QR en el mostrador y junto a la copiadora.',
+     'Programa la bienvenida, el aviso de «te falta poco» y el de regreso a clases.'],
+    '<p>Ve más ideas en <a href="/papelerias">tarjeta de lealtad para papelerías</a>.</p>',
+    [('¿Cómo vendo más en regreso a clases?', 'Avisa a tus clientes antes que nadie, ofrece armar la lista completa y dales puntos dobles en esa compra.'),
+     ('¿Cómo vendo el resto del año?', 'Con copias, impresiones y pedidos por WhatsApp, y un programa de sellos que premie las compras chicas y frecuentes.'),
+     ('¿Es mejor un programa de lealtad que hacer ofertas?', 'Sí. La oferta trae al cliente una vez; los sellos lo traen cada semana.'),
+     ('¿Cuánto cuesta para una papelería?', PRECIO_FAQ)]),
+
+art('abarrotes', 3,
+    'Estrategias de marketing para tiendas de abarrotes: 6 ideas para competir con las tiendas de cadena',
+    'Marketing para tiendas de abarrotes',
+    'Seis estrategias de marketing para tiendas de abarrotes y misceláneas en México: surtido, servicio a domicilio, combos y un monedero propio para que tus vecinos te compren a ti.',
+    'La tienda de abarrotes compite con las de cadena con cercanía y trato, pero las de cadena tienen monedero y ofertas. Lo que más rinde es un monedero propio: cashback en cada compra que tus vecinos ven en su celular. El 83% de los consumidores en México prefiere comprar donde hay programa de lealtad (EY 2025).',
+    '<p>Tus vecinos te compran todos los días: el refresco, las tortillas, lo que faltó para la comida. Cada vez que abre una tienda de cadena cerca, una parte de esas compras se va. Estas seis estrategias te ayudan a conservarlas.</p>',
+    [('Que no falte lo básico.', 'El cliente que no encuentra lo que busca se va a otra tienda, y puede no volver. Conoce qué se vende más y tenlo siempre.'),
+     ('Servicio a domicilio por WhatsApp.', 'Muchos vecinos prefieren pedir sin salir de casa, sobre todo personas mayores y mamás con niños.'),
+     ('Combos para el fin de semana.', 'Botana, refresco y hielo para el partido o la reunión, listos para llevar.'),
+     ('El trato de vecino.', 'Conocer a tus clientes por su nombre es algo que la tienda de cadena no puede copiar.'),
+     ('Ofertas para tus clientes, no para todos.', 'En lugar de bajar precios a cualquiera, premia a quien te compra todos los días.'),
+     ('Un monedero propio.', 'Cashback en cada compra (por ejemplo, 2%) como saldo en el celular de tus vecinos, sin terminal ni computadora: todo desde tu celular.')],
+    '<p>El trato de vecino hace que te prefieran; el monedero hace que no se vayan por la promoción de la tienda de cadena. Cuando tu cliente ve que tiene $40 de saldo en tu tienda, la compra de hoy es contigo.</p>',
+    (K_EY, K_91, K_HBR),
+    [('Bajar precios', 'Margen', 'No: la cadena siempre puede bajar más'),
+     ('Lonas y volantes', 'Pagas cada vez', 'Poco'),
+     ('Servicio a domicilio', 'Tiempo', 'Ayuda, si te recuerdan'),
+     ('<b>Monedero propio</b>', 'Desde $5 al día', '<b>Sí: saldo visible en su celular</b>')],
+    'Crea el monedero de tu tienda hoy: todo desde tu celular, sin terminal.',
+    '<p>Tus fechas clave: quincenas, fines de semana, partidos de fútbol, temporada de calor (bebidas y hielo) y diciembre. Más ideas en el <a href="/blog/calendario-de-promociones-para-negocios-en-mexico">calendario de promociones</a>.</p>',
+    ['Define el porcentaje de cashback que puedes dar (en abarrotes, entre 1% y 3%).',
+     'Pon el QR en el mostrador y ofrécelo a tus clientes de todos los días.',
+     'Programa la bienvenida, el aviso de saldo y uno con la oferta del fin de semana.'],
+    '<p>Ve más ideas en <a href="/abarrotes">tarjeta de lealtad para tiendas de abarrotes</a>.</p>',
+    [('¿Cómo compite una tienda de abarrotes con las de cadena?', 'Con trato de vecino, servicio a domicilio y un monedero propio que premie cada compra.'),
+     ('¿Vale la pena para una tienda chica?', 'Sí. Cuesta desde $5 pesos al día y no necesitas computadora: todo se hace desde tu celular.'),
+     ('¿Es mejor un programa de lealtad que bajar precios?', 'Sí. En precio gana la cadena; con un monedero propio premias a tus vecinos por comprarte a ti.'),
+     ('¿Cuánto cuesta para una tienda de abarrotes?', PRECIO_FAQ)]),
+]

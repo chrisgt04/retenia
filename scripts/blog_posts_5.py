@@ -37,7 +37,7 @@ STYLE = '''<style>
 .rx-plan h4{margin:0;font-size:18px}.rx-plan .p{font-family:'Bricolage Grotesque',sans-serif;font-size:34px;font-weight:700;margin:6px 0 0}
 .rx-plan .p small{font-size:14px;font-weight:500;color:var(--muted)}.rx-plan ul{margin:10px 0 0;padding-left:18px;font-size:15px}
 .rx-step{display:flex;gap:12px;align-items:flex-start;margin:12px 0}
-.rx-step b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gd);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.rx-step>b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gd);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
 .rx-step p{margin:4px 0 0}
 .rx-mid{background:#eef6f1;border-radius:18px;padding:16px 18px;margin:26px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .rx-mid p{margin:0;font-weight:600}.rx-mid a{background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:12px 18px;font-weight:600;font-size:15px}
