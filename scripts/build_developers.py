@@ -10,7 +10,7 @@ import json
 import re
 from datetime import date
 
-from build_blog import BASE, ROOT, FOOT, esc, head
+from build_blog import BASE, ROOT, esc, head
 
 API = 'https://club.retenia.mx/api/v1'
 MCP = 'https://club.retenia.mx/api/mcp/negocio'
@@ -113,30 +113,127 @@ def openapi():
     }
 
 
-CSS_EXTRA = '''<style>
-.dv-wrap{max-width:900px}.dv-wrap td,.dv-wrap li,.dv-wrap p{overflow-wrap:anywhere}.dv-ep td:first-child{white-space:normal!important}
-.dv-toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}.dv-toc a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--ink);font-size:15px}
-pre{background:#0e1a15;color:#e8f3ee;border-radius:16px;padding:16px 18px;overflow-x:auto;font-size:14px;line-height:1.5;margin:10px 0 18px}
-pre code{background:none;padding:0;color:inherit;font-size:inherit}
-.dv-ep{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin:18px 0}
-.dv-ep h3{margin:0;font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.dv-m{font:600 13px/1 ui-monospace,monospace;color:#fff;border-radius:8px;padding:6px 9px}.dv-m.GET{background:#1f9371}.dv-m.POST{background:#0e4a3b}
-.dv-p{font-family:ui-monospace,monospace;font-size:16px}
-.dv-ep table{font-size:15px}.dv-ep td:first-child{font-family:ui-monospace,monospace;white-space:nowrap}
-.dv-box{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.dv-box div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
-.dv-box small{display:block;color:var(--muted);font-size:13px}.dv-box code{word-break:break-all}
-@media(max-width:600px){.dv-box{grid-template-columns:1fr}}
+CSS_DOCS = '''<style>
+body.docs{font-size:16px;line-height:1.65;background:#fff}
+.dk-top{position:sticky;top:0;z-index:30;height:60px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.dk-top .in{height:100%;display:flex;align-items:center;gap:14px;padding:0 20px}
+.dk-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}.dk-brand img{height:24px;display:block}
+.dk-pill{font-size:13px;font-weight:600;color:var(--gd);background:#e3f4ec;border-radius:999px;padding:3px 10px}
+.dk-links{margin-left:auto;display:flex;gap:4px;align-items:center}
+.dk-links a{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;padding:7px 12px;border-radius:999px}.dk-links a:hover{background:#f2f1ec}
+.dk-links a.cta{background:var(--ink);color:#fff}
+.dk-menu{display:none;margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:10px;height:38px;padding:0 12px;font:600 14px 'Instrument Sans',sans-serif;color:var(--ink);align-items:center;gap:6px}
+.dk-grid{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1320px;margin:0 auto}
+.dk-side{position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;border-right:1px solid var(--line);padding:22px 14px 40px;background:#fcfcfa}
+.dk-side h4{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:18px 10px 6px;font-weight:600}.dk-side h4:first-child{margin-top:0}
+.dk-side a{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--ink);text-decoration:none;padding:6px 10px;border-radius:8px;line-height:1.35}
+.dk-side a:hover{background:#f1f0ea}.dk-side a.on{background:#e3f4ec;color:var(--gd);font-weight:600}
+.dk-m{font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;border-radius:5px;padding:4px 5px;min-width:38px;text-align:center;flex:none}
+.dk-m.GET{background:#ddf3ea;color:#11704f}.dk-m.POST{background:#e2ecff;color:#2450a8}
+.dk-main{min-width:0;padding:36px 48px 80px;max-width:900px}
+.dk-main h1{font-size:clamp(30px,4vw,40px);margin:4px 0 10px}
+.dk-lead{font-size:18px;color:var(--muted);margin:0 0 22px}
+.dk-main h2{font-size:26px;margin:0 0 10px;padding-top:8px}
+.dk-main h3{font-size:17px;margin:26px 0 8px}
+.dk-sec{padding:34px 0;border-top:1px solid var(--line);scroll-margin-top:70px}.dk-sec:first-of-type{border-top:0;padding-top:0}
+.dk-sec h3{scroll-margin-top:76px}
+.dk-ep-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.dk-ep-head .dk-m{font-size:12px;padding:6px 8px}.dk-ep-head code{font-size:15px;background:none;padding:0;color:var(--ink);font-weight:600}
+.dk-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.dk-card{display:block;border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--ink);background:#fff}
+.dk-card:hover{border-color:var(--g)}.dk-card b{display:block;font-size:15.5px}.dk-card span{font-size:14px;color:var(--muted)}
+.dk-kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.dk-kv div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fcfcfa}.dk-kv small{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.dk-kv code{background:none;padding:0;font-size:13.5px;word-break:break-all}
+.dk-params{border:1px solid var(--line);border-radius:14px;margin:10px 0 18px;overflow:hidden}
+.dk-param{padding:12px 16px;border-top:1px solid var(--line)}.dk-param:first-child{border-top:0}
+.dk-param .n{font:600 14px ui-monospace,SFMono-Regular,Menlo,monospace}.dk-param .t{font-size:12.5px;color:var(--muted);margin-left:8px}
+.dk-param .r{font-size:11.5px;font-weight:600;color:#b4501f;background:#fdeee4;border-radius:999px;padding:2px 8px;margin-left:8px}
+.dk-param p{margin:3px 0 0;font-size:14.5px;color:var(--muted)}
+.dk-code{background:#0e1a15;border-radius:14px;margin:10px 0 18px;overflow:hidden}
+.dk-code .bar{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 16px;border-bottom:1px solid rgba(255,255,255,.08);font-size:12.5px;color:#9fb5ab;font-weight:500}
+.dk-code button{background:rgba(255,255,255,.08);border:0;color:#e8f3ee;border-radius:7px;padding:5px 10px;font:500 12px 'Instrument Sans',sans-serif;cursor:pointer}
+.dk-code pre{margin:0;padding:14px 16px;overflow-x:auto;color:#e8f3ee;font-size:13.5px;line-height:1.55}
+.dk-code pre code{background:none;padding:0;color:inherit;font-size:inherit;overflow-wrap:normal}
+.dk-main table{display:table;font-size:14.5px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.dk-main th{background:#f6f6f2}.dk-main td code{white-space:nowrap}
+.dk-note{background:#f3faf6;border:1px solid #cdeadd;border-radius:12px;padding:12px 16px;font-size:15px;margin:14px 0}
+.dk-main .faq details{border-radius:12px}
+.dk-foot{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;font-size:14px;color:var(--muted);display:flex;gap:16px;flex-wrap:wrap}
+.dk-foot a{color:var(--muted)}
+.dk-shade{display:none}
+@media(max-width:960px){
+  .dk-grid{grid-template-columns:1fr}.dk-links{display:none}.dk-menu{display:inline-flex}
+  .dk-side{position:fixed;top:60px;left:0;bottom:0;height:auto;width:min(86vw,320px);z-index:40;transform:translateX(-100%);transition:transform .2s}
+  body.nav-open .dk-side{transform:none;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+  body.nav-open .dk-shade{display:block;position:fixed;inset:60px 0 0;background:rgba(14,26,21,.35);z-index:35}
+  .dk-main{padding:26px 16px 60px}
+  .dk-cards,.dk-kv{grid-template-columns:1fr}
+}
 </style>'''
+
+JS_DOCS = '''<script>
+(function(){
+  var b=document.body;
+  document.querySelector('.dk-menu').addEventListener('click',function(){b.classList.toggle('nav-open')});
+  document.querySelector('.dk-shade').addEventListener('click',function(){b.classList.remove('nav-open')});
+  var links=[].slice.call(document.querySelectorAll('.dk-side a[href^="#"]'));
+  links.forEach(function(a){a.addEventListener('click',function(){b.classList.remove('nav-open')})});
+  document.querySelectorAll('.dk-code button').forEach(function(btn){btn.addEventListener('click',function(){
+    var t=btn.closest('.dk-code').querySelector('code').innerText;
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){btn.textContent='Copiado';setTimeout(function(){btn.textContent='Copiar'},1500)}).catch(function(){});
+  })});
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  var targets=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  function spy(){
+    var cur=targets[0];
+    for(var i=0;i<targets.length;i++){if(targets[i].getBoundingClientRect().top<120)cur=targets[i];}
+    if((window.innerHeight+window.scrollY)>=document.body.scrollHeight-4)cur=targets[targets.length-1];
+    links.forEach(function(a){a.classList.remove('on')});
+    if(cur){var a=map[cur.id];a.classList.add('on');var s=document.querySelector('.dk-side');var r=a.getBoundingClientRect(),sr=s.getBoundingClientRect();if(r.top<sr.top||r.bottom>sr.bottom)a.scrollIntoView({block:'nearest'});}
+  }
+  window.addEventListener('scroll',spy,{passive:true});spy();
+})();
+</script>'''
+
+REPO = 'https://github.com/chrisgt04/tarjeta-lealtad-wallet'
+
+
+def code(src, label):
+    return f'<div class="dk-code"><div class="bar"><span>{esc(label)}</span><button type="button">Copiar</button></div><pre><code>{esc(src)}</code></pre></div>'
+
+
+def ptype(n):
+    return 'number' if n == 'monto' else 'integer' if n in ('sellos', 'renovar_dias', 'recompensa', 'hito') else 'string'
+
+
+def params_html(e):
+    if not e['params']:
+        return '<p class="dk-note">No lleva parámetros: solo la llave en el encabezado.</p>'
+    rows = ''
+    for n, where, d in e['params']:
+        names = n.split(' | ')
+        t = ' o '.join(sorted({ptype(x) for x in names}))
+        req = d.startswith('Obligatorio') or ' | ' in n
+        rows += f'<div class="dk-param"><span class="n">{esc(n)}</span><span class="t">{t} · {"query" if where == "query" else "body"}</span>{"<span class=r>requerido</span>" if req else ""}<p>{esc(d)}</p></div>'
+    return f'<div class="dk-params">{rows}</div>'
 
 
 def page():
-    toc = ''.join(f'<a href="#{a}">{t}</a>' for a, t in [('empezar', 'Empezar'), ('autenticacion', 'Llave'), ('endpoints', 'Endpoints'), ('errores', 'Errores'), ('mcp', 'IA (MCP)'), ('openapi', 'OpenAPI')])
+    side_eps = ''.join(f'<a href="#{e["id"]}"><span class="dk-m {e["method"]}">{e["method"]}</span>{esc(e["summary"])}</a>' for e in ENDPOINTS)
+    side = f'''<aside class="dk-side" aria-label="Contenido de la documentación">
+<h4>Empezar</h4><a href="#introduccion">Introducción</a><a href="#inicio-rapido">Inicio rápido</a><a href="#autenticacion">Autenticación</a><a href="#respuestas">Respuestas y errores</a>
+<h4>API REST</h4>{side_eps}
+<h4>IA y agentes (MCP)</h4><a href="#mcp">Servidor MCP</a><a href="#gemini">Gemini</a><a href="#claude">Claude</a><a href="#chatgpt">ChatGPT y otros</a><a href="#herramientas">Herramientas</a>
+<h4>Recursos</h4><a href="#openapi">OpenAPI</a><a href="#codigo-abierto">Generador de código abierto</a><a href="#faq">Preguntas frecuentes</a>
+</aside>'''
     eps = ''
     for e in ENDPOINTS:
-        rows = ''.join(f'<tr><td>{esc(n)}</td><td>{esc(d)}</td></tr>' for n, w, d in e['params'])
-        tbl = f'<table><tr><th>Campo</th><th>Descripción</th></tr>{rows}</table>' if rows else ''
-        eps += f'''<section class="dv-ep" id="{e['id']}"><h3><span class="dv-m {e['method']}">{e['method']}</span><span class="dv-p">{e['path']}</span> · {esc(e['summary'])}</h3>
-<p>{esc(e['desc'])}</p>{tbl}<pre><code>{esc(e['curl'])}</code></pre><p><b>Respuesta</b></p><pre><code>{esc(json.dumps(e['resp'], ensure_ascii=False, indent=2))}</code></pre></section>'''
+        eps += f'''<section class="dk-sec" id="{e['id']}"><div class="dk-ep-head"><span class="dk-m {e['method']}">{e['method']}</span><code>{e['path']}</code></div>
+<h2>{esc(e['summary'])}</h2><p>{esc(e['desc'])}</p>
+<h3>Parámetros</h3>{params_html(e)}
+<h3>Solicitud</h3>{code(e['curl'], 'cURL')}
+<h3>Respuesta</h3>{code(json.dumps(e['resp'], ensure_ascii=False, indent=2), '200 · application/json')}</section>'''
     errs = ''.join(f'<tr><td><code>{c}</code></td><td>{esc(d)}</td></tr>' for c, d in ERRORS)
     tools = ''.join(f'<tr><td><code>{n}</code></td><td>{esc(d)}</td></tr>' for n, d in TOOLS)
     faq = ''.join(f'<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in FAQ)
@@ -149,50 +246,74 @@ def page():
           {'@context': 'https://schema.org', '@type': 'WebAPI', 'name': 'API de Retenia', 'description': 'API REST y servidor MCP para tarjetas de lealtad en Apple Wallet y Google Wallet.',
            'documentation': f'{BASE}/developers', 'url': API, 'provider': {'@type': 'Organization', 'name': 'Retenia', 'url': f'{BASE}/'}},
           {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in FAQ]}]
-    out = head(title, desc, '/developers', ld=ld, kind='website') + CSS_EXTRA + f'''<main class="wrap dv-wrap">
-<nav class="crumbs" aria-label="Migas de pan"><a href="/">Inicio</a> › Desarrolladores</nav>
+    top = head(title, desc, '/developers', ld=ld, kind='website').split('<body>')[0]
+    out = top + CSS_DOCS + f'''<body class="docs">
+<header class="dk-top"><div class="in"><a class="dk-brand" href="/" aria-label="Retenia, inicio"><img src="/assets/logo-dark.png" alt="Retenia" width="102" height="24"></a><span class="dk-pill">Docs</span>
+<nav class="dk-links"><a href="#inicio-rapido">Inicio rápido</a><a href="/developers/openapi.json">OpenAPI</a><a href="{REPO}">GitHub</a><a class="cta" href="https://club.retenia.mx/login">Abrir panel</a></nav>
+<button class="dk-menu" type="button" aria-label="Abrir menú">☰ Menú</button></div></header>
+<div class="dk-shade"></div>
+<div class="dk-grid">{side}
+<main class="dk-main">
+<section class="dk-sec" id="introduccion">
 <h1>API de Retenia</h1>
-<p class="meta">REST, MCP y OpenAPI · para tu punto de venta, tu web o tu IA</p>
-<div class="answer"><b>Respuesta corta</b>La API de Retenia permite a un negocio registrar clientes, sumar visitas o compras y canjear recompensas de sus tarjetas de lealtad en Apple Wallet y Google Wallet. Se usa con una llave del negocio (<code>Authorization: Bearer rtn_neg_…</code>) en <code>{API}</code>, o desde una IA como Gemini, ChatGPT o Claude con el servidor MCP <code>{MCP}</code>.</div>
-<div class="dv-toc">{toc}</div>
+<p class="dk-lead">Conecta tu punto de venta, tu página web o tu IA con el programa de lealtad de tu negocio: registra clientes, suma visitas o compras y canjea recompensas en tarjetas de Apple Wallet y Google Wallet.</p>
+<div class="dk-cards">
+<a class="dk-card" href="#inicio-rapido"><b>Inicio rápido</b><span>Tu primera llamada en 3 pasos.</span></a>
+<a class="dk-card" href="#sumar-visita"><b>Sumar una compra</b><span>Cada venta suma sola a la tarjeta.</span></a>
+<a class="dk-card" href="#mcp"><b>Conectar una IA</b><span>Gemini, Claude o ChatGPT con MCP.</span></a>
+<a class="dk-card" href="#openapi"><b>OpenAPI 3.1</b><span>Para agentes, Postman y generadores.</span></a>
+</div>
+</section>
 
-<h2 id="empezar">Empezar en 3 pasos</h2>
+<section class="dk-sec" id="inicio-rapido"><h2>Inicio rápido</h2>
 <ol><li>Entra al panel de tu negocio en <a href="https://club.retenia.mx/login">club.retenia.mx</a> → <b>Integraciones</b> → <b>Crear llave</b>.</li>
 <li>Guarda la llave como una contraseña (empieza con <code>rtn_neg_</code>).</li>
 <li>Prueba la primera llamada:</li></ol>
-<pre><code>curl {API}/tarjetas \\
-  -H "Authorization: Bearer rtn_neg_TU_LLAVE"</code></pre>
+{code(f'curl {API}/tarjetas \\\n  -H "Authorization: Bearer rtn_neg_TU_LLAVE"', 'cURL')}
+</section>
 
-<h2 id="autenticacion">Llave y formato</h2>
-<div class="dv-box"><div><small>URL base</small><code>{API}</code></div><div><small>Encabezado</small><code>Authorization: Bearer rtn_neg_…</code></div></div>
+<section class="dk-sec" id="autenticacion"><h2>Autenticación</h2>
+<p>Todas las llamadas llevan la llave del negocio en el encabezado <code>Authorization</code>.</p>
+<div class="dk-kv"><div><small>URL base</small><code>{API}</code></div><div><small>Encabezado</small><code>Authorization: Bearer rtn_neg_…</code></div></div>
 <ul><li>Cada llave opera solo sobre su negocio. Revócala desde Integraciones si se comparte por error.</li>
-<li>Respuestas JSON: <code>{{"ok": true, "data": …}}</code> o <code>{{"ok": false, "error": "…"}}</code>.</li>
-<li>Montos en pesos mexicanos (<code>185.50</code>); teléfonos a 10 dígitos; fechas <code>AAAA-MM-DD</code>.</li>
 <li>Agencias con marca blanca: la misma API funciona con el dominio propio de la agencia.</li></ul>
+</section>
 
-<h2 id="endpoints">Endpoints</h2>
+<section class="dk-sec" id="respuestas"><h2>Respuestas y errores</h2>
+<p>Todas las respuestas son JSON. Montos en pesos mexicanos (<code>185.50</code>), teléfonos a 10 dígitos y fechas <code>AAAA-MM-DD</code>.</p>
+{code('{ "ok": true, "data": { … } }\n{ "ok": false, "error": "Ya sumó hoy" }', 'Formato')}
+<table><tr><th>Código</th><th>Significado</th></tr>{errs}</table>
+<p class="dk-note">Para no duplicar una venta si reintentas, manda <code>clave</code> con un id único de la venta.</p>
+</section>
+
 {eps}
 
-<h2 id="errores">Errores</h2>
-<table><tr><th>Código</th><th>Significado</th></tr>{errs}</table>
+<section class="dk-sec" id="mcp"><h2>Servidor MCP para IA</h2>
+<p>Con la misma llave, una IA consulta y opera el programa de lealtad en palabras: «¿cuántos sellos tiene Ana?», «súmale una visita de $200 al 5512345678», «canjea su premio». Antes de cambiar datos, la IA confirma con la persona.</p>
+<div class="dk-kv"><div><small>Servidor MCP (HTTP)</small><code>{MCP}</code></div><div><small>Encabezado</small><code>Authorization: Bearer rtn_neg_…</code></div></div>
+<h3 id="gemini">Gemini CLI</h3><p>En <code>~/.gemini/settings.json</code>:</p>{code(gemini, 'settings.json')}
+<h3 id="claude">Claude</h3><p>Claude Code (terminal):</p>{code(f'claude mcp add --transport http retenia {MCP} \\\n  --header "Authorization: Bearer rtn_neg_TU_LLAVE"', 'Terminal')}
+<p>Claude Desktop, Cursor y otros clientes con archivo de configuración:</p>{code(desktop, 'JSON')}
+<h3 id="chatgpt">ChatGPT y otros</h3><p>En los clientes que permiten agregar un conector o servidor MCP remoto, usa la URL del servidor y el encabezado de autorización de arriba.</p>
+<h3 id="herramientas">Herramientas</h3><table><tr><th>Herramienta</th><th>Qué hace</th></tr>{tools}</table>
+</section>
 
-<h2 id="mcp">Conectar una IA (MCP): Gemini, ChatGPT, Claude</h2>
-<p>Con la misma llave, una IA consulta y opera el programa de lealtad en palabras: «¿cuántos sellos tiene Ana?», «súmale una visita de $200 al 5512345678», «canjea su premio». Antes de cambiar datos, la IA debe confirmar con la persona.</p>
-<div class="dv-box"><div><small>Servidor MCP (HTTP)</small><code>{MCP}</code></div><div><small>Encabezado</small><code>Authorization: Bearer rtn_neg_…</code></div></div>
-<h3>Gemini CLI</h3><p>En <code>~/.gemini/settings.json</code>:</p><pre><code>{esc(gemini)}</code></pre>
-<h3>Claude Code</h3><pre><code>claude mcp add --transport http retenia {MCP} \\
-  --header "Authorization: Bearer rtn_neg_TU_LLAVE"</code></pre>
-<h3>Claude Desktop, Cursor y otros</h3><pre><code>{esc(desktop)}</code></pre>
-<h3>ChatGPT</h3><p>En los clientes que permiten agregar un conector o servidor MCP remoto, usa la URL del servidor y el encabezado de autorización de arriba.</p>
-<h3>Herramientas</h3><table><tr><th>Herramienta</th><th>Qué hace</th></tr>{tools}</table>
+<section class="dk-sec" id="openapi"><h2>OpenAPI</h2>
+<p>La especificación completa en OpenAPI 3.1, para importarla en Gemini (function calling), agentes, Postman o generadores de código.</p>
+<div class="dk-kv"><div><small>Archivo</small><code><a href="/developers/openapi.json">retenia.mx/developers/openapi.json</a></code></div><div><small>Versión</small><code>OpenAPI 3.1.0 · API 1.0.0</code></div></div>
+</section>
 
-<h2 id="openapi">OpenAPI</h2>
-<p>La especificación completa en OpenAPI 3.1, para importarla en Gemini (function calling), agentes, Postman o generadores de código: <a href="/developers/openapi.json">retenia.mx/developers/openapi.json</a>.</p>
+<section class="dk-sec" id="codigo-abierto"><h2>Generador de código abierto</h2>
+<p><a href="{REPO}">tarjeta-lealtad-wallet</a> (MIT) genera tarjetas de lealtad estáticas para Apple Wallet y Google Wallet con tus propias credenciales. Útil para experimentar; para tarjetas que se actualizan solas, escáner, WhatsApp y panel, usa Retenia. <a href="/blog/como-crear-una-tarjeta-de-lealtad-gratis-codigo-abierto">Ver la guía</a>.</p>
+</section>
 
-<section class="faq"><h2>Preguntas frecuentes</h2>{faq}</section>
-<div class="cta-box"><h3>¿Aún no tienes Retenia?</h3><p>Crea tu tarjeta de lealtad y conecta tu sistema el mismo día.</p><div class="btns"><a class="btn g" href="https://club.retenia.mx/registro?origen=developers">Crear mi cuenta</a><a class="btn w" href="/agendar">Agendar demo</a></div></div>
-</main>
-''' + FOOT
+<section class="dk-sec faq" id="faq"><h2>Preguntas frecuentes</h2>{faq}</section>
+<div class="dk-foot"><span>© Retenia</span><a href="/">retenia.mx</a><a href="/blog">Blog</a><a href="/agendar">Agendar demo</a><a href="https://club.retenia.mx/registro?origen=developers">Crear cuenta</a></div>
+</main></div>
+{JS_DOCS}
+</body>
+</html>
+'''
     (ROOT / 'developers.html').write_text(out)
     (ROOT / 'developers').mkdir(exist_ok=True)
     (ROOT / 'developers' / 'openapi.json').write_text(json.dumps(openapi(), ensure_ascii=False, indent=2) + '\n')
