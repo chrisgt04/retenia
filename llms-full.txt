@@ -12,6 +12,30 @@ Datos clave:
 - Tarjeta de suscripción (incluida): paquetes de visitas o clases en el Wallet; compra en línea con el Mercado Pago o Clip del negocio (el dinero le llega directo, sin comisión de Retenia); cobro mensual automático con Mercado Pago; vencimiento configurable, aviso antes de vencer y recordatorio si el cliente deja de venir.
 
 
+## Retenia Plazas: mapa 3D, lealtad y datos para plazas comerciales
+URL: https://retenia.mx/plazas
+
+Retenia Plazas convierte una plaza comercial en un mapa 3D que el visitante abre desde un QR o una liga, sin descargar ninguna app: busca una tienda por nombre o por lo que necesita, ve la ruta paso a paso por escalera eléctrica o elevador desde la entrada, consulta las ofertas de cada tienda y guarda la tarjeta de lealtad de la plaza en Apple Wallet o Google Wallet. La administración de la plaza ve visitas al mapa, tiendas más tocadas, rutas iniciadas, resultados de cada oferta y calor de visitas por local, y puede escribirle a sus visitantes por Wallet y WhatsApp. Retenia dibuja el mapa a partir de los planos de la plaza y lo mantiene actualizado.
+- Mapa 3D por pisos con búsqueda de tiendas
+- Rutas paso a paso por escalera o elevador
+- Ofertas de cada tienda medidas por vistas y toques
+- Tarjeta de la plaza en Apple y Google Wallet
+- WhatsApp y avisos automáticos
+- Calor de visitas por local
+Preguntas frecuentes:
+- ¿Tengo que instalar algo en la plaza?
+  No. El mapa vive en una liga y se abre desde un QR en los accesos, redes o WhatsApp. Las tiendas escanean la tarjeta desde cualquier celular.
+- ¿Cuánto tarda en estar listo?
+  Con los planos y la lista de tiendas, el mapa puede estar en vivo en 1 día; el equipo de Retenia hace el trabajo.
+- ¿Cuánto cuesta?
+  Depende del tamaño de la plaza y del número de tiendas; en la demo se da una propuesta.
+- ¿Qué datos de los visitantes se guardan?
+  Solo los que el visitante da al guardar su tarjeta (nombre y WhatsApp), para enviarle puntos y ofertas. El uso del mapa se muestra agregado, sin identificar a nadie.
+- ¿Los locatarios pueden publicar sus ofertas?
+  Sí. Cada oferta aparece en el mapa y en la ficha de la tienda, y se mide cuántos la vieron y la tocaron.
+- ¿Funciona con varias plazas?
+  Sí. Cada plaza tiene su propio mapa, tarjeta y tablero, administrados desde una sola cuenta.
+
 ## Menú digital
 URL: https://retenia.mx/menu-digital
 
@@ -709,3 +733,16 @@ Preguntas frecuentes:
   No. La tarjeta se guarda en Apple Wallet o Google Wallet, que ya vienen en el celular.
 - ¿Para qué piden el WhatsApp al registrarse?
   Para identificar al cliente aunque cambie de celular y ligar su historial de visitas a su número.
+
+## Cómo empezar tu propio negocio de tarjetas de lealtad (sin programar y con tu marca)
+URL: https://retenia.mx/blog/como-empezar-un-negocio-de-tarjetas-de-lealtad
+
+Vende tarjetas de lealtad y WhatsApp automático con tu marca, sin programar. Pagas un costo fijo en pesos (desde $2,799 al mes), tú pones el precio y te quedas con el margen cada mes.
+
+Preguntas frecuentes:
+- ¿Necesito saber programar o tener una agencia?
+  No. Das de alta a tus negocios desde el panel o por WhatsApp. Puedes empezar solo, como emprendedor.
+- ¿Mis clientes van a ver la marca Retenia?
+  No. Ven tu nombre, tu logo y tu dominio.
+- ¿Cuánto cuesta?
+  Plan Agencia: $2,799 MXN al mes con 5 negocios ($150 + IVA por negocio extra). Plan Ilimitado: $3,499 MXN al mes. Tú decides cuánto cobras.
