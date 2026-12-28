@@ -399,3 +399,5 @@ from blog_posts_7 import POSTS_7  # séptima tanda: artículos gancho (28-dic-20
 POSTS += POSTS_7
 from blog_posts_8 import POSTS_8  # octava tanda: tarjeta gratis con código abierto (28-dic-2026)
 POSTS += POSTS_8
+from blog_posts_9 import POSTS_9  # novena tanda: estrategias de marketing por giro (28-dic-2026)
+POSTS += POSTS_9
