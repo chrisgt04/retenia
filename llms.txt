@@ -76,6 +76,14 @@ Datos clave:
 - [Por qué fallan los programas de lealtad (y cómo evitarlo)](https://retenia.mx/blog/por-que-fallan-los-programas-de-lealtad)
 - [WhatsApp y celular para fidelizar clientes en México](https://retenia.mx/blog/whatsapp-y-celular-para-fidelizar-clientes-en-mexico)
 - [Cómo empezar tu propio negocio de tarjetas de lealtad (sin programar y con tu marca)](https://retenia.mx/blog/como-empezar-un-negocio-de-tarjetas-de-lealtad)
+- [Mapa digital para plaza comercial: qué es, qué debe tener y cómo implementarlo](https://retenia.mx/blog/mapa-digital-para-plaza-comercial)
+- [Cómo medir el tráfico de una plaza comercial (y saber qué pasa dentro)](https://retenia.mx/blog/como-medir-el-trafico-de-una-plaza-comercial)
+- [Directorio digital vs. directorio impreso para plazas comerciales](https://retenia.mx/blog/directorio-digital-vs-directorio-impreso)
+- [Programa de lealtad para plaza comercial: una sola tarjeta para todas las tiendas](https://retenia.mx/blog/programa-de-lealtad-para-plaza-comercial)
+- [Cómo aumentar las visitas a una plaza comercial: 9 estrategias que se pueden medir](https://retenia.mx/blog/como-aumentar-las-visitas-a-una-plaza-comercial)
+- [Ideas de marketing para plazas comerciales por temporada (calendario del año)](https://retenia.mx/blog/ideas-de-marketing-para-plazas-comerciales)
+- [Cómo ayudar a tus locatarios a vender más (y tener mejor relación con ellos)](https://retenia.mx/blog/como-ayudar-a-tus-locatarios-a-vender-mas)
+- [Dónde poner códigos QR en una plaza comercial para que sí los escaneen](https://retenia.mx/blog/donde-poner-codigos-qr-en-una-plaza-comercial)
 
 ## Texto completo
 - [llms-full.txt](https://retenia.mx/llms-full.txt): resumen y preguntas frecuentes de cada página.
